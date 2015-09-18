@@ -126,7 +126,7 @@ FLUX uses 2-D analytic geometry to construct the [Voronoi cell](http://en.wikipe
 
 FLUX is a coordinate-free code: while the internal representation of space is Cartesian, the physical simulation interacts with that representation only through vector operations such as inner and cross product. Hence there are no inherent boundaries to the location, and no preferred directions: the code works equally well in spherical geometries as planar ones. In that respect, fluxon codes in general are like smooth-particle hydrodynamic codes: they represent a continuous variable (the vector magnetic field for FLUX, or the fluid density field for a smooth-particle code) as a collection of discrete objects (fluxons vs. particles) in an unbounded space.
 
-For more detail, read \[<http://adsabs.harvard.edu/cgi-bin/nph-data_query?bibcode=2007JATP>...69..116D&link_type=PREPRINT&db_key=PHY DeForest & Kankelborg 2007\].
+For more detail, read \[<http://adsabs.harvard.edu/cgi-bin/nph-data_query?bibcode=2007JATP...69..116D&link_type=PREPRINT&db_key=PHY DeForest & Kankelborg 2007\].
 
 Why bother?
 -----------
