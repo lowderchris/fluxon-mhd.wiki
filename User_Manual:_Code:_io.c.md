@@ -3,11 +3,11 @@ title: User Manual: Code: io.c
 permalink: /User_Manual:_Code:_io.c/
 ---
 
-*(Return to [Code](/User_Manual:_Code "wikilink") or the [User Manual](/User_Manual "wikilink"))*
+*(Return to [[Code|User_Manual:_Code]] or the [User Manual](/User_Manual "wikilink"))*
 
 io.c contains some simple I/O utilities -- save and restoral of a FLUX arena from an ASCII file, and some miscellany for dumping trees and/or rendering simple drawings to debug the geometry code. The basic I/O interface is also used for generation of new simulation arenas: the simplest way to create a new FLUX interface is to generate a string in the FLUX ASCII data format, and then parse it with the file I/O routines. On the Perl interface side, that is accomplished by the Perl routine `[[/User_Manual:_Code:_World.pm#str2world|str2world]]`.
 
-[The ASCII data format](/User_Manual:_ASCII_data_format "wikilink") is a custom keyword-based format that is intended to be simple to emit and parse. It succeeds in the former, but not necessarily in the latter.
+[[The ASCII data format|User_Manual:_ASCII_data_format]] is a custom keyword-based format that is intended to be simple to emit and parse. It succeeds in the former, but not necessarily in the latter.
 
 World File I/O
 ==============
@@ -34,9 +34,9 @@ Convenience interface to `fprint_world`, sends the file to the POSIX standard ou
 
 Reads in a complete world from the specified FILE (this is a standard i/o library file handle, which should already be open for reading). If `a` is NULL, then a new WORLD object is created. If you feed in an existing WORLD object, then it is updated using the information in the file.
 
-This is the main way to create new WORLDs, and in fact the Perl [str2world](/User_Manual:_Code:_World.pm#str2world "wikilink") constructor simply writes its string to a temporary file and calls `read_world` on it.
+This is the main way to create new WORLDs, and in fact the Perl [[str2world|User_Manual:_Code:_World.pm#str2world]] constructor simply writes its string to a temporary file and calls `read_world` on it.
 
-Recent versions of read_world call [world_check](/User_Manual:_Code:_model.c#world_check "wikilink") on the newly created WORLD object before returning it.
+Recent versions of read_world call [[world_check|User_Manual:_Code:_model.c#world_check]] on the newly created WORLD object before returning it.
 
 ### next_line
 
@@ -94,7 +94,7 @@ Prints out the whole fluxon tree from a world -- you pass in the top fluxon in t
 Binary dump/restore
 ===================
 
-FLUX can emit and restore binary data in machine format, for rapid serialization / restoration of simulation arenas. This code can support a general purpose tag-based binary data format, but currently contains just enough code to support [first-stage parallelization](/first-stage_parallelization "wikilink").
+FLUX can emit and restore binary data in machine format, for rapid serialization / restoration of simulation arenas. This code can support a general purpose tag-based binary data format, but currently contains just enough code to support [[first-stage parallelization|first-stage_parallelization]].
 
 The binary dump code is intended for fast dump/restore, without (necessarily) being portable across architectures or (in teh case of `fluxon_pipe`) even across unrelated processes within a particular machine.
 

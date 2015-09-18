@@ -3,7 +3,7 @@ title: User Manual: Code: physics.c
 permalink: /User_Manual:_Code:_physics.c/
 ---
 
-*(Return to [Code](/User_Manual:_Code "wikilink") or the [User Manual](/User_Manual "wikilink"))*
+*(Return to [[Code|User_Manual:_Code]] or the [User Manual](/User_Manual "wikilink"))*
 
 `physics.c` contains the "meat" of the simulation, in the form of standardized, modular local physics calculations. Each of the routines in physics.c may be linked into a world's "force list", and all of the force list is executed in order on each VERTEX after the hull code is executed. Each physics routine performs some relevant calculation, and adds forces to the various accumulators in the VERTEX. The routines have full access to the VERTEX, and can do other things than force calculation -- for example, some routines estimate the B field and store it.
 
@@ -92,7 +92,7 @@ This approximation (the Kankelborg/DeForest discretization) underestimates the m
 
 The formulation in `f_pressure_equi` estimates one of two terms to the gradient of B in terms of the density of field lines -- the variation in fluxon radial density with respect to radius. The other, variation in fluxon angular density (suitably normalized) with respect to radius, is ignored. In equilibrium, most cells are close to circular and hence the two terms are approximately equal. So we estimate the full gradient by simply doubling the first term.
 
-This force law *overestimates* the pressure force on the [last field line](/last_field_line "wikilink"), which has an open Voronoi cell. That causes magnetic systems to grow much larger than they should.
+This force law *overestimates* the pressure force on the [[last field line|last_field_line]], which has an open Voronoi cell. That causes magnetic systems to grow much larger than they should.
 
 ### f_pressure_equi2a
 
@@ -139,7 +139,7 @@ Non-force physics routines
 Reconnection
 ============
 
-Reconnection is handled using a similar mechanism to force calculation. Reconnection routines accept a VERTEX pointer and a collection of parameters that are normally stored in the WORLD object. They are called by the routine `vertex_recon_check`, which in turn is called by the main entry point <code>global_recon_check/code&gt;. Both of those are in [model.c](/User_Manual:_Code:_model.c "wikilink").
+Reconnection is handled using a similar mechanism to force calculation. Reconnection routines accept a VERTEX pointer and a collection of parameters that are normally stored in the WORLD object. They are called by the routine `vertex_recon_check`, which in turn is called by the main entry point <code>global_recon_check/code&gt;. Both of those are in [[model.c|User_Manual:_Code:_model.c]].
 
 Currently there is only one reconnection criterion; more are planned.
 

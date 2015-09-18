@@ -3,7 +3,7 @@ title: User Manual: ASCII data format
 permalink: /User_Manual:_ASCII_data_format/
 ---
 
-*(back to the [User Manual](/User_Manual "wikilink") or the [io.c](/User_Manual:_Code:_io.c "wikilink") section)*
+*(back to the [[User Manual|User_Manual]] or the [io.c](/User_Manual:_Code:_io.c "wikilink") section)*
 
 FLUX reads and stores fluxon arenas in a custom ASCII format that is intended to be easily generated, easily parsed, and human readable. It succeeds at the first objective but not so much at the last two. Here is a description of the format.
 
@@ -14,9 +14,9 @@ The ASCII file is divided into whitespace-delimited lines that are parsed indepe
 FRAME:begins the description for a single time step (starts a FRAME block). Currently mostly ignored.
 FINISH:ends a FRAME block. Can be omitted for the last (or only) FRAME block.
 GLOBAL:changes the global settings in some way. See the section below.
-NEW:creates a new [FLUX_CONCENTRATION](/FLUX_CONCENTRATION "wikilink") - an endpoint for fluxons.
-LINE:creates a new [FLUXON](/FLUXON "wikilink") connecting two [FLUX_CONCENTRATIONs](/FLUX_CONCENTRATION "wikilink").
-VERTEX: creates a new [VERTEX](/VERTEX "wikilink") at a specified location on a particular [FLUXON](/FLUXON "wikilink").
+NEW:creates a new [[FLUX_CONCENTRATION|FLUX_CONCENTRATION]] - an endpoint for fluxons.
+LINE:creates a new [[FLUXON|FLUXON]] connecting two [FLUX_CONCENTRATIONs](/FLUX_CONCENTRATION "wikilink").
+VERTEX: creates a new [[VERTEX|VERTEX]] at a specified location on a particular [FLUXON](/FLUXON "wikilink").
 VNEIGHBOR: creates a neighbor relation between two vertices
 
 The lines are parsed in order to build up the geometry of the simulation. The exact format of each type of keyword line is listed below.
@@ -44,7 +44,7 @@ GLOBAL
 
 `GLOBAL FORCE `*name1* *name2* ...
 
-Sets up the force laws that are to be used for this simulation. The names must be names of force laws that are compiled into the code (they're stored in a global array defined in [physics.c](/User_Manual:_Code:_physics.c "wikilink")). For simple NLFFF relaxations you probably want f_pressure_equi2, f_curvature, and f_vertex.
+Sets up the force laws that are to be used for this simulation. The names must be names of force laws that are compiled into the code (they're stored in a global array defined in [[physics.c|User_Manual:_Code:_physics.c]]). For simple NLFFF relaxations you probably want f_pressure_equi2, f_curvature, and f_vertex.
 
 ### GLOBAL PHOTOSPHERE
 
@@ -67,7 +67,7 @@ Sets the source surface for a spherical open boundary condition: fluxons with OP
 
 `GLOBAL COEFFS `*n* *c1* ... *cn*
 
-This sets the weighting coefficients for accelerating low-spatial-frequency eigenmodes. See [User Manual: relaxation](/User_Manual:_relaxation "wikilink") for a description of how this works.
+This sets the weighting coefficients for accelerating low-spatial-frequency eigenmodes. See [[User Manual: relaxation|User_Manual:_relaxation]] for a description of how this works.
 
 ### GLOBAL REL_STEP
 
@@ -79,7 +79,7 @@ Sets the current relaxation step number field in the arena. This is used for boo
 
 `GLOBAL DTAU `*d\(\tau\)*
 
-Sets the \(\tau\) relaxation timestep in the simulation. As \(\tau\) is measured in local linear relaxation times, you generally want it to be less than 1, for stability. See [User Manual: relaxation](/User_Manual:_relaxation "wikilink") for a full description.
+Sets the \(\tau\) relaxation timestep in the simulation. As \(\tau\) is measured in local linear relaxation times, you generally want it to be less than 1, for stability. See [[User Manual: relaxation|User_Manual:_relaxation]] for a full description.
 
 ### GLOBAL SCALING
 
@@ -92,7 +92,7 @@ Sets the power law used for each of several local parameters that scale the rela
 -   DS (difference in force between this fluxel and its neighbors)
 -   S (stiffness coefficient)
 
-See [User Manual: relaxation](/User_Manual:_relaxation "wikilink") for a full description.
+See [[User Manual: relaxation|User_Manual:_relaxation]] for a full description.
 
 ### GLOBAL STATE
 
@@ -110,7 +110,7 @@ Turns on or off a particular experimental geometric hack in the non-Euclidean pr
 
 `NEW `*label* *x1* *x2* *x3* *flux*
 
-Creates a new flux concentration with the given label (*label* should be an integer), located at *x*, with the given amount of magnetic flux (positive or negative). If a flux concentration already exists with that label, then it moves the old one to the new location. The flux parameter is stored in the [FLUX_CONCENTRATION](/FLUX_CONCENTRATION "wikilink") structure, but has no direct effect on the simulation -- it is intended for bookkeeping the values of the fluxons that come into and/or out of the flux concentration. By convention, positive flux concentrations are sources that should serve as fluxon beginnings, and negative ones are sinks that should serve as fluxon ends -- but the code does not enforce that directionality.
+Creates a new flux concentration with the given label (*label* should be an integer), located at *x*, with the given amount of magnetic flux (positive or negative). If a flux concentration already exists with that label, then it moves the old one to the new location. The flux parameter is stored in the [[FLUX_CONCENTRATION|FLUX_CONCENTRATION]] structure, but has no direct effect on the simulation -- it is intended for bookkeeping the values of the fluxons that come into and/or out of the flux concentration. By convention, positive flux concentrations are sources that should serve as fluxon beginnings, and negative ones are sinks that should serve as fluxon ends -- but the code does not enforce that directionality.
 
 The first 99 negative flux concentration labels are reserved (-1 through -99) and should not be used!
 

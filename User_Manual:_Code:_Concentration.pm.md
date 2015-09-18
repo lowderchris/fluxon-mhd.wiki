@@ -3,7 +3,7 @@ title: User Manual: Code: Concentration.pm
 permalink: /User_Manual:_Code:_Concentration.pm/
 ---
 
-*(back to the [User Manual](/User_Manual "wikilink") or the [code section](/User_Manual:_Code "wikilink"))*
+*(back to the [[User Manual|User_Manual]] or the [code section](/User_Manual:_Code "wikilink"))*
 
 `Concentration.pm` (and its associated XS file, `Concentration.xs`) implements the `Flux::Concentration` object.
 
@@ -16,7 +16,7 @@ All Flux::Concentration objects have a unique integer label each. Flux concentra
 Hash structure
 ==============
 
-The hash fields echo the underlying structure of the FLUX_CONCENTRATION struct declared in [data.h](/User_Manual:_Code:_data.h "wikilink").
+The hash fields echo the underlying structure of the FLUX_CONCENTRATION struct declared in [[data.h|User_Manual:_Code:_data.h]].
 
 <table border=2>
 <tr>
@@ -233,7 +233,7 @@ Creates a new fluxon connecting the source concentration to the sink concentrati
 
 `$fc0->cancel($fc1);`
 
-Cancel is the opposite of [Flux::World::emerge](/User_Manual:_Code:_World.pm#emerge "wikilink") -- it cancels two flux concentrations, leaving their associated fluxons linked. Fluxons leaving `$fc0` are matched with fluxons entering `$fc1` and they are reconnected (and the `$fc0`-&gt;`$fc1` branches deleted) one by one until the lesser of the flux concentrations is exhausted, at which point it is deleted. If the concentrations have the same number of fluxons, they are both deleted.
+Cancel is the opposite of [[Flux::World::emerge|User_Manual:_Code:_World.pm#emerge]] -- it cancels two flux concentrations, leaving their associated fluxons linked. Fluxons leaving `$fc0` are matched with fluxons entering `$fc1` and they are reconnected (and the `$fc0`-&gt;`$fc1` branches deleted) one by one until the lesser of the flux concentrations is exhausted, at which point it is deleted. If the concentrations have the same number of fluxons, they are both deleted.
 
 The `$fc0` should be a source concentration; `$fc1` should be a sink concentration.
 

@@ -10,14 +10,14 @@ Present: Spiro, Etienne, Craig, Laurel
 
 Demo images from Laurel:
 
-[200px](/Image:_symmetric-demo "wikilink")[200px](/Image:_symmetric-demo-side "wikilink")
+[[200px|Image:_symmetric-demo]][200px](/Image:_symmetric-demo-side "wikilink")
 
 2nd discussion 4-Dec-2007
 =========================
 
 Initial images from Laurel:
 
-[200px](/Image:symmetry_1.png "wikilink") [200px](/Image:symmetry_2.png "wikilink") [200px](/Image:symetry_plot.gif "wikilink")
+[[200px|Image:symmetry_1.png]] [200px](/Image:symmetry_2.png "wikilink") [200px](/Image:symetry_plot.gif "wikilink")
 
 Goals
 -----
@@ -37,7 +37,7 @@ Previous run with ARMS
 Initial Magnetic configuration
 ------------------------------
 
-[thumb|300px|Figure 2.1: Initial axisymmetric topology](/Image:_Topo_conf_init_ARMS.gif#fileÃ¢â¬Å½ "wikilink")
+[[thumb|300px|Figure 2.1: Initial axisymmetric topology|Image:_Topo_conf_init_ARMS.gif#fileÃ¢â¬Å½]]
 
 The magnetic field configuration is given by a vertical uniform field and the field due to a vertical magnetic dipole located under the bottom boundary. The resulting field is axi-symmetric about the dipole axis and is given by:
 
@@ -58,7 +58,7 @@ For the simple fields assumed here, the fan surface is a section of a sphere. Th
 Bottom boundary constraint
 --------------------------
 
-[thumb|300px|Figure 2.2: Bottom boundary cut of the magnetic profile and of the rotation rate](/Image:_Driving_profile.jpg "wikilink")
+[[thumb|300px|Figure 2.2: Bottom boundary cut of the magnetic profile and of the rotation rate|Image:_Driving_profile.jpg]]
 
 The bottom boundary is assumed to be line-tied, with the tangential velocity \(\vec v_\perp(x,y,z=0)\) given by:
 
@@ -74,11 +74,11 @@ The top boundary is open (no gradients though!) and the sides boundaries are ref
 System evolution
 ----------------
 
-[thumb|right|400px|Figure 2.3: White field lines: open field. Blue field lines: closed field. Yellow isosurface: density](/Image:Evolution_system_ARMS.jpg "wikilink")
+[[thumb|right|400px|Figure 2.3: White field lines: open field. Blue field lines: closed field. Yellow isosurface: density|Image:Evolution_system_ARMS.jpg]]
 
 The magnetic evolution is shown in Fig. 2.3. The temporal variation of the total magnetic energy is presented in Fig. 2.4 .
 
-[thumb|left|400px|Figure 2.4: Variation of the magnetic and kinetic energies within the numerical domain.](/Image:Evol_Energy_ARMS.jpg "wikilink")
+[[thumb|left|400px|Figure 2.4: Variation of the magnetic and kinetic energies within the numerical domain.|Image:Evol_Energy_ARMS.jpg]]
 
 Non-axisymmetric Magnetic configuration
 ---------------------------------------
@@ -99,9 +99,9 @@ Simulations with FLUX
 Progress
 --------
 
-[200px|Figure 3.1 (a): 500 fluxons with a radius of 8. Fully relaxed.](/Image:_500-top "wikilink") [200px|Figure 3.1 (b): 500 fluxons with a radius of 8. Fully relaxed.](/Image:_500-side "wikilink")
+[[200px|Figure 3.1 (a): 500 fluxons with a radius of 8. Fully relaxed.|Image:_500-top]] [200px|Figure 3.1 (b): 500 fluxons with a radius of 8. Fully relaxed.](/Image:_500-side "wikilink")
 
-[200px|Figure 3.2 (a): 200 fluxons, uniform Bz, fully relaxed.](/Image:_200-unif-side "wikilink") [200px|Figure 3.2 (b): 200 fluxons, uniform Bz, fully relaxed.](/Image:_200-unif-top "wikilink")
+[[200px|Figure 3.2 (a): 200 fluxons, uniform Bz, fully relaxed.|Image:_200-unif-side]] [200px|Figure 3.2 (b): 200 fluxons, uniform Bz, fully relaxed.](/Image:_200-unif-top "wikilink")
 
 LR 1/9/08: So far I have been able to set up and relax the system. I have tried it with a system of radius 8 with 100 and 500 fluxons. In each case the result is essentially the same and looks fine (image below for the 500 case). I was a little worried about the open field though. It looked rather splayed for a field that was supposed to be straight. So I tried a system of uniform field, the same size, with 200 fluxons. Indeed the field is splayed. I am not sure if this splay is too great for the purposes of this project. If it is, we will need to modify the code to support two closed boundaries and an open boundary (closed on the bottom and sides of a cylinder, open on the top). This might help to straighten the external field if we need it.
 
@@ -114,11 +114,11 @@ For this simulation, I used 600 fluxons. The base was 15 units in radius and the
 
 conclusion: the hemispherical boundary did not provide enough of a vertical field to initiate symmetry breaking, try a cylindrical boundary.
 
-[200px](/Image:600_hem_start.png "wikilink") [200px](/Image:600_hem_end.png "wikilink") [200px](/Image:600_hem_energy.jpg "wikilink")
+[[200px|Image:600_hem_start.png]] [200px](/Image:600_hem_end.png "wikilink") [200px](/Image:600_hem_energy.jpg "wikilink")
 
-[Media:hemisphere_top.mov](/Media:hemisphere_top.mov "wikilink")
+[[Media:hemisphere_top.mov|Media:hemisphere_top.mov]]
 
-[Media:hemisphere_side.mov](/Media:hemisphere_side.mov "wikilink")
+[[Media:hemisphere_side.mov|Media:hemisphere_side.mov]]
 
 Vertical Cylinder
 -----------------
@@ -131,13 +131,13 @@ number of fluxons=250
 
 The times do correspond to the ARMS simulations. The simulation appears to be on the verge of 'kinking', but it is at time=1150 so it is at a lull in turning, so it may take another day to see the results.
 
-[200px](/Image:250_vert_side_early.png "wikilink") [200px](/Image:250_vert_side_middle.png "wikilink") [200px](/Image:250_vert_energy.jpg "wikilink") [200px](/Image:time_vs_turn.jpg "wikilink")
+[[200px|Image:250_vert_side_early.png]] [200px](/Image:250_vert_side_middle.png "wikilink") [200px](/Image:250_vert_energy.jpg "wikilink") [200px](/Image:time_vs_turn.jpg "wikilink")
 
-[Media:vert_cyl_side_to920.mov](/Media:vert_cyl_side_to920.mov "wikilink")
+[[Media:vert_cyl_side_to920.mov|Media:vert_cyl_side_to920.mov]]
 
-[Media:vert_cyl_top_to920.mov](/Media:vert_cyl_top_to920.mov "wikilink")
+[[Media:vert_cyl_top_to920.mov|Media:vert_cyl_top_to920.mov]]
 
-[Media:vert_cyl_top_900to1180.mov](/Media:vert_cyl_top_900to1180.mov "wikilink")
+[[Media:vert_cyl_top_900to1180.mov|Media:vert_cyl_top_900to1180.mov]]
 
 Tilted Cylinder
 ---------------
@@ -152,8 +152,8 @@ number of fluxons=250
 
 I believe that the simulation has 'kinked' already, but again is in a twisting lull. Hopefully we will see more definitive results soon.
 
-[200px](/Image:250_15deg_side_early.png "wikilink") [200px](/Image:250_15deg_side_middle.png "wikilink") [200px](/Image:250_15deg_side_middle_zoomout.png "wikilink") [200px](/Image:250_15deg_energy.jpg "wikilink")
+[[200px|Image:250_15deg_side_early.png]] [200px](/Image:250_15deg_side_middle.png "wikilink") [200px](/Image:250_15deg_side_middle_zoomout.png "wikilink") [200px](/Image:250_15deg_energy.jpg "wikilink")
 
-[Media:15deg_cyl_top_to1180.mov](/Media:15deg_cyl_top_to1180.mov "wikilink")
+[[Media:15deg_cyl_top_to1180.mov|Media:15deg_cyl_top_to1180.mov]]
 
-[Media:15deg_cyl_side_to1180.mov](/Media:15deg_cyl_side_to1180.mov "wikilink")
+[[Media:15deg_cyl_side_to1180.mov|Media:15deg_cyl_side_to1180.mov]]

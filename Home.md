@@ -145,11 +145,11 @@ Papers
 
 <!-- -->
 
--   [Rachmeler, DeForest & Kankelborg, APJ 2009](/media:rachmeler2009.pdf "wikilink"): use of the fluxon code to demonstrate an ideal MHD instability that can in principle cause CME eruptions even without reconnection.
+-   [[Rachmeler, DeForest & Kankelborg, APJ 2009|media:rachmeler2009.pdf]]: use of the fluxon code to demonstrate an ideal MHD instability that can in principle cause CME eruptions even without reconnection.
 
 <!-- -->
 
--   [DeForest & Kankelborg, JASTP 2007](/media:Flux.pdf "wikilink"): Description paper of the Voronoi method for estimating magnetic field forces.
+-   [[DeForest & Kankelborg, JASTP 2007|media:Flux.pdf]]: Description paper of the Voronoi method for estimating magnetic field forces.
 
 Presentations
 -------------
@@ -162,7 +162,7 @@ There have been many. Mediawiki doesn't like to deal with huge files, so it does
 
 ### 2008
 
--   [Rachmeler, DeForest, Pariat, & Antiochos](/SPD_08_poster "wikilink"), poster at AAS/SPD (Ft. Lauderdale): overview of progress, demo of the recent comparison between FLUX and ARMS. Winner: best student poster.
+-   [[Rachmeler, DeForest, Pariat, & Antiochos|SPD_08_poster]], poster at AAS/SPD (Ft. Lauderdale): overview of progress, demo of the recent comparison between FLUX and ARMS. Winner: best student poster.
 
 <!-- -->
 

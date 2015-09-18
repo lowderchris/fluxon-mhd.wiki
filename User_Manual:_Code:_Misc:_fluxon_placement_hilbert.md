@@ -3,7 +3,7 @@ title: User Manual: Code: Misc: fluxon placement hilbert
 permalink: /User_Manual:_Code:_Misc:_fluxon_placement_hilbert/
 ---
 
-`fluxon_placement_hilbert` is a PDL routine that uses simple linear error-propagation dithering along a [Hilbert curve](http://en.wikipedia.org/wiki/Hilbert_curve) to place fluxons on a boundary image; it is similar to Riemersma dithering, but omits Riemersma's error decay term. It works well for most fields: it is not awful for crowded fields (where Floyd-Steinberg does somewhat better), and it really shines for smooth fields (where Floyd-Steinberg chokes and introduces a lot of structure). See also [fluxon_placement_fs](/User_Manual:_Code:_Misc:_fluxon_placement_fs "wikilink").
+`fluxon_placement_hilbert` is a PDL routine that uses simple linear error-propagation dithering along a [Hilbert curve](http://en.wikipedia.org/wiki/Hilbert_curve) to place fluxons on a boundary image; it is similar to Riemersma dithering, but omits Riemersma's error decay term. It works well for most fields: it is not awful for crowded fields (where Floyd-Steinberg does somewhat better), and it really shines for smooth fields (where Floyd-Steinberg chokes and introduces a lot of structure). See also [[fluxon_placement_fs|User_Manual:_Code:_Misc:_fluxon_placement_fs]].
 
 *Usage*:
 
@@ -18,13 +18,13 @@ Below: fluxon placements for a global solar model of the May 12, 1997 CME, as cr
 <table border=2>
 <tr>
 <td>
-[800px](/image:dithering_demo_fs.png "wikilink")
+[[800px|image:dithering_demo_fs.png]]
 
 Floyd-Steinberg diffusion chokes on the smooth field used for this global model.
 
 <tr>
 <td>
-[800px](/image:dithering_demo_h.png "wikilink")
+[[800px|image:dithering_demo_h.png]]
 
 Hilbert curve diffusion works very well.
 
@@ -36,4 +36,4 @@ Here are some sample frames showing the effect of endpoint count on resolution i
 
 Note that weak, mixed field gets "averaged over" to zero. In all panels, there is a broad empty zone between the red side of the active region and the surrounding weak background field. In the analytic model, the red side of the active region is an island surrounded by a closed neutral line; even with 4000 endpoints, the dithered image is not clearly distinguished from a weak red peninsula.
 
-[750px](/image:dither_hilbert_6panel.png "wikilink")
+[[750px|image:dither_hilbert_6panel.png]]

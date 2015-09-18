@@ -7,4 +7,4 @@ A Perl hash is a collection of values indexed by keyword with in the Perl langua
 
 Perl hashes may be *tied*, meaning that the underlying code inside the Perl interpreter itself is replaced by some other mechanism for accessing some other data by keyword. The FLUX C structures are represented within Perl as tied hashes, so that it is possible to browse/explore/search an entire FLUX simulation entirely from the Perl millieu without recourse to C coding.
 
-Perl hashes may be encapsulated in a scalar via the [Perl ref](/Perl_ref "wikilink") mechanism.
+Perl hashes may be encapsulated in a scalar via the [[Perl ref|Perl_ref]] mechanism.

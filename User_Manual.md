@@ -17,7 +17,7 @@ What's it good for?
 
 *"How do you solve problems that you don't already know the answer to?"* - a solar MHD modeler, 2005
 
-FLUX is a bit unusual in that it is adapted for a different set of boundary conditions than most other [MHD](/MHD "wikilink") or [NLFFF](/NLFFF "wikilink") codes. The input boundary condition is a topology rather than a field angle at the boundary. Codes with fixed or arbitrary grids model field angle and strength explicitly everywhere; to visualize the topology, one shoots field lines through the calculated fields in the simulation arena. Field direction and strength at arbitrary locations are secondary variables for FLUX, an dust be interpolated from the surrounding fluxon geometry. Field angle at the boundary is an output (dependent) variable of the code, rather than a specified initial condition.
+FLUX is a bit unusual in that it is adapted for a different set of boundary conditions than most other [[MHD|MHD]] or [NLFFF](/NLFFF "wikilink") codes. The input boundary condition is a topology rather than a field angle at the boundary. Codes with fixed or arbitrary grids model field angle and strength explicitly everywhere; to visualize the topology, one shoots field lines through the calculated fields in the simulation arena. Field direction and strength at arbitrary locations are secondary variables for FLUX, an dust be interpolated from the surrounding fluxon geometry. Field angle at the boundary is an output (dependent) variable of the code, rather than a specified initial condition.
 
 Because FLUX conserves topology explicitly, in non-reconnective simulations you must specify exactly what initial topology you want for the simulation. The main use of FLUX as a standalone model is tracking ideal evolution and/or injecting reconnection in a controlled manner. As a semi-empirical model, FLUX can be driven by feature-tracked or extracted velocitiy maps at the surface, but requires an initial topology. FLUX can track gradual buildup of stress in tangled or non-trivial systems that are not essily accessible to more conventional codes.
 
@@ -31,11 +31,11 @@ Several tools exist to input initial topologies into FLUX. The principal tools u
 
 ### Hand entry
 
-You can of course hand-tweak fluxon geometries *a priori*. The simplest ways to to do this are to generate a fragment of an [ASCII-format FLUX file](/User_Manual:_ASCII_data_format "wikilink") with `printf` or the equivalent, or (in Perl/PDL) to generate a Perl list of 3x\(n_i\) PDLs that each describe the vertices in one fluxon. There is an autoload routine, [User Manual: Code: autoload\#make_world](/User_Manual:_Code:_autoload#make_world "wikilink"), that will convert the list of PDLs to an ASCIIfied FLUX World.
+You can of course hand-tweak fluxon geometries *a priori*. The simplest ways to to do this are to generate a fragment of an [[ASCII-format FLUX file|User_Manual:_ASCII_data_format]] with `printf` or the equivalent, or (in Perl/PDL) to generate a Perl list of 3x\(n_i\) PDLs that each describe the vertices in one fluxon. There is an autoload routine, [User Manual: Code: autoload\#make_world](/User_Manual:_Code:_autoload#make_world "wikilink"), that will convert the list of PDLs to an ASCIIfied FLUX World.
 
 ### A priori domains
 
-You can define a collection of *a priori* domains by declaring a collection of semicircular loops, each of which has simple connectivity. This is the method used by Rachmeler in setting up the "herniation" test cases (Rachmeler et al. 2007). The autoload PDL routine [twisted_loop()](/User_Manual:_Code:_Autoload#twisted_loop "wikilink") generates a string declaration suitable for parsing with [str2world](/User_Manual:_Code:_World.pm#str2world "wikilink"), that describes a semi-elliptical loop with rectangular cross section and a prescribed total amount of twist. The loops are not constant-alpha; rather, they are quasi-Gold-Hoyle loops: the winding number about the central axis is the same for each fluxon in the loop.
+You can define a collection of *a priori* domains by declaring a collection of semicircular loops, each of which has simple connectivity. This is the method used by Rachmeler in setting up the "herniation" test cases (Rachmeler et al. 2007). The autoload PDL routine [[twisted_loop()|User_Manual:_Code:_Autoload#twisted_loop]] generates a string declaration suitable for parsing with [str2world](/User_Manual:_Code:_World.pm#str2world "wikilink"), that describes a semi-elliptical loop with rectangular cross section and a prescribed total amount of twist. The loops are not constant-alpha; rather, they are quasi-Gold-Hoyle loops: the winding number about the central axis is the same for each fluxon in the loop.
 
 ### Shot topologies
 
@@ -45,8 +45,8 @@ The problem of placing fluxons at the boundary, given a measured or computed mag
 
 Two separate dithering codes exist in FLUX:
 
-[fluxon_placement_fs()](/User_Manual:_Code:_Misc:_fluxon_placement_fs "wikilink"): [Floyd-Steinberg](http://en.wikipedia.org/wiki/Floyd-Steinberg_dithering) dithering places fluxons based on an error-diffusion algorithm that works along boustrophedonic rasters.
-[fluxon_placement_hilbert()](/User_Manual:_Code:_Misc:_fluxon_placement_hilbert "wikilink"): Uses a linear error-diffusion algorithm that only propagates error along a single path through the image; but the path is a [Hilbert curve](http://en.wikipedia.org/wiki/Hilbert_curve), an area-filling fractal with a nice compromise between localization and no preferred direction.
+[[fluxon_placement_fs()|User_Manual:_Code:_Misc:_fluxon_placement_fs]]: [Floyd-Steinberg](http://en.wikipedia.org/wiki/Floyd-Steinberg_dithering) dithering places fluxons based on an error-diffusion algorithm that works along boustrophedonic rasters.
+[[fluxon_placement_hilbert()|User_Manual:_Code:_Misc:_fluxon_placement_hilbert]]: Uses a linear error-diffusion algorithm that only propagates error along a single path through the image; but the path is a [Hilbert curve](http://en.wikipedia.org/wiki/Hilbert_curve), an area-filling fractal with a nice compromise between localization and no preferred direction.
 
 Floyd-Steinberg is more widely trusted in the imaging community, and seems to work quite well for rough fields. But for smooth fields such as *a priori* models, the Hilbert placement does quite a bit better than the Floyd-Steinberg technique.
 
@@ -127,28 +127,28 @@ fl_b_plasmoid: causes a flux concentration to hold a plasmoid with no explicit a
 Force laws
 ----------
 
-FLUX supports a collection of modular physical forces, to modify the physical system being simulated. You must select a set of force laws at run time. From the Perl front end, you can do that by calling the `forces` method, as in `$world->forces( \@forcelist )`, or (preferably) using the hash interface: `$world->{forces}=\@forcelist`. `\@forcelist` is a list of names of force laws. Specific named force laws are declared in [physics.c](/User_Manual:_Code:_physics.c "wikilink") and its header file `physics.h`. You can print a current list from the code itself by assigning an erroneous one: `$world->{forces} = ["foo"]` will throw an error message that includes all the current valid names.
+FLUX supports a collection of modular physical forces, to modify the physical system being simulated. You must select a set of force laws at run time. From the Perl front end, you can do that by calling the `forces` method, as in `$world->forces( \@forcelist )`, or (preferably) using the hash interface: `$world->{forces}=\@forcelist`. `\@forcelist` is a list of names of force laws. Specific named force laws are declared in [[physics.c|User_Manual:_Code:_physics.c]] and its header file `physics.h`. You can print a current list from the code itself by assigning an erroneous one: `$world->{forces} = ["foo"]` will throw an error message that includes all the current valid names.
 
 To use FLUX to find nonlinear force-free fields, you need a minimum of three forces: a *magnetic pressure* force, a *magnetic curvature force* (those first two are just components of the Lorentz force), and a *vertex pseudoforce*. For force-free field extrapolation, you can use the original field-normalized "forces", which calculate force divided by magnetic field strength.
 
 The current recommended set of force laws for force-free field calculation are:
 
--   [f_pressure_equi2b](/User_Manual:_Code:_physics.c#f_pressure_equi2b "wikilink") - field-normalized magnetic pressure gradient force
+-   [[f_pressure_equi2b|User_Manual:_Code:_physics.c#f_pressure_equi2b]] - field-normalized magnetic pressure gradient force
 
 <!-- -->
 
--   [f_curvature](/User_Manual:_Code:_physics.c#f_curvature "wikilink") - field-normalized curvature force
+-   [[f_curvature|User_Manual:_Code:_physics.c#f_curvature]] - field-normalized curvature force
 
 <!-- -->
 
--   [f_vertex4](/User_Manual:_Code:_physics.c#f_vertex4 "wikilink") - field-normalized vertex distribution pseudoforce
+-   [[f_vertex4|User_Manual:_Code:_physics.c#f_vertex4]] - field-normalized vertex distribution pseudoforce
 
 Several force laws are available -- some of them (such as "f_pressure_equi") are previous versions of currently recommended laws, others (such as "b_eqa") actually calculate other quantities than force, and still others (e.g. "f_p_eqa") are true forces rather than field-normalized forces. The field-normalized and true forces should not be mixed in a single relaxation.
 
 Relaxation
 ----------
 
-Relaxation requires iteratively calculating net forces and taking small steps in the direction of those forces. Relaxation is managed via [simple_relaxer](/User_Manual:_Code:_simple_relaxer.pdl "wikilink"), a Perl/PDL subroutine that makes calls to the C relaxation library.
+Relaxation requires iteratively calculating net forces and taking small steps in the direction of those forces. Relaxation is managed via [[simple_relaxer|User_Manual:_Code:_simple_relaxer.pdl]], a Perl/PDL subroutine that makes calls to the C relaxation library.
 
 ### time step
 
@@ -192,7 +192,7 @@ The power laws need to be selected carefully to avoid instability while simultan
 
 <!-- -->
 
--   s (hash element: `scale_s_power`) - the [stiffness coefficient](/stiffness_coefficient "wikilink"): the ratio of the magnitude of the resultant force on the vertex, to the sum-of-magnitudes of all the component forces on that vertex. S is a measure of how relaxed the current system is. Useful for preventing instabilities near final relaxation.
+-   s (hash element: `scale_s_power`) - the [[stiffness coefficient|stiffness_coefficient]]: the ratio of the magnitude of the resultant force on the vertex, to the sum-of-magnitudes of all the component forces on that vertex. S is a measure of how relaxed the current system is. Useful for preventing instabilities near final relaxation.
 
 <!-- -->
 
@@ -222,7 +222,7 @@ Reconnection handling is generally independent of relaxation: it is recommended 
 Inside the code
 ===============
 
-*(main page: [User Manual: Code](/User_Manual:_Code "wikilink"))*
+*(main page: [[User Manual: Code|User_Manual:_Code]])*
 
 FLUX is a scaled Eulerian (step-style) relaxer. At each relaxation step, the code calculates the net force on each vertex, and then moves each vertex in the direction of the total force on it. The forces are calculated according to a set of parameterized force laws called out in the run specification. The geometry relaxes (hopefully) toward a force-free state.
 
@@ -231,14 +231,14 @@ There are two parts to the code: a library written in C and a control interface 
 Code architecture
 -----------------
 
-FLUX uses dynamically allocated structures rather than regular arrays to handle its data. The structures are quasi-objects, although the code is written in C (and not C++ nor Objective C). The C library handles the most computing-intensive parts of the simulation, using its dynamic data structures. The PDL interface code allows access to the data structures as [tied perl hashes](http://www.perl.com/pub/a/2001/09/04/tiedhash.html): although the underlying data is contained in a linked collection of C structures, they are accessible as a linked collection of [Perl hash](/Perl_hash "wikilink") [refs](/Perl_ref "wikilink").
+FLUX uses dynamically allocated structures rather than regular arrays to handle its data. The structures are quasi-objects, although the code is written in C (and not C++ nor Objective C). The C library handles the most computing-intensive parts of the simulation, using its dynamic data structures. The PDL interface code allows access to the data structures as [tied perl hashes](http://www.perl.com/pub/a/2001/09/04/tiedhash.html): although the underlying data is contained in a linked collection of C structures, they are accessible as a linked collection of [[Perl hash|Perl_hash]] [refs](/Perl_ref "wikilink").
 
 Data structures
 ---------------
 
-*Main article: [User_Manual:_Data_Structures](/User_Manual:_Data_Structures "wikilink")*.
+*Main article: [[User_Manual:_Data_Structures|User_Manual:_Data_Structures]]*.
 
-Data within FLUX are represented as a collection of dynamically allocated structures. There is a "glue layer" of code that ties these structures to Perl hashes, so you can manipulate (most aspects of) your FLUX simulation directly from a Perl script. The main object types are WORLD (which represents the simulation as a whole), FLUX_CONCENTRATION (which represents a fluxon endpoint), FLUXON (which represents a [fluxon](/fluxon "wikilink")), and VERTEX (which represents a single [fluxel](/fluxel "wikilink")).
+Data within FLUX are represented as a collection of dynamically allocated structures. There is a "glue layer" of code that ties these structures to Perl hashes, so you can manipulate (most aspects of) your FLUX simulation directly from a Perl script. The main object types are WORLD (which represents the simulation as a whole), FLUX_CONCENTRATION (which represents a fluxon endpoint), FLUXON (which represents a [[fluxon|fluxon]]), and VERTEX (which represents a single [fluxel](/fluxel "wikilink")).
 
 Several other data structures represent geometric objects such as 3-D and 2-D vectors, hull points, etc.
 
@@ -257,7 +257,7 @@ There are five basic parts to the C library:
 
 ### Model infrastructure
 
-*(Main article: [User Manual: Code: model.c](/User_Manual:_Code:_model.c "wikilink"))*
+*(Main article: [[User Manual: Code: model.c|User_Manual:_Code:_model.c]])*
 
 The model infrastructure segment of the library handles tree walking, step calculation, neighbor candidate grouping, and the other bookkeeping aspects of the simulation.
 
@@ -268,7 +268,7 @@ A typical relaxation step works as follows:
 -   Loop over all vertices in order, and for each one:
     -   Expand the current neighbor list (by local dilation or, if selected for "global" checking, to the whole simulation).
     -   Add any necessary pseudovertices (from photospheric boundaries, etc.) to the current vertex's neighbor candidate
-    -   Find the current neighbors by projecting into the vertex's following segment's perpendicular plane, and carrying out the hull algorithm in [physics.c](/User_Manual:_Code:_physics.c "wikilink").
+    -   Find the current neighbors by projecting into the vertex's following segment's perpendicular plane, and carrying out the hull algorithm in [[physics.c|User_Manual:_Code:_physics.c]].
     -   Call all of the force routines, in order, on the prepared vertex
     -   Use the force routines' output to estimate the force on the vertex
     -   Muliply the force by the standard coefficients raised to the global scaling powers, to get a planned step.
@@ -290,25 +290,25 @@ The global boundaries such as the photosphere are implemented by the method of i
 
 Fluxon-specific boundaries are implemented as a final correction to the position of the end vertices in each fluxon: line-tied conditions force the first and last vertices to specific positions; open conditions force the last vertex onto the surface of a large sphere; and plasmoids force the first and last segments to overlap by copying the second-to-last vertex's position and the second vertex's position into the first and last vertices, respectively. Global specification of the open surface is achieved by forcing all open fluxons to begin or end (as appropriate) at specific flux concentrations that are part of the global WORLD data structure.
 
-For more detail, see [User Manual: Code: model.c](/User_Manual:_Code:_model.c "wikilink").
+For more detail, see [[User Manual: Code: model.c|User_Manual:_Code:_model.c]].
 
 ### Geometry package
 
-''(Main article: [User Manual: Code: geometry.c](/User_Manual:_Code:_geometry.c "wikilink")
+''(Main article: [[User Manual: Code: geometry.c|User_Manual:_Code:_geometry.c]]
 
 The geometry package provides two main functions: it contains the hull algorithm used to find the Voronoi cell of each vertex for the magnetic field and force-balance calculation; and it contains an extensive set of utilities for manipulating 2- and 3-vectors. That is important because it aids writing the physics routines in a co-ordinate free manner. While vectors are stored in Cartesian coordinates, the higher level portions of the code (such as the hull calculation and the physics modules) are written in a coordinate free manner using vector primitives implemented in geometry.c.
 
 The package is minimal but implements norm, scalar multiplication, addition, subtraction, dot product, cross product, matrix multiplication and construction of a particular family of projection matrices. It is intended to encapsulate all coordinate-dependent operations, so if you find yourself using the Cartesian components of a vector (say, in a new physics.c module) then you should isolate those operations and put them into geometry.c.
 
-For a full list of entry points and functionality, you should read the main article on [geometry.c](/User_Manual:_Code:_geometry.c "wikilink").
+For a full list of entry points and functionality, you should read the main article on [[geometry.c|User_Manual:_Code:_geometry.c]].
 
 ### Physics package
 
-*(main article: [User Manual: Code: physics.c](/User_Manual:_Code:_physics.c "wikilink"))*
+*(main article: [[User Manual: Code: physics.c|User_Manual:_Code:_physics.c]])*
 
-The physics package contains the microphysics of the simulation. It is a collection of "physics modules" that can be called to act on the force accumulators and other data in each vertex, in the innermost loop of the simulation. Physics modules have a standard interface (defined in physics.h) and are called in order from a queue that is set at runtime. From PDL, the [Flux::World::forces](/User_Manual:_Code:_lux::World "wikilink") method sets and/or retrieves the current force list of a world, as human-readable ASCII strings. (The internal storage format is as a set of function pointers).
+The physics package contains the microphysics of the simulation. It is a collection of "physics modules" that can be called to act on the force accumulators and other data in each vertex, in the innermost loop of the simulation. Physics modules have a standard interface (defined in physics.h) and are called in order from a queue that is set at runtime. From PDL, the [[Flux::World::forces|User_Manual:_Code:_lux::World]] method sets and/or retrieves the current force list of a world, as human-readable ASCII strings. (The internal storage format is as a set of function pointers).
 
-For a description of what forces are currently available, and the recommended set, see [User Manual: Code: physics.c](/User_Manual:_Code:_physics.c "wikilink").
+For a description of what forces are currently available, and the recommended set, see [[User Manual: Code: physics.c|User_Manual:_Code:_physics.c]].
 
 Perl/PDL interface
 ------------------
@@ -321,31 +321,31 @@ In addition to the object definitions, Flux provides a set of PDL autoload scrip
 
 Individual articles discuss in detail the functionality of each object type, and of the autoload library. They are:
 
-[Flux.pm](/User_Manual:_Code:_Flux.pm "wikilink"): a few global utilities of use to all the Flux objects, including the hash-tying mechanism
+[[Flux.pm|User_Manual:_Code:_Flux.pm]]: a few global utilities of use to all the Flux objects, including the hash-tying mechanism
 
 <!-- -->
 
-[Core.pm](/User_Manual:_Code:_Core.pm "wikilink"): A dymamic linker that services the other modules
+[[Core.pm|User_Manual:_Code:_Core.pm]]: A dymamic linker that services the other modules
 
 <!-- -->
 
-[World.pm](/User_Manual:_Code:_World.pm "wikilink"): the Flux::World object, corresponding to the WORLD data structure in the C library
+[[World.pm|User_Manual:_Code:_World.pm]]: the Flux::World object, corresponding to the WORLD data structure in the C library
 
 <!-- -->
 
-[Fluxon.pm](/User_Manual:_Code:_Fluxon.pm "wikilink"): The Flux::Fluxon object, corresponding to the FLUXON data structure in the C library
+[[Fluxon.pm|User_Manual:_Code:_Fluxon.pm]]: The Flux::Fluxon object, corresponding to the FLUXON data structure in the C library
 
 <!-- -->
 
-[Vertex.pm](/User_Manual:_Code:_Vertex.pm "wikilink"): The Flux::Vertex object, corresponding to the VERTEX data structure in the C library
+[[Vertex.pm|User_Manual:_Code:_Vertex.pm]]: The Flux::Vertex object, corresponding to the VERTEX data structure in the C library
 
 <!-- -->
 
-[Concentration.pm](/User_Manual:_Code:_Concentration.pm "wikilink"): The Flux::Concentration object, corresponding to the FLUX_CONCENTRATION data structure in the C library
+[[Concentration.pm|User_Manual:_Code:_Concentration.pm]]: The Flux::Concentration object, corresponding to the FLUX_CONCENTRATION data structure in the C library
 
 <!-- -->
 
-[Autoload files](/User_Manual:_Code:_Autoload "wikilink"): A collection of useful subroutines, stored in a PDL autoload directory for simple access
+[[Autoload files|User_Manual:_Code:_Autoload]]: A collection of useful subroutines, stored in a PDL autoload directory for simple access
 
 IDL interface
 -------------
@@ -355,7 +355,7 @@ There is intended to be an IDL control interface, but it is a low priority. It d
 Energy Calculation
 ==================
 
-A discussion of the energy calculation can be found on the [Energy Calculation](/Energy_Calculation "wikilink") page.
+A discussion of the energy calculation can be found on the [[Energy Calculation|Energy_Calculation]] page.
 
 Running the code
 ================
@@ -365,4 +365,4 @@ More on running the code soon...
 Worked examples
 ===============
 
-[Worked Examples](/User_Manual:_Examples "wikilink") may be found here.
+[[Worked Examples|User_Manual:_Examples]] may be found here.

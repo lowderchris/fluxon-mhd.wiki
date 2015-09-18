@@ -3,7 +3,7 @@ title: User Manual: Code: World.pm
 permalink: /User_Manual:_Code:_World.pm/
 ---
 
-*(back to the [User Manual](/User_Manual "wikilink") or the [code section](/User_Manual:_Code "wikilink"))*
+*(back to the [[User Manual|User_Manual]] or the [code section](/User_Manual:_Code "wikilink"))*
 
 `World.pm` (and its associated XS file, `World.xs`) implements the `Flux::World` object. It consists mostly of methods that act directly on the world as a whole. The main constructors are `str2world` and `read_world`, each of which constructs a new `struct WORLD` using the code in `io.c`.
 
@@ -478,7 +478,7 @@ int
 rw
 
 <td>
-Controls how many CPUs are to be used ([first-stage parallelization](/first-stage_parallelization "wikilink")). Setting this to 0 uses single-threaded code. Setting it to 1 uses the first-stage parallelized code, but specifies just a single workhorse (slave) process. Higher values give greater parallelization.
+Controls how many CPUs are to be used ([[first-stage parallelization|first-stage_parallelization]]). Setting this to 0 uses single-threaded code. Setting it to 1 uses the first-stage parallelized code, but specifies just a single workhorse (slave) process. Higher values give greater parallelization.
 
 <tr>
 <td>
@@ -530,13 +530,13 @@ Constructors & I/O
 
 `$a = read_world($filename);`
 
-This just jumps into the [read_world](/User_Manual:_Code:_io.c#read_world "wikilink") defined in [io.c](/User_Manual:_Code:_io.c "wikilink"), returning an assembled Flux::World object.
+This just jumps into the [[read_world|User_Manual:_Code:_io.c#read_world]] defined in [io.c](/User_Manual:_Code:_io.c "wikilink"), returning an assembled Flux::World object.
 
 ### write_world
 
 `$world->write_world($filename);`
 
-This just trampolines into the [fprint_world](/User_Manual:_Code:_io.c#fprint_world "wikilink") routine found in [io.c](/User_Manual:_Code:_io.c "wikilink"), writing the World object to a file.
+This just trampolines into the [[fprint_world|User_Manual:_Code:_io.c#fprint_world]] routine found in [io.c](/User_Manual:_Code:_io.c "wikilink"), writing the World object to a file.
 
 ### str2world
 
@@ -548,7 +548,7 @@ Converts a Perl string to a World by the stoopidest possible method -- it curren
 
 `$str = $world->string;`
 
-Generates a Perl string representation of a World. (Currently this is done cheesily, by using [fprint_world](/User_Manual:_Code:_io.c#fprint_world "wikilink") to write out the World to a file, and then reading the file back in). Because the stringifier in `fprint_world` is currently the only way to freeze a World, the simplest way to deep-copy a World in memory is:
+Generates a Perl string representation of a World. (Currently this is done cheesily, by using [[fprint_world|User_Manual:_Code:_io.c#fprint_world]] to write out the World to a file, and then reading the file back in). Because the stringifier in `fprint_world` is currently the only way to freeze a World, the simplest way to deep-copy a World in memory is:
 
 `$world2 = str2world($world1->string); # copy $world1 to $world2`
 
@@ -576,7 +576,7 @@ This is meant to produce a longer summary than `_stringify` (above), but for now
 
 This is the generic renderer for FLUX, using PDL's built-in `PDL::Graphics::TriD` module. It renders images to the default 3-D manipulation window. If `$iflag` is a true value, then it will wait while the user manipulates the image, until 'q' is entered *in the graphics window*. If `$range` is specified, it must be a 2x3-PDL containing opposite corners of a region of interest to render, in 3-space. Many options exist, and can be used to manipulate the rendering (see below).
 
-To generate rendered frames as image files, use the PDL::Graphics::TriD built-in function `grabpic3d` after calling `render`. You can also generate rendered movies with [simple_relaxer](/User_Manual:_Code:_Autoload#simple_relaxer "wikilink"), the autoload file that contains FLUX's demo relaxation loop.
+To generate rendered frames as image files, use the PDL::Graphics::TriD built-in function `grabpic3d` after calling `render`. You can also generate rendered movies with [[simple_relaxer|User_Manual:_Code:_Autoload#simple_relaxer]], the autoload file that contains FLUX's demo relaxation loop.
 
 Color values, where present (in the options below) are 3-PDLs with (r,g,b) values in the range \[0,1\].
 
@@ -730,13 +730,13 @@ Given a vertex id, returns that vertex as a Flux::Vertex object, or returns unde
 
 `$lines = $world->polyline;`
 
-Returns a giant 4x*n* PDL containing an (x,y,z,pen) polyline for the whole World. Works by calling [Flux::Fluxon::polyline](/User_Manual:_Code:_Fluxon.pm#polyline "wikilink") for each fluxon, and gluing the results together.
+Returns a giant 4x*n* PDL containing an (x,y,z,pen) polyline for the whole World. Works by calling [[Flux::Fluxon::polyline|User_Manual:_Code:_Fluxon.pm#polyline]] for each fluxon, and gluing the results together.
 
 ### bfield
 
 `$bfield = $world->bfield;`
 
-Returns a giant 6x*n* PDL containing \((x,y,z,B_x,B_y,B_z)\) for every vertex in the World. Works by caling [Flux::Fluxon::bfield](/User_Manual:_Code:_Fluxon.pm#bfield "wikilink") for each fluxon, and gluing the results together. It doesn't generate new bfield values, only returns the contents of each vertex's cache -- so if you don't have a `b_`*foo* force in the force list, or if you haven't recently called `update_forces` (below), then you will get garbage.
+Returns a giant 6x*n* PDL containing \((x,y,z,B_x,B_y,B_z)\) for every vertex in the World. Works by caling [[Flux::Fluxon::bfield|User_Manual:_Code:_Fluxon.pm#bfield]] for each fluxon, and gluing the results together. It doesn't generate new bfield values, only returns the contents of each vertex's cache -- so if you don't have a `b_`*foo* force in the force list, or if you haven't recently called `update_forces` (below), then you will get garbage.
 
 ### energy
 
@@ -748,7 +748,7 @@ Returns the total energy stored in the World, in units of \(\Phi_{fluxon} l^2\).
 
 `$vecs = $world->dump_vecs;`
 
-Returns a 17x*n* PDL containing the \((x, y ,z , B_x, B_y, B_z, F_{sx}, F_{sy}, F_{sz}, F_{vx}, F_{vy}, F_{vz}, r_s, r_v, r_{cl})\) for every vertex in the simulation. Works by calling [Flux::Fluxon::dump_vecs](/User_Manual:_Code:_Fluxon.pm#dump_vecs "wikilink") for each fluxon, and gluing the results together.
+Returns a 17x*n* PDL containing the \((x, y ,z , B_x, B_y, B_z, F_{sx}, F_{sy}, F_{sz}, F_{vx}, F_{vy}, F_{vz}, r_s, r_v, r_{cl})\) for every vertex in the simulation. Works by calling [[Flux::Fluxon::dump_vecs|User_Manual:_Code:_Fluxon.pm#dump_vecs]] for each fluxon, and gluing the results together.
 
 ### closest_vertex
 
@@ -815,7 +815,7 @@ So for normal operation, leave `$globalflag` false.
 
 `$world->update_neighbors_parallel($globalflag)`
 
-Same as `update_neighbors`, but with [first-stage parallelization](/first-stage_parallelization "wikilink"). This is the preferred method to use.
+Same as `update_neighbors`, but with [[first-stage parallelization|first-stage_parallelization]]. This is the preferred method to use.
 
 ### update_force
 
@@ -827,7 +827,7 @@ Does a complete force calculation including neighbor finding. The `$globalflag` 
 
 `$world->update_force_parallal($globalflag);`
 
-Same as `update_force`, but with [first-stage parallelization](/first-stage_parallelization "wikilink").
+Same as `update_force`, but with [[first-stage parallelization|first-stage_parallelization]].
 
 ### relax_step
 
@@ -839,7 +839,7 @@ Performs a relaxation step *without* calculating the forces (you must call `upda
 
 `$world->relax_step_parallel($dt);`
 
-Same as `relax_step`, but with [first-stage parallelization](/first-stage_parallelization "wikilink").
+Same as `relax_step`, but with [[first-stage parallelization|first-stage_parallelization]].
 
 ### new_concentration
 
@@ -853,7 +853,7 @@ Generates a new flux concentration in the world at the given location. `$where` 
 
 `$source = $world->emerge($source_loc, $sink_loc, $flux, $n);`
 
-`emerge` is the opposite of [Flux::Concentration::cancel](/User_Manual:_Code:_Concentration.pm#cancel "wikilink") - it produces a pair of flux concentrations, connected by a single fluxon. If you specify `$vertices` as a 3xN-PDL, then N intermediate vertices will be created, shaping the fluxon exactly. If you only specify `$n` as a Perl or PDL scalar, then that number of vertices are autocreated, connecting the two concentrations in a straight line.
+`emerge` is the opposite of [[Flux::Concentration::cancel|User_Manual:_Code:_Concentration.pm#cancel]] - it produces a pair of flux concentrations, connected by a single fluxon. If you specify `$vertices` as a 3xN-PDL, then N intermediate vertices will be created, shaping the fluxon exactly. If you only specify `$n` as a Perl or PDL scalar, then that number of vertices are autocreated, connecting the two concentrations in a straight line.
 
 ### reconnect
 
@@ -868,21 +868,21 @@ These are routines and methods that are mainly used for testing some of the C ro
 
 ### _ls_dist_test / _p_ls_dist_test
 
-Test the line-segment distance finders in [geometry.c](/User_Manual:_Code:_geometry.c "wikilink").
+Test the line-segment distance finders in [[geometry.c|User_Manual:_Code:_geometry.c]].
 
 ### _projmatrix
 
 Usage: `$matrix = Flux::World::_projmatrix($a0,$a1,$a2,$b0,$b1,$b2)`
 
-Returns a projection matrix that rotates the vector AB into the positive Z direction. Test harness for [projmatrix](/User_Manual:_Code:_geometry.c#projmatrix "wikilink") in [geometry.c](/User_Manual:_Code:_geometry.c "wikilink").
+Returns a projection matrix that rotates the vector AB into the positive Z direction. Test harness for [[projmatrix|User_Manual:_Code:_geometry.c#projmatrix]] in [geometry.c](/User_Manual:_Code:_geometry.c "wikilink").
 
 ### _mat_vmult_3d / _vec_mmult_3d
 
-Test harnesses for the functions of the same names in [geometry.c](/User_Manual:_Code:_geometry.c "wikilink").
+Test harnesses for the functions of the same names in [[geometry.c|User_Manual:_Code:_geometry.c]].
 
 ### _hull_points
 
-Test harness for the function of the same name in [geometry.c](/User_Manual:_Code:_geometry.c "wikilink").
+Test harness for the function of the same name in [[geometry.c|User_Manual:_Code:_geometry.c]].
 
 Interpolation
 -------------
@@ -893,7 +893,7 @@ The main interpolation routine is `interpolate_value`; the ones with leading und
 
 `$val = $world->interpolate_value($name, $location, $global, $vertex_hint);` `$val = $world->interpolate_value($name, $location);`
 
-Interpolates the value corresponding to the [World::Vertex](/User_Manual:_Code:_Vertex.pm "wikilink") hash key `$name` (for example `b_vec`) from the World's vertices, and returns it. You can only apply this to numeric values or vectors. Numeric scalar values are returned as perl scalars, while vectors are returned as 3-PDLs.
+Interpolates the value corresponding to the [[World::Vertex|User_Manual:_Code:_Vertex.pm]] hash key `$name` (for example `b_vec`) from the World's vertices, and returns it. You can only apply this to numeric values or vectors. Numeric scalar values are returned as perl scalars, while vectors are returned as 3-PDLs.
 
 The parameters are:
 
@@ -906,16 +906,16 @@ The parameters are:
 
 `$v = $world->_closest_vertex($x, $global, $vertex_hint)`
 
-*(in World.xs)* This is an interface to [find_vertex_by_location](/User_Manual:_Code:_geometry.c#find_vertex_by_location "wikilink") in [geometry.c](/User_Manual:_Code:_geometry.c "wikilink"). $x should be a 3-PDL. You can omit $global and $vertex_hint in most cases. Returns the VERTEX that is closest to the designated point in 3-space.
+*(in World.xs)* This is an interface to [[find_vertex_by_location|User_Manual:_Code:_geometry.c#find_vertex_by_location]] in [geometry.c](/User_Manual:_Code:_geometry.c "wikilink"). $x should be a 3-PDL. You can omit $global and $vertex_hint in most cases. Returns the VERTEX that is closest to the designated point in 3-space.
 
 ### _closest_simplex
 
 `$vertices = $world->_closest_simplex($x, $global, $vertex_hint)`
 
-*(in World.xs)* This is an interface to [find_simplex_by_location](/User_Manual:_Code:_geometry.c#find_simplex_by_location "wikilink") in [geometry.c](/User_Manual:_Code:_geometry.c "wikilink"). Returns a list ref of vertices that form the nearest simplex, or (if the point is not in the interior of the simulation) a smaller collection of vertices. You can omit $global and $vertex_hint in most cases.
+*(in World.xs)* This is an interface to [[find_simplex_by_location|User_Manual:_Code:_geometry.c#find_simplex_by_location]] in [geometry.c](/User_Manual:_Code:_geometry.c "wikilink"). Returns a list ref of vertices that form the nearest simplex, or (if the point is not in the interior of the simulation) a smaller collection of vertices. You can omit $global and $vertex_hint in most cases.
 
 ### _interpolate_value
 
 `$val = $world->_interpolate_value($x, $global, $vertex_hint, $offset)`
 
-*(in World.xs)* This is an interface to [interpolate_value](/User_Manual:_Code:_geometry.c#interpolate_value "wikilink") in [geometry.c](/User_Manual:_Code:_geometry.c "wikilink"). Returns the value at the given byte offset from the start of a VERTEX structure, interpolated to the given point using a nearby simplex.
+*(in World.xs)* This is an interface to [[interpolate_value|User_Manual:_Code:_geometry.c#interpolate_value]] in [geometry.c](/User_Manual:_Code:_geometry.c "wikilink"). Returns the value at the given byte offset from the start of a VERTEX structure, interpolated to the given point using a nearby simplex.

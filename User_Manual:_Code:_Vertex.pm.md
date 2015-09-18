@@ -3,7 +3,7 @@ title: User Manual: Code: Vertex.pm
 permalink: /User_Manual:_Code:_Vertex.pm/
 ---
 
-*(back to the [User Manual](/User_Manual "wikilink") or the [code section](/User_Manual:_Code "wikilink"))*
+*(back to the [[User Manual|User_Manual]] or the [code section](/User_Manual:_Code "wikilink"))*
 
 `Vertex.pm` (and its associated XS file, `Vertex.xs`) implements the `Flux::Vertex` object. It consists mostly of methods that act specifically on one vertex.
 
@@ -14,7 +14,7 @@ All Flux::Vertex objects have a unique integer label each. Vertex labels between
 Hash structure
 ==============
 
-In addition to the basics of location, label fluxon association and links along the fluxon, vertices contain fields describing the web of neighbor relations and many vectors relevant to the force and relaxation-step calculations. The hash elements follow closely the [VERTEX](/User_Manual:_Data_Structures#VERTEX "wikilink") data structure defined in the C library.
+In addition to the basics of location, label fluxon association and links along the fluxon, vertices contain fields describing the web of neighbor relations and many vectors relevant to the force and relaxation-step calculations. The hash elements follow closely the [[VERTEX|User_Manual:_Data_Structures#VERTEX]] data structure defined in the C library.
 
 <table border=2>
 <tr>

@@ -3,7 +3,7 @@ title: User Manual: Code: geometry.c
 permalink: /User_Manual:_Code:_geometry.c/
 ---
 
-*(Return to [Code](/User_Manual:_Code "wikilink") or the [User Manual](/User_Manual "wikilink"))*
+*(Return to [[Code|User_Manual:_Code]] or the [User Manual](/User_Manual "wikilink"))*
 
 `geometry.c` is a geometry manipulation package for FLUX. The core of FLUX is coordinate free and deals with vectors as such; the code in `geometry.c` uses Cartesian coordinates and implements many basic, familiar vector functions from norm and dot product, through complex algorithm such as the hull finder. Here's a list, sorted in rough order of complexity, of all the routines.
 
@@ -352,7 +352,7 @@ The main algorithm is based on a description by Preparata and Shamos, and relies
 
 This is the current main hull-finding algorithm, hence the hot spot for the simulation as a whole. It has identical calling conventions to `hull_2d` above, but does not require that the `horde` be presorted. Instead, the neighbors are sorted on the fly using insertion sort. Even though insertion sort is notoriously slow on arrays (because it requires frequent recopying of all the data in the array), this is a big win because out of hundreds to thousands of candidate neighbors only (on average) about 7 are kept, so the copying is not a big hit compared to sorting the list of hundreds to thousands of candidates.
 
-The [hull algorithm](/User_Manual:_hull_algorithm "wikilink") is straightforward in concept but tricky to parse out of the code because of all the special cases.
+The [[hull algorithm|User_Manual:_hull_algorithm]] is straightforward in concept but tricky to parse out of the code because of all the special cases.
 
 ### check_hullpoint
 
@@ -424,4 +424,4 @@ A few routines exist only to trade off unnecessary computational accuracy for sp
 
 Because the `a` field of each VERTEX is only used to sort by angle, and not for any quantitative purpose, any monotonically increasing function of angle will do. The arctan is computationally expensive, so atan2_oct gives a sleazy approximation by treating the unit circle as an octagon -- rather than integrated distance along the circumference of a unit circle, it returns integrated distance along the circumference of an octagon with vertices on the X and Y axes and the 45-degree lines, and total perimeter \(2\pi\). This is much faster because no convergent series is required.
 
-atan2_oct isn't called directly; instead it is invoked with the macro `ATAN2`, which can be switched between `atan2` and `atan2_oct` by a `#define` in [geometry.h](/User_Manual:_Code:_headers#geometry.h "wikilink").
+atan2_oct isn't called directly; instead it is invoked with the macro `ATAN2`, which can be switched between `atan2` and `atan2_oct` by a `#define` in [[geometry.h|User_Manual:_Code:_headers#geometry.h]].

@@ -3,7 +3,7 @@ title: User Manual: Code: Misc: fluxon placement fs
 permalink: /User_Manual:_Code:_Misc:_fluxon_placement_fs/
 ---
 
-`fluxon_placement_fs` is a PDL routine that uses [Floyd-Steinberg dithering](http://en.wikipedia.org/wiki/Floyd-Steinberg_dithering) to place fluxons on a boundary image. It works reasonably well for fields that have sufficient detail to randomize the placement of individual fluxons, but for fields without sufficient detail it fails miserably. See also [fluxon_placement_hilbert](/User_Manual:_Code:_Misc:_fluxon_placement_hilbert "wikilink").
+`fluxon_placement_fs` is a PDL routine that uses [Floyd-Steinberg dithering](http://en.wikipedia.org/wiki/Floyd-Steinberg_dithering) to place fluxons on a boundary image. It works reasonably well for fields that have sufficient detail to randomize the placement of individual fluxons, but for fields without sufficient detail it fails miserably. See also [[fluxon_placement_hilbert|User_Manual:_Code:_Misc:_fluxon_placement_hilbert]].
 
 *Usage*:
 
@@ -19,4 +19,4 @@ Floyd-Steinberg only approximately conserves signed flux, and certainly doesn't 
 
 Here are some sample images showing the quality of match between the dithering algorithm and an MDI magnetogram with different values of the approximate fluxon count parameter:
 
-[300px](/image:_fluxon_placement_fs_orig.png "wikilink") [300px](/image:_fluxon_placement_fs_100.png "wikilink") [300px](/image:_fluxon_placement_fs_300.png "wikilink") [300px](/image:_fluxon_placement_fs_1000.png "wikilink") [300px](/image:_fluxon_placement_fs_3000.png "wikilink")
+[[300px|image:_fluxon_placement_fs_orig.png]] [300px](/image:_fluxon_placement_fs_100.png "wikilink") [300px](/image:_fluxon_placement_fs_300.png "wikilink") [300px](/image:_fluxon_placement_fs_1000.png "wikilink") [300px](/image:_fluxon_placement_fs_3000.png "wikilink")

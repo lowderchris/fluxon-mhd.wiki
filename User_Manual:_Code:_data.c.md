@@ -3,11 +3,11 @@ title: User Manual: Code: data.c
 permalink: /User_Manual:_Code:_data.c/
 ---
 
-*(Return to [Code](/User_Manual:_Code "wikilink") or the [User Manual](/User_Manual "wikilink"))*
+*(Return to [[Code|User_Manual:_Code]] or the [User Manual](/User_Manual "wikilink"))*
 
 `data.c` contains low-level interface routines for the basic structures in FLUX. Here the components of the package are separated by major function.
 
-The [data structures](/User_Manual:_Data_Structures "wikilink") are described in more detail on their own [page](/User_Manual:_Data_Structures "wikilink").
+The [[data structures|User_Manual:_Data_Structures]] are described in more detail on their own [page](/User_Manual:_Data_Structures "wikilink").
 
 constructors/destructors
 ========================
@@ -40,7 +40,7 @@ If you feed in a nonzero `label`, then `new_vertex` will create a `VERTEX` struc
 
 `void delete_vertex(VERTEX *v)`
 
-This cleanly unlinks a vertex from the world structure (by calling `unlink_vertex`, below), and deallocates it. There are some nuances in how `unlink_vertex` works, so if you're doing anything tricky, check `unlink_vertex` and examine the code in (e.g.) `fluxon_auto_open`, over in [model.c](/User_Manual:_Code:_model.c "wikilink").
+This cleanly unlinks a vertex from the world structure (by calling `unlink_vertex`, below), and deallocates it. There are some nuances in how `unlink_vertex` works, so if you're doing anything tricky, check `unlink_vertex` and examine the code in (e.g.) `fluxon_auto_open`, over in [[model.c|User_Manual:_Code:_model.c]].
 
 ### new_flux_concentration
 
@@ -63,7 +63,7 @@ initializers
 
 This is a helper routine for `delete_vertex` (above), but may be useful standalone. This excises a vertex from the entire world, including extricating it from the web of neighbor relations. In particular, it follows every neighbor/nearby link and removes the given vertex from the nearby/neighbor lists of the neighbors. The surrounding vertices on the same fluxon are linked together, and the next/prev and line pointers are set to NULL. After `unlink_vertex`, the vertex is ready to be deallocated.
 
-Because `unlink_vertex` unlinks the VERTEX from its parent FLUXON, there are some cases that are particularly tricky. If you unlink the VERTEX from the surrounding linked list first, for example, `unlink_vertex` will assume that it is a start or end vertex for the fluxon as a whole, and clear the `start` and `end` fields of the FLUXON itself. If you are going to do anything like that, check the plasmoid case in `fluxon_auto_open`, in [data.c](/User_Manual:_Code:_data.c "wikilink").
+Because `unlink_vertex` unlinks the VERTEX from its parent FLUXON, there are some cases that are particularly tricky. If you unlink the VERTEX from the surrounding linked list first, for example, `unlink_vertex` will assume that it is a start or end vertex for the fluxon as a whole, and clear the `start` and `end` fields of the FLUXON itself. If you are going to do anything like that, check the plasmoid case in `fluxon_auto_open`, in [[data.c|User_Manual:_Code:_data.c]].
 
 ### add_vertex_pos
 
@@ -144,7 +144,7 @@ Just a convenience function for `tree_walker`, below.
 
 `long tree_walker(void *tree, int label_offset, int link_offset, long ((*func)()), int depth)`
 
-This is a generic execute-something-on-the-whole-tree routine. You feed in a function pointer, and the function gets called once per node of the tree, in label order. It's called as `func(void *node, int depth)` on each iteration of the walker. Such functions are called "springboards" within the code. The implementation is a little awkward: if your function to be executed requires any parameters other than the node itself, then you must allocate a global variable, fill it with parameters in your main routine, and then declare a separate springboard routine that uses the global variable. A good example is [world_update_neighbors](/User_Manual:_Code:_model.c#world_update_neighbors "wikilink"), in [model.c](/User_Manual:_Code:_model.c "wikilink").
+This is a generic execute-something-on-the-whole-tree routine. You feed in a function pointer, and the function gets called once per node of the tree, in label order. It's called as `func(void *node, int depth)` on each iteration of the walker. Such functions are called "springboards" within the code. The implementation is a little awkward: if your function to be executed requires any parameters other than the node itself, then you must allocate a global variable, fill it with parameters in your main routine, and then declare a separate springboard routine that uses the global variable. A good example is [[world_update_neighbors|User_Manual:_Code:_model.c#world_update_neighbors]], in [model.c](/User_Manual:_Code:_model.c "wikilink").
 
 ### tree_insert
 

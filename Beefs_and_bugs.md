@@ -8,7 +8,7 @@ Current
 
 ### Occasional crash-and-burn when reconnecting
 
-Time-dependent runs with reconnection occasionally crash-and-burn. Problems with memory allocation? [Zowie](/User:Zowie "wikilink") 15:06, 28 January 2009 (MST)
+Time-dependent runs with reconnection occasionally crash-and-burn. Problems with memory allocation? [drzowie](/drzowie) 15:06, 28 January 2009 (MST)
 
 A related observation: runs that involve reconnection are not exactly reproducible. They give slightly different answers each time. It is not yet clear whether that is due to reconncetion not being reliable, or to memory not being treated correctly in some way. My money is on the latter, since that would also explain the crash-and-burn problem.
 
@@ -38,13 +38,13 @@ Possible fix: pushing $w onto an array before you undef it.
 
 ### Occasional high-force vertices at fluxon ends
 
-Sometimes the last-but-one vertex on a fluxon would "freeze" and accumulate large forces, coming to dominate the overall sim. That was because it was interacting with its image through the photosphere, giving it an r_cl of 10^-17 or less (double-precision roundoff). Since motion is scaled according to the closest-approach neighbor, the vertex would get frozen. The solution is to prevent the first or last segments of non-plasmoid fluxons from interacting directly with image fluxels. [Zowie](/User:Zowie "wikilink") 15:04, 28 January 2009 (MST)
+Sometimes the last-but-one vertex on a fluxon would "freeze" and accumulate large forces, coming to dominate the overall sim. That was because it was interacting with its image through the photosphere, giving it an r_cl of 10^-17 or less (double-precision roundoff). Since motion is scaled according to the closest-approach neighbor, the vertex would get frozen. The solution is to prevent the first or last segments of non-plasmoid fluxons from interacting directly with image fluxels. [drzowie](/drzowie) 15:04, 28 January 2009 (MST)
 
 ### Relaxations are not exactly reproducible
 
 -   Relaxations are not exactly reproducible -- multiple instances of FLUX yield slightly different answers for the same initial conditions.
 
-This may be related to the "breakdown" errors that we occasonally see in time-dependent sims. It appears that some memory may be used without initialization, but the code is probably stable enough to recover in all but an infinitesimal number of cases. [Zowie](/User:Zowie "wikilink") 13:34, 28 January 2009 (MST)
+This may be related to the "breakdown" errors that we occasonally see in time-dependent sims. It appears that some memory may be used without initialization, but the code is probably stable enough to recover in all but an infinitesimal number of cases. [drzowie](/drzowie) 13:34, 28 January 2009 (MST)
 
 Investigation:
 
@@ -64,7 +64,7 @@ Investigation:
 -   -   Present solution is to try to re-index fluxon labels in input (.flx) file, but long term adjustments to FLUX code may be preferable
     -   See my RunsOfFLUX page [1](http://solar.physics.montana.edu/home/www/reu/2008/cplumber/RunsOfFLUX.html) with some of the data/errors from my FLUX runs for more info
 
-*Fixed -- the problem was the autocreation of end vertices for newly read fluxons in `io.c`: autocreated end vertices have negative values based on the fluxon's id number by a simple formula. Extended the formula to not include the range -1 -- -10. [Zowie](/User:Zowie "wikilink") 09:47, 18 July 2008 (MDT)*
+*Fixed -- the problem was the autocreation of end vertices for newly read fluxons in `io.c`: autocreated end vertices have negative values based on the fluxon's id number by a simple formula. Extended the formula to not include the range -1 -- -10. [drzowie](/drzowie) 09:47, 18 July 2008 (MDT)*
 
 ### Problems with accuracy:
 
@@ -85,11 +85,11 @@ Investigation:
 -   -   The new vertex distribution pseudoforce caused problems in Montana
     -   When Laurel uses the new vertex pseudoforce that distributes vertices along the fluxon it causes the system to hairball in a few instances: generally it is the last fluxon that has problems, and it is only when that fluxon has too few vertices. So far, fiddling with the scalar parameters in front of each of the vertex pseudoforces hasn't yielded the correct combination.
 
-These problems happened because the vertex pseudoforce didn't scale properly with distance (ie not the same way as the other force law components). The current pseudoforce, `f_vertex4`, seems to solve that problem. [zowie](/User:zowie "wikilink") 14:55, 27 September 2007 (MDT)
+These problems happened because the vertex pseudoforce didn't scale properly with distance (ie not the same way as the other force law components). The current pseudoforce, `f_vertex4`, seems to solve that problem. [drzowie](/drzowie) 14:55, 27 September 2007 (MDT)
 
 ### `fix_curvature`
 
-Fix_curvature caused problems on vertex removal, due to some bookkeeping errors in the `unlink_vertex` routine. Those appear to be fixed now in the current CVS. I wrote a simple verifier, `neighbor_check` in the PDL side, that can be used to verify correctness of the neighbor linking structure. It is in </code>.../flux/pdl/PDL/neighbor_check.pdl</code>. [zowie](/User:zowie "wikilink") 14:57, 27 September 2007 (MDT)
+Fix_curvature caused problems on vertex removal, due to some bookkeeping errors in the `unlink_vertex` routine. Those appear to be fixed now in the current CVS. I wrote a simple verifier, `neighbor_check` in the PDL side, that can be used to verify correctness of the neighbor linking structure. It is in </code>.../flux/pdl/PDL/neighbor_check.pdl</code>. [drzowie](/drzowie) 14:57, 27 September 2007 (MDT)
 
 ### Field line crossing
 
@@ -98,4 +98,4 @@ For at least some runs of FLUX, virtually every line displays something like the
 -   -   This is probably due to lines crossing at some point
     -   This can become a major problem in more complex simulations
 
-*This appears to be harmless but I will look into it more over the weekend (hopefully)* [Zowie](/User:Zowie "wikilink") 18:02, 17 July 2008 (MDT) I think this was resolved a while ago; will retire it shortly.
+*This appears to be harmless but I will look into it more over the weekend (hopefully)* [drzowie](/drzowie) 18:02, 17 July 2008 (MDT) I think this was resolved a while ago; will retire it shortly.

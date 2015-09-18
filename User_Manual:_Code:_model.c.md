@@ -3,7 +3,7 @@ title: User Manual: Code: model.c
 permalink: /User_Manual:_Code:_model.c/
 ---
 
-*(Return to [Code](/User_Manual:_Code "wikilink") or the [User Manual](/User_Manual "wikilink"))*
+*(Return to [[Code|User_Manual:_Code]] or the [User Manual](/User_Manual "wikilink"))*
 
 `model.c` contains the high level entry points for running a simulation.
 
@@ -14,7 +14,7 @@ Entry points
 
 `int world_check(WORLD *a)`
 
-Performs some cursory checks on validness of a WORLD. This gets called automatically by [read_world](/User_Manual:_Code:_io.c#read_world "wikilink"), but could be handy elsewhere too. If the world was OK, returns 0. Minor tweaks are performed on the World in the course of checking (such as deleting duplicate VERTEXes). If these happened, then it returns 1. If the world seems to be incorrectably bad, returns -1. Error/warning messages are printed to stderr.
+Performs some cursory checks on validness of a WORLD. This gets called automatically by [[read_world|User_Manual:_Code:_io.c#read_world]], but could be handy elsewhere too. If the world was OK, returns 0. Minor tweaks are performed on the World in the course of checking (such as deleting duplicate VERTEXes). If these happened, then it returns 1. If the world seems to be incorrectably bad, returns -1. Error/warning messages are printed to stderr.
 
 ### world_update_neighbors
 

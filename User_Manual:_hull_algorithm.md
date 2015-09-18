@@ -12,7 +12,7 @@ The neighbor algorithm accepts a collection of *neighbor candidates*, and return
 Voronoi cell construction: an algorithm for sorted points
 ---------------------------------------------------------
 
-The original hull algorithm in FLUX ([hull_2d](/User_Manual:_Code:_geometry.c#hull_2d "wikilink")) required a collection of points pre-sorted by angle. The algorithm works by constructing the perpendicular bisector of the line segment connecting each candidate neighbor with the central point (at the origin). The perpendicular bisector divides the plane into points which are closer to the origin or closer to the candidate. The smallest hull that can be constructed of such bisectors around the origin is the origin's Voronoi cell.
+The original hull algorithm in FLUX ([[hull_2d|User_Manual:_Code:_geometry.c#hull_2d]]) required a collection of points pre-sorted by angle. The algorithm works by constructing the perpendicular bisector of the line segment connecting each candidate neighbor with the central point (at the origin). The perpendicular bisector divides the plane into points which are closer to the origin or closer to the candidate. The smallest hull that can be constructed of such bisectors around the origin is the origin's Voronoi cell.
 
 The hull vertices are the intersections of the perpendicular bisectors of the line segments between the origin and each adjacent neighbor.
 
@@ -32,9 +32,9 @@ To further save time, the current algorithm uses a crude approximation to the ar
 Voronoi cell construction: an example
 -------------------------------------
 
-[left|300px](/Image:hull_construction.png "wikilink")
+[[left|300px|Image:hull_construction.png]]
 
-The figure at left illustrates the process of FLUX's unsorted hull algorithm, [hull_2d_us()](/User_Manual:_Code:_geometry.c#hull_2d_us "wikilink"), operating on a central fluxel (at the origin; marked "O" and colored red) and six other neighbor candidate fluxels, projected into the plane (located around the origin; numbered and colored grey).
+The figure at left illustrates the process of FLUX's unsorted hull algorithm, [[hull_2d_us()|User_Manual:_Code:_geometry.c#hull_2d_us]], operating on a central fluxel (at the origin; marked "O" and colored red) and six other neighbor candidate fluxels, projected into the plane (located around the origin; numbered and colored grey).
 
 Step 1:The code examines candidate 1 by constructing the perpendicular bisector of the line segment joining 1 and O. There are no other neighbors in the current neighbor list, so the only hull vertex (H1) is open and encloses an entire half-plane. Candidate 1 is renamed neighbor 1 (indicated by being colored green and labeled N1).
 

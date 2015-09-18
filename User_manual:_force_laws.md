@@ -3,11 +3,11 @@ title: User Manual: Force Laws
 permalink: /User_Manual:_Force_Laws/
 ---
 
-FLUX relaxes the fluxon grid to an equilibrium between forces. The forces are calculated by routines in [physics.c](/User_Manual:_Code:_physics.c "wikilink"). You queue up the force laws at run time. They are accessible by name from the Perl side. Force routines have a well-defined interface, so that they may be mixed and matched at the code level (but, of course, they lead to different physics).
+FLUX relaxes the fluxon grid to an equilibrium between forces. The forces are calculated by routines in [[physics.c|User_Manual:_Code:_physics.c]]. You queue up the force laws at run time. They are accessible by name from the Perl side. Force routines have a well-defined interface, so that they may be mixed and matched at the code level (but, of course, they lead to different physics).
 
-The force law queue is maintained as an array of function pointers, in the [WORLD](/User_Manual:_Data_Structures#WORLD "wikilink") data structure. You can access it using the [World::forces](/User_Manual:_Perl_Interface#forces "wikilink") method from the Perl interface. The force routines are executed in order on each vertex, accumulating both vector forces and their sum-of-components into the corresponding [VERTEX](/User_Manual:_Data_Structures#VERTEX "wikilink").
+The force law queue is maintained as an array of function pointers, in the [[WORLD|User_Manual:_Data_Structures#WORLD]] data structure. You can access it using the [World::forces](/User_Manual:_Perl_Interface#forces "wikilink") method from the Perl interface. The force routines are executed in order on each vertex, accumulating both vector forces and their sum-of-components into the corresponding [VERTEX](/User_Manual:_Data_Structures#VERTEX "wikilink").
 
-Two types of force are handled: *segment-centered* and *vertex-centered* forces. Vertex centered forces, such as the [|curvature](/User_Manual:_Lorentz_Force "wikilink") component of the Lorentz force, accumulate into one vector and segment centered forces, such as the [|magnetic pressure](/User_Manual:_Lorentz_Force "wikilink") component, accumulate into another. The stepping software averages the segment-centered forces from the segment before each vertex and the segment following that vertex, and adds that mean to the vertex force, to get the resultant total force for step calculation.
+Two types of force are handled: *segment-centered* and *vertex-centered* forces. Vertex centered forces, such as the [[|curvature|User_Manual:_Lorentz_Force]] component of the Lorentz force, accumulate into one vector and segment centered forces, such as the [|magnetic pressure](/User_Manual:_Lorentz_Force "wikilink") component, accumulate into another. The stepping software averages the segment-centered forces from the segment before each vertex and the segment following that vertex, and adds that mean to the vertex force, to get the resultant total force for step calculation.
 
 Force routines may also be used to calculate ancillary parameters. In particular, some forces just calculate the magnetic field, or the magnetic energy.
 
@@ -32,7 +32,7 @@ Early results with FLUX used `f_pressure_equi2`, `f_curvature`, and `f_vertex`.
 Current forces and status
 =========================
 
-'' **This table is being edited... please stand by...** '' [Zowie](/User:Zowie "wikilink") 17:22, 20 August 2007 (MDT)
+'' **This table is being edited... please stand by...** '' [drzowie](/drzowie) 17:22, 20 August 2007 (MDT)
 
 <table border=1>
 <tr>
