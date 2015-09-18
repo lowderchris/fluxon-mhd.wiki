@@ -5,6 +5,8 @@ permalink: /Field_Line_Universal_relaXer/
 
 *News: FLUX 2.3 released 1-May-2009; get it [here (496 kb)](http://flux.boulder.swri.edu/files/flux-2.2.tar.gz).*
 
+[[/images/Carpet-figure.png]]
+![Carpet figure](https://github.com/d-lamb/fluxon-mhd/wiki/images/Carpet-figure.png)
 [200px](/Image:carpet-figure.png "wikilink") [270px](/Image:twisted-loop-figure.png "wikilink")
 
 The Field Line Universal relaXer (**FLUX**) is a [fluxon model](/fluxon_model "wikilink") that follows magnetic field evolution in a conductive atmosphere, with exactly prescribed field topology. It has been used to solve plasma problems that are quasi-static and involve low \(\beta\). As of the 1-May-2009 release, FLUX can also handle the \(\beta\approx 1\) case and plasma dynamics, though these features are currently considered experimental. FLUX can be used to study time-dependent 3-D field evolution with a desktop workstation or laptop computer, and is intended for studying CME onset and related eruptive events in the solar corona.
