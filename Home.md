@@ -182,24 +182,24 @@ There have been many. Mediawiki doesn't like to deal with huge files, so it does
 Useful movies & plots
 ---------------------
 
-Here's a link to a page of [useful movies and plots](/useful_movies_and_plots "wikilink") for presentations...
+Here's a link to a page of [[useful movies and plots|Useful_movies_and_plots]] for presentations...
 
 Current projects
 ================
 
-A page of [current projects](/current "wikilink") shows some of the investigations that use FLUX.
+A page of [[current projects|Current]] shows some of the investigations that use FLUX.
 
 User's Manual
 =============
 
-A [user's/programmer's manual](/User_Manual "wikilink") is in progress.
+A [[user's/programmer's manual|User_Manual]] is in progress.
 
 It is largely a programmer's reference, containing descriptions of the routines and calling conventions in the libraries and code, and some of the design ideas that went into them. It is being expanded to include more examples on how to use the code.
 
 Beefs/bugs
 ==========
 
-Track [Beefs and bugs](/Beefs_and_bugs "wikilink") here.
+Track [[Beefs and bugs|Beefs_and_bugs]] here.
 
 Author(s)
 =========
