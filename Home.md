@@ -6,6 +6,7 @@ permalink: /Field_Line_Universal_relaXer/
 *News: FLUX 2.3 released 1-May-2009; get it [here (496 kb)](http://flux.boulder.swri.edu/files/flux-2.2.tar.gz).*
 
 [[/images/Carpet-figure.png]]
+[[images/Carpet-figure.png]]
 ![Carpet figure](https://github.com/d-lamb/fluxon-mhd/wiki/images/Carpet-figure.png)
 [200px](/Image:carpet-figure.png "wikilink") [270px](/Image:twisted-loop-figure.png "wikilink")
 
