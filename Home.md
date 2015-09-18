@@ -5,7 +5,7 @@
 [[images/Carpet-figure.png]]
 [[images/Twisted-loop-figure.png]]
 
-The Field Line Universal relaXer (**FLUX**) is a [fluxon] that follows magnetic field evolution in a conductive atmosphere, with exactly prescribed field topology. It has been used to solve plasma problems that are quasi-static and involve low \(\beta\). As of the 1-May-2009 release, FLUX can also handle the \(\beta\approx 1\) case and plasma dynamics, though these features are currently considered experimental. FLUX can be used to study time-dependent 3-D field evolution with a desktop workstation or laptop computer, and is intended for studying CME onset and related eruptive events in the solar corona.
+The Field Line Universal relaXer (**FLUX**) is a [[fluxon]] that follows magnetic field evolution in a conductive atmosphere, with exactly prescribed field topology. It has been used to solve plasma problems that are quasi-static and involve low \(\beta\). As of the 1-May-2009 release, FLUX can also handle the \(\beta\approx 1\) case and plasma dynamics, though these features are currently considered experimental. FLUX can be used to study time-dependent 3-D field evolution with a desktop workstation or laptop computer, and is intended for studying CME onset and related eruptive events in the solar corona.
 
 FLUX is [free software](http://en.wikipedia.org/wiki/Free_software), available under the [GPLv2](http://www.gnu.org/licenses/old-licenses/gpl-2.0.txt) license. It depends only on other free software, notably [GCC](http://gcc.gnu.org), [Perl](http://www.perl.org) and [PDL](http://pdl.perl.org). Rendering uses [openGL](http://www.opengl.org).
 
