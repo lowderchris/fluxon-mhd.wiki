@@ -1,7 +1,4 @@
----
-title: Field Line Universal relaXer
-permalink: /Field_Line_Universal_relaXer/
----
+# Field Line Universal relaXer
 
 *News: FLUX 2.3 released 1-May-2009; get it [here (496 kb)](http://flux.boulder.swri.edu/files/flux-2.2.tar.gz).*
 
