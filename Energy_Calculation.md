@@ -32,7 +32,7 @@ The energy calculation is done in two different ways, depending on if the `e_sim
 
 This method of energy calculation works by flux equipartition. That is to say, that we assume that the total magnetic flux \(\Phi,\) in the cell is divided into each of the triangles and the amount of flux \(\phi_i,\) is proportional to the angle, \(a_i,\) of the triangle.
 
-[thumb|200 px|right|closed Voronoi cell](/Image:closed_voronoi.png "wikilink")
+[[images/Closed_voronoi.png]]
 
 The energy contained in a given magnetic field (uniform) is
 
@@ -54,7 +54,7 @@ We do this because \(d\Phi/d\theta\) is a constant due to the equi-angular flux 
 
 \(d\Phi=\frac{\Phi}{2\pi}d\theta.\)
 
-Now we need to calculate \(dA/d\theta\). From the figure [thumb|300px|right|Voronoi trangle and differential of a Voronoi triangle.](/Image:energy.png "wikilink") we have
+Now we need to calculate \(dA/d\theta\). From the figure [[images/Energy.png]] we have
 
 \(r=\frac{r_{o}}{\cos\theta}\)
 
