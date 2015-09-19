@@ -1,5 +1,5 @@
 # User Manual: Code: Concentration.pm
-*(back to the [[User Manual|User_Manual]] or the [code section](/User_Manual:_Code "wikilink"))*
+*(back to the [[User Manual|User_Manual]] or the [[code section|User_Manual:_Code]])*
 
 `Concentration.pm` (and its associated XS file, `Concentration.xs`) implements the `Flux::Concentration` object.
 

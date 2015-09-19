@@ -6,7 +6,7 @@ __NOTOC__
 About Laurel Rachmeler
 ----------------------
 
-[[frame|left|Laurel Rachmeler|Image:laurel.JPG]] I am currently a 4th year graduate student at the University of Colorado at Boulder in the Astrophysical and Planetary Sciences Dept. I work with Dr. Craig DeForest at Southwest Research Institute in Boulder on modeling low-beta magnetic fields. I use a novel computer code called [FLUX](/Main_Page "wikilink") to do this, which treats the field as a collection of discrete 'fieldlines' as opposed to a collection of values on a 3-D grid.
+[[frame|left|Laurel Rachmeler|Image:laurel.JPG]] I am currently a 4th year graduate student at the University of Colorado at Boulder in the Astrophysical and Planetary Sciences Dept. I work with Dr. Craig DeForest at Southwest Research Institute in Boulder on modeling low-beta magnetic fields. I use a novel computer code called [[FLUX|Main_Page]] to do this, which treats the field as a collection of discrete 'fieldlines' as opposed to a collection of values on a 3-D grid.
 
 About the Science
 -----------------

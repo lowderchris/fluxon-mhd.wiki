@@ -119,11 +119,11 @@ Initial conditions 1
 `> Zoran`
 `>`
 
-[[300px|image:_May12_from_zoran_1A.jpg]] [300px](/image:_May12_from_zoran_1B.jpg "wikilink")
+[[300px|image:_May12_from_zoran_1A.jpg]] [[300px|image:_May12_from_zoran_1B.jpg]]
 
-[[300px|image:_May12_from_zoran_2A.jpg]] [300px](/image:_May12_from_zoran_2B.jpg "wikilink")
+[[300px|image:_May12_from_zoran_2A.jpg]] [[300px|image:_May12_from_zoran_2B.jpg]]
 
-[[media: May12_zoran_bipole_dipole.f|media:_May12_zoran_bipole_dipole.f]] [media: May12_zoran_pmesh.out](/media:_May12_zoran_pmesh.out "wikilink") [media: May12_zoran_tmesh.out](/media:_May12_zoran_tmesh.out "wikilink")
+[[media: May12_zoran_bipole_dipole.f|media:_May12_zoran_bipole_dipole.f]] [[media: May12_zoran_pmesh.out|media:_May12_zoran_pmesh.out]] [[media: May12_zoran_tmesh.out|media:_May12_zoran_tmesh.out]]
 
 Initial conditions 2
 --------------------
@@ -176,7 +176,7 @@ Initial conditions 2
 `Best regards,`
 `Zoran`
 
-[[media: May12_zoran_read2d.f|media:_May12_zoran_read2d.f]] [media: May12_zoran_br_dipole_bipole.dat.gz](/media:_May12_zoran_br_dipole_bipole.dat.gz "wikilink") [media: May12_zoran_br_dipole_bipole_2.dat.gz](/media:_May12_zoran_br_dipole_bipole_2.dat.gz "wikilink")
+[[media: May12_zoran_read2d.f|media:_May12_zoran_read2d.f]] [[media: May12_zoran_br_dipole_bipole.dat.gz|media:_May12_zoran_br_dipole_bipole.dat.gz]] [[media: May12_zoran_br_dipole_bipole_2.dat.gz|media:_May12_zoran_br_dipole_bipole_2.dat.gz]]
 
 Strategy
 ========
@@ -259,7 +259,7 @@ M_{s}
 Initial condition comparison
 ============================
 
-[[400px|image:_May12_from_Craig_case1.gif]] [400px](/image:_May12_from_Craig_case2.gif "wikilink")
+[[400px|image:_May12_from_Craig_case1.gif]] [[400px|image:_May12_from_Craig_case2.gif]]
 
 Four-panel comparison shows that I match OK with Zoran, though I do better with a small offset (about 1/30 of a pixel). This four-panel plot is done on Zoran's irregular a priori (lon, lat) grid, which is why the axes are in arbitrary units.
 

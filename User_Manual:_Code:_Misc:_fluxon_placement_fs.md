@@ -15,4 +15,4 @@ Floyd-Steinberg only approximately conserves signed flux, and certainly doesn't 
 
 Here are some sample images showing the quality of match between the dithering algorithm and an MDI magnetogram with different values of the approximate fluxon count parameter:
 
-[[300px|image:_fluxon_placement_fs_orig.png]] [300px](/image:_fluxon_placement_fs_100.png "wikilink") [300px](/image:_fluxon_placement_fs_300.png "wikilink") [300px](/image:_fluxon_placement_fs_1000.png "wikilink") [300px](/image:_fluxon_placement_fs_3000.png "wikilink")
+[[300px|image:_fluxon_placement_fs_orig.png]] [[300px|image:_fluxon_placement_fs_100.png]] [[300px|image:_fluxon_placement_fs_300.png]] [[300px|image:_fluxon_placement_fs_1000.png]] [[300px|image:_fluxon_placement_fs_3000.png]]

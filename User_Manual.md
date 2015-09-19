@@ -13,7 +13,7 @@ What's it good for?
 
 *"How do you solve problems that you don't already know the answer to?"* - a solar MHD modeler, 2005
 
-FLUX is a bit unusual in that it is adapted for a different set of boundary conditions than most other [[MHD|MHD]] or [NLFFF](/NLFFF "wikilink") codes. The input boundary condition is a topology rather than a field angle at the boundary. Codes with fixed or arbitrary grids model field angle and strength explicitly everywhere; to visualize the topology, one shoots field lines through the calculated fields in the simulation arena. Field direction and strength at arbitrary locations are secondary variables for FLUX, an dust be interpolated from the surrounding fluxon geometry. Field angle at the boundary is an output (dependent) variable of the code, rather than a specified initial condition.
+FLUX is a bit unusual in that it is adapted for a different set of boundary conditions than most other [[MHD|MHD]] or [[NLFFF|NLFFF]] codes. The input boundary condition is a topology rather than a field angle at the boundary. Codes with fixed or arbitrary grids model field angle and strength explicitly everywhere; to visualize the topology, one shoots field lines through the calculated fields in the simulation arena. Field direction and strength at arbitrary locations are secondary variables for FLUX, an dust be interpolated from the surrounding fluxon geometry. Field angle at the boundary is an output (dependent) variable of the code, rather than a specified initial condition.
 
 Because FLUX conserves topology explicitly, in non-reconnective simulations you must specify exactly what initial topology you want for the simulation. The main use of FLUX as a standalone model is tracking ideal evolution and/or injecting reconnection in a controlled manner. As a semi-empirical model, FLUX can be driven by feature-tracked or extracted velocitiy maps at the surface, but requires an initial topology. FLUX can track gradual buildup of stress in tangled or non-trivial systems that are not essily accessible to more conventional codes.
 
@@ -27,11 +27,11 @@ Several tools exist to input initial topologies into FLUX. The principal tools u
 
 ### Hand entry
 
-You can of course hand-tweak fluxon geometries *a priori*. The simplest ways to to do this are to generate a fragment of an [[ASCII-format FLUX file|User_Manual:_ASCII_data_format]] with `printf` or the equivalent, or (in Perl/PDL) to generate a Perl list of 3x\(n_i\) PDLs that each describe the vertices in one fluxon. There is an autoload routine, [User Manual: Code: autoload\#make_world](/User_Manual:_Code:_autoload#make_world "wikilink"), that will convert the list of PDLs to an ASCIIfied FLUX World.
+You can of course hand-tweak fluxon geometries *a priori*. The simplest ways to to do this are to generate a fragment of an [[ASCII-format FLUX file|User_Manual:_ASCII_data_format]] with `printf` or the equivalent, or (in Perl/PDL) to generate a Perl list of 3x\(n_i\) PDLs that each describe the vertices in one fluxon. There is an autoload routine, [[User Manual: Code: autoload\#make_world|User_Manual:_Code:_autoload#make_world]], that will convert the list of PDLs to an ASCIIfied FLUX World.
 
 ### A priori domains
 
-You can define a collection of *a priori* domains by declaring a collection of semicircular loops, each of which has simple connectivity. This is the method used by Rachmeler in setting up the "herniation" test cases (Rachmeler et al. 2007). The autoload PDL routine [[twisted_loop()|User_Manual:_Code:_Autoload#twisted_loop]] generates a string declaration suitable for parsing with [str2world](/User_Manual:_Code:_World.pm#str2world "wikilink"), that describes a semi-elliptical loop with rectangular cross section and a prescribed total amount of twist. The loops are not constant-alpha; rather, they are quasi-Gold-Hoyle loops: the winding number about the central axis is the same for each fluxon in the loop.
+You can define a collection of *a priori* domains by declaring a collection of semicircular loops, each of which has simple connectivity. This is the method used by Rachmeler in setting up the "herniation" test cases (Rachmeler et al. 2007). The autoload PDL routine [[twisted_loop()|User_Manual:_Code:_Autoload#twisted_loop]] generates a string declaration suitable for parsing with [[str2world|User_Manual:_Code:_World.pm#str2world]], that describes a semi-elliptical loop with rectangular cross section and a prescribed total amount of twist. The loops are not constant-alpha; rather, they are quasi-Gold-Hoyle loops: the winding number about the central axis is the same for each fluxon in the loop.
 
 ### Shot topologies
 
@@ -227,14 +227,14 @@ There are two parts to the code: a library written in C and a control interface 
 Code architecture
 -----------------
 
-FLUX uses dynamically allocated structures rather than regular arrays to handle its data. The structures are quasi-objects, although the code is written in C (and not C++ nor Objective C). The C library handles the most computing-intensive parts of the simulation, using its dynamic data structures. The PDL interface code allows access to the data structures as [tied perl hashes](http://www.perl.com/pub/a/2001/09/04/tiedhash.html): although the underlying data is contained in a linked collection of C structures, they are accessible as a linked collection of [[Perl hash|Perl_hash]] [refs](/Perl_ref "wikilink").
+FLUX uses dynamically allocated structures rather than regular arrays to handle its data. The structures are quasi-objects, although the code is written in C (and not C++ nor Objective C). The C library handles the most computing-intensive parts of the simulation, using its dynamic data structures. The PDL interface code allows access to the data structures as [tied perl hashes](http://www.perl.com/pub/a/2001/09/04/tiedhash.html): although the underlying data is contained in a linked collection of C structures, they are accessible as a linked collection of [[Perl hash|Perl_hash]] [[refs|Perl_ref]].
 
 Data structures
 ---------------
 
 *Main article: [[User_Manual:_Data_Structures|User_Manual:_Data_Structures]]*.
 
-Data within FLUX are represented as a collection of dynamically allocated structures. There is a "glue layer" of code that ties these structures to Perl hashes, so you can manipulate (most aspects of) your FLUX simulation directly from a Perl script. The main object types are WORLD (which represents the simulation as a whole), FLUX_CONCENTRATION (which represents a fluxon endpoint), FLUXON (which represents a [[fluxon|fluxon]]), and VERTEX (which represents a single [fluxel](/fluxel "wikilink")).
+Data within FLUX are represented as a collection of dynamically allocated structures. There is a "glue layer" of code that ties these structures to Perl hashes, so you can manipulate (most aspects of) your FLUX simulation directly from a Perl script. The main object types are WORLD (which represents the simulation as a whole), FLUX_CONCENTRATION (which represents a fluxon endpoint), FLUXON (which represents a [[fluxon|fluxon]]), and VERTEX (which represents a single [[fluxel|fluxel]]).
 
 Several other data structures represent geometric objects such as 3-D and 2-D vectors, hull points, etc.
 

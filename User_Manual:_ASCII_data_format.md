@@ -1,5 +1,5 @@
 # User Manual: ASCII data format
-*(back to the [[User Manual|User_Manual]] or the [io.c](/User_Manual:_Code:_io.c "wikilink") section)*
+*(back to the [[User Manual|User_Manual]] or the [[io.c|User_Manual:_Code:_io.c]] section)*
 
 FLUX reads and stores fluxon arenas in a custom ASCII format that is intended to be easily generated, easily parsed, and human readable. It succeeds at the first objective but not so much at the last two. Here is a description of the format.
 
@@ -11,8 +11,8 @@ FRAME:begins the description for a single time step (starts a FRAME block). Curr
 FINISH:ends a FRAME block. Can be omitted for the last (or only) FRAME block.
 GLOBAL:changes the global settings in some way. See the section below.
 NEW:creates a new [[FLUX_CONCENTRATION|FLUX_CONCENTRATION]] - an endpoint for fluxons.
-LINE:creates a new [[FLUXON|FLUXON]] connecting two [FLUX_CONCENTRATIONs](/FLUX_CONCENTRATION "wikilink").
-VERTEX: creates a new [[VERTEX|VERTEX]] at a specified location on a particular [FLUXON](/FLUXON "wikilink").
+LINE:creates a new [[FLUXON|FLUXON]] connecting two [[FLUX_CONCENTRATIONs|FLUX_CONCENTRATION]].
+VERTEX: creates a new [[VERTEX|VERTEX]] at a specified location on a particular [[FLUXON|FLUXON]].
 VNEIGHBOR: creates a neighbor relation between two vertices
 
 The lines are parsed in order to build up the geometry of the simulation. The exact format of each type of keyword line is listed below.

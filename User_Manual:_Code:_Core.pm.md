@@ -1,5 +1,5 @@
 # User Manual: Code: Core.pm
-*(back to the [[User Manual|User_Manual]] or the [code section](/User_Manual:_Code "wikilink"))*
+*(back to the [[User Manual|User_Manual]] or the [[code section|User_Manual:_Code]])*
 
 `Flux::Core` contains nothing of interest to the casual user. It is used to link the C libraries to the running Perl, and declares no methods nor any variables of interest to the user.
 

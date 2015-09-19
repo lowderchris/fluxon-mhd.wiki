@@ -1,5 +1,5 @@
 # User Manual: Code: model.c
-*(Return to [[Code|User_Manual:_Code]] or the [User Manual](/User_Manual "wikilink"))*
+*(Return to [[Code|User_Manual:_Code]] or the [[User Manual|User_Manual]])*
 
 `model.c` contains the high level entry points for running a simulation.
 

@@ -1,5 +1,5 @@
 # User Manual: Code: Flux.pm
-*(back to the [[User Manual|User_Manual]] or the [code section](/User_Manual:_Code "wikilink"))*
+*(back to the [[User Manual|User_Manual]] or the [[code section|User_Manual:_Code]])*
 
 `Flux.pm` (and `Flux.xs`) contain infrastructure for handling the data interface between the C side libraries and Perl-accessible variables in a generic way. The C libraries are dynamically linked into the current running Perl using a custom symbol table; that is handled by the `[[/User_Manual:_Code:_Core.pm|Flux::Core]]` module. `Flux::Core` and the ancillary object modules are all loaded automatically when you `use Flux`.
 
@@ -141,16 +141,16 @@ Usage: `$val = Flux::cross_2d($x1, $x2, $y1, $y2);`
 
 Usage: `$ok = Flux::above_plane($a,$b,$c, $x);`
 
-*(in Flux.xs)* - given 3-PDLs $a, $b, and $c, which define an oriented plane, determine whether the 3-PDL $x is above or below it. This just jumps out into [[above_plane()|User_Manual:_Code:_geometry.c#above_plane]] in [geometry.c](/User_Manual:_Code:_geometry.c "wikilink").
+*(in Flux.xs)* - given 3-PDLs $a, $b, and $c, which define an oriented plane, determine whether the 3-PDL $x is above or below it. This just jumps out into [[above_plane()|User_Manual:_Code:_geometry.c#above_plane]] in [[geometry.c|User_Manual:_Code:_geometry.c]].
 
 ### in_simplex
 
 Usage: `$ok = Flux::in_simplex($a,$b,$c,$d,$x);`
 
-*(in Flux.xs)* - given 3-PDLs describing 5 points, determine whether the 5th one is inside the simplex whose vertices are the other four. This just jumps out into [[in_simplex()|User_Manual:_Code:_geometry.c#in_simplex]] in [geometry.c](/User_Manual:_Code:_geometry.c "wikilink").
+*(in Flux.xs)* - given 3-PDLs describing 5 points, determine whether the 5th one is inside the simplex whose vertices are the other four. This just jumps out into [[in_simplex()|User_Manual:_Code:_geometry.c#in_simplex]] in [[geometry.c|User_Manual:_Code:_geometry.c]].
 
 ### interpolate_lin_3d
 
 Usage: `$val = Flux::interpolate_lin_3d($x, $simplex, $values)`
 
-*(in Flux.xs)* - test of [[interpolate_lin_3d|User_Manual:_Code:_geometry.c#interpolate_lin_3d]] in [geometry.c](/User_Manual:_Code:_geometry.c "wikilink"). Given a 3-PDL $x, a 3xn-PDL $simplex, and an n-PDL $values, interpolate $values to the location in $x.
+*(in Flux.xs)* - test of [[interpolate_lin_3d|User_Manual:_Code:_geometry.c#interpolate_lin_3d]] in [[geometry.c|User_Manual:_Code:_geometry.c]]. Given a 3-PDL $x, a 3xn-PDL $simplex, and an n-PDL $values, interpolate $values to the location in $x.

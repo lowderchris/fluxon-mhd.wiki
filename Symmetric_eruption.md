@@ -6,14 +6,14 @@ Present: Spiro, Etienne, Craig, Laurel
 
 Demo images from Laurel:
 
-[[200px|Image:_symmetric-demo]][200px](/Image:_symmetric-demo-side "wikilink")
+[[200px|Image:_symmetric-demo]][[200px|Image:_symmetric-demo-side]]
 
 2nd discussion 4-Dec-2007
 =========================
 
 Initial images from Laurel:
 
-[[200px|Image:symmetry_1.png]] [200px](/Image:symmetry_2.png "wikilink") [200px](/Image:symetry_plot.gif "wikilink")
+[[200px|Image:symmetry_1.png]] [[200px|Image:symmetry_2.png]] [[200px|Image:symetry_plot.gif]]
 
 Goals
 -----
@@ -95,9 +95,9 @@ Simulations with FLUX
 Progress
 --------
 
-[[200px|Figure 3.1 (a): 500 fluxons with a radius of 8. Fully relaxed.|Image:_500-top]] [200px|Figure 3.1 (b): 500 fluxons with a radius of 8. Fully relaxed.](/Image:_500-side "wikilink")
+[[200px|Figure 3.1 (a): 500 fluxons with a radius of 8. Fully relaxed.|Image:_500-top]] [[200px|Figure 3.1 (b): 500 fluxons with a radius of 8. Fully relaxed.|Image:_500-side]]
 
-[[200px|Figure 3.2 (a): 200 fluxons, uniform Bz, fully relaxed.|Image:_200-unif-side]] [200px|Figure 3.2 (b): 200 fluxons, uniform Bz, fully relaxed.](/Image:_200-unif-top "wikilink")
+[[200px|Figure 3.2 (a): 200 fluxons, uniform Bz, fully relaxed.|Image:_200-unif-side]] [[200px|Figure 3.2 (b): 200 fluxons, uniform Bz, fully relaxed.|Image:_200-unif-top]]
 
 LR 1/9/08: So far I have been able to set up and relax the system. I have tried it with a system of radius 8 with 100 and 500 fluxons. In each case the result is essentially the same and looks fine (image below for the 500 case). I was a little worried about the open field though. It looked rather splayed for a field that was supposed to be straight. So I tried a system of uniform field, the same size, with 200 fluxons. Indeed the field is splayed. I am not sure if this splay is too great for the purposes of this project. If it is, we will need to modify the code to support two closed boundaries and an open boundary (closed on the bottom and sides of a cylinder, open on the top). This might help to straighten the external field if we need it.
 
@@ -110,7 +110,7 @@ For this simulation, I used 600 fluxons. The base was 15 units in radius and the
 
 conclusion: the hemispherical boundary did not provide enough of a vertical field to initiate symmetry breaking, try a cylindrical boundary.
 
-[[200px|Image:600_hem_start.png]] [200px](/Image:600_hem_end.png "wikilink") [200px](/Image:600_hem_energy.jpg "wikilink")
+[[200px|Image:600_hem_start.png]] [[200px|Image:600_hem_end.png]] [[200px|Image:600_hem_energy.jpg]]
 
 [[Media:hemisphere_top.mov|Media:hemisphere_top.mov]]
 
@@ -127,7 +127,7 @@ number of fluxons=250
 
 The times do correspond to the ARMS simulations. The simulation appears to be on the verge of 'kinking', but it is at time=1150 so it is at a lull in turning, so it may take another day to see the results.
 
-[[200px|Image:250_vert_side_early.png]] [200px](/Image:250_vert_side_middle.png "wikilink") [200px](/Image:250_vert_energy.jpg "wikilink") [200px](/Image:time_vs_turn.jpg "wikilink")
+[[200px|Image:250_vert_side_early.png]] [[200px|Image:250_vert_side_middle.png]] [[200px|Image:250_vert_energy.jpg]] [[200px|Image:time_vs_turn.jpg]]
 
 [[Media:vert_cyl_side_to920.mov|Media:vert_cyl_side_to920.mov]]
 
@@ -148,7 +148,7 @@ number of fluxons=250
 
 I believe that the simulation has 'kinked' already, but again is in a twisting lull. Hopefully we will see more definitive results soon.
 
-[[200px|Image:250_15deg_side_early.png]] [200px](/Image:250_15deg_side_middle.png "wikilink") [200px](/Image:250_15deg_side_middle_zoomout.png "wikilink") [200px](/Image:250_15deg_energy.jpg "wikilink")
+[[200px|Image:250_15deg_side_early.png]] [[200px|Image:250_15deg_side_middle.png]] [[200px|Image:250_15deg_side_middle_zoomout.png]] [[200px|Image:250_15deg_energy.jpg]]
 
 [[Media:15deg_cyl_top_to1180.mov|Media:15deg_cyl_top_to1180.mov]]
 

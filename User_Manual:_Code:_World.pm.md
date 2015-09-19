@@ -1,5 +1,5 @@
 # User Manual: Code: World.pm
-*(back to the [[User Manual|User_Manual]] or the [code section](/User_Manual:_Code "wikilink"))*
+*(back to the [[User Manual|User_Manual]] or the [[code section|User_Manual:_Code]])*
 
 `World.pm` (and its associated XS file, `World.xs`) implements the `Flux::World` object. It consists mostly of methods that act directly on the world as a whole. The main constructors are `str2world` and `read_world`, each of which constructs a new `struct WORLD` using the code in `io.c`.
 
@@ -526,13 +526,13 @@ Constructors & I/O
 
 `$a = read_world($filename);`
 
-This just jumps into the [[read_world|User_Manual:_Code:_io.c#read_world]] defined in [io.c](/User_Manual:_Code:_io.c "wikilink"), returning an assembled Flux::World object.
+This just jumps into the [[read_world|User_Manual:_Code:_io.c#read_world]] defined in [[io.c|User_Manual:_Code:_io.c]], returning an assembled Flux::World object.
 
 ### write_world
 
 `$world->write_world($filename);`
 
-This just trampolines into the [[fprint_world|User_Manual:_Code:_io.c#fprint_world]] routine found in [io.c](/User_Manual:_Code:_io.c "wikilink"), writing the World object to a file.
+This just trampolines into the [[fprint_world|User_Manual:_Code:_io.c#fprint_world]] routine found in [[io.c|User_Manual:_Code:_io.c]], writing the World object to a file.
 
 ### str2world
 
@@ -870,7 +870,7 @@ Test the line-segment distance finders in [[geometry.c|User_Manual:_Code:_geomet
 
 Usage: `$matrix = Flux::World::_projmatrix($a0,$a1,$a2,$b0,$b1,$b2)`
 
-Returns a projection matrix that rotates the vector AB into the positive Z direction. Test harness for [[projmatrix|User_Manual:_Code:_geometry.c#projmatrix]] in [geometry.c](/User_Manual:_Code:_geometry.c "wikilink").
+Returns a projection matrix that rotates the vector AB into the positive Z direction. Test harness for [[projmatrix|User_Manual:_Code:_geometry.c#projmatrix]] in [[geometry.c|User_Manual:_Code:_geometry.c]].
 
 ### _mat_vmult_3d / _vec_mmult_3d
 
@@ -902,16 +902,16 @@ The parameters are:
 
 `$v = $world->_closest_vertex($x, $global, $vertex_hint)`
 
-*(in World.xs)* This is an interface to [[find_vertex_by_location|User_Manual:_Code:_geometry.c#find_vertex_by_location]] in [geometry.c](/User_Manual:_Code:_geometry.c "wikilink"). $x should be a 3-PDL. You can omit $global and $vertex_hint in most cases. Returns the VERTEX that is closest to the designated point in 3-space.
+*(in World.xs)* This is an interface to [[find_vertex_by_location|User_Manual:_Code:_geometry.c#find_vertex_by_location]] in [[geometry.c|User_Manual:_Code:_geometry.c]]. $x should be a 3-PDL. You can omit $global and $vertex_hint in most cases. Returns the VERTEX that is closest to the designated point in 3-space.
 
 ### _closest_simplex
 
 `$vertices = $world->_closest_simplex($x, $global, $vertex_hint)`
 
-*(in World.xs)* This is an interface to [[find_simplex_by_location|User_Manual:_Code:_geometry.c#find_simplex_by_location]] in [geometry.c](/User_Manual:_Code:_geometry.c "wikilink"). Returns a list ref of vertices that form the nearest simplex, or (if the point is not in the interior of the simulation) a smaller collection of vertices. You can omit $global and $vertex_hint in most cases.
+*(in World.xs)* This is an interface to [[find_simplex_by_location|User_Manual:_Code:_geometry.c#find_simplex_by_location]] in [[geometry.c|User_Manual:_Code:_geometry.c]]. Returns a list ref of vertices that form the nearest simplex, or (if the point is not in the interior of the simulation) a smaller collection of vertices. You can omit $global and $vertex_hint in most cases.
 
 ### _interpolate_value
 
 `$val = $world->_interpolate_value($x, $global, $vertex_hint, $offset)`
 
-*(in World.xs)* This is an interface to [[interpolate_value|User_Manual:_Code:_geometry.c#interpolate_value]] in [geometry.c](/User_Manual:_Code:_geometry.c "wikilink"). Returns the value at the given byte offset from the start of a VERTEX structure, interpolated to the given point using a nearby simplex.
+*(in World.xs)* This is an interface to [[interpolate_value|User_Manual:_Code:_geometry.c#interpolate_value]] in [[geometry.c|User_Manual:_Code:_geometry.c]]. Returns the value at the given byte offset from the start of a VERTEX structure, interpolated to the given point using a nearby simplex.

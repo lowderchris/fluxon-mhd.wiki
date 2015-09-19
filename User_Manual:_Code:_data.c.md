@@ -1,9 +1,9 @@
 # User Manual: Code: data.c
-*(Return to [[Code|User_Manual:_Code]] or the [User Manual](/User_Manual "wikilink"))*
+*(Return to [[Code|User_Manual:_Code]] or the [[User Manual|User_Manual]])*
 
 `data.c` contains low-level interface routines for the basic structures in FLUX. Here the components of the package are separated by major function.
 
-The [[data structures|User_Manual:_Data_Structures]] are described in more detail on their own [page](/User_Manual:_Data_Structures "wikilink").
+The [[data structures|User_Manual:_Data_Structures]] are described in more detail on their own [[page|User_Manual:_Data_Structures]].
 
 constructors/destructors
 ========================
@@ -140,7 +140,7 @@ Just a convenience function for `tree_walker`, below.
 
 `long tree_walker(void *tree, int label_offset, int link_offset, long ((*func)()), int depth)`
 
-This is a generic execute-something-on-the-whole-tree routine. You feed in a function pointer, and the function gets called once per node of the tree, in label order. It's called as `func(void *node, int depth)` on each iteration of the walker. Such functions are called "springboards" within the code. The implementation is a little awkward: if your function to be executed requires any parameters other than the node itself, then you must allocate a global variable, fill it with parameters in your main routine, and then declare a separate springboard routine that uses the global variable. A good example is [[world_update_neighbors|User_Manual:_Code:_model.c#world_update_neighbors]], in [model.c](/User_Manual:_Code:_model.c "wikilink").
+This is a generic execute-something-on-the-whole-tree routine. You feed in a function pointer, and the function gets called once per node of the tree, in label order. It's called as `func(void *node, int depth)` on each iteration of the walker. Such functions are called "springboards" within the code. The implementation is a little awkward: if your function to be executed requires any parameters other than the node itself, then you must allocate a global variable, fill it with parameters in your main routine, and then declare a separate springboard routine that uses the global variable. A good example is [[world_update_neighbors|User_Manual:_Code:_model.c#world_update_neighbors]], in [[model.c|User_Manual:_Code:_model.c]].
 
 ### tree_insert
 
