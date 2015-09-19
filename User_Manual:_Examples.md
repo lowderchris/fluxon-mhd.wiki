@@ -1,8 +1,4 @@
----
-title: User Manual: Examples
-permalink: /User_Manual:_Examples/
----
-
+# User Manual: Examples
 Here are some example relaxations to demonstrate how to carry out simple tasks. The examples are designed to work if you start from the top directory of the FLUX distribution -- the filenames in the `read_world` calls and in the `@PDLLIB` paths are relative to that location.
 
 Toy cases

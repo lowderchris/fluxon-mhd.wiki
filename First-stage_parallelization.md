@@ -1,8 +1,4 @@
----
-title: First-stage parallelization
-permalink: /First-stage_parallelization/
----
-
+# First-stage parallelization
 As of version 3.0, FLUX is first-stage parallelized. That means critical operations (notably force and neighbor updating) can be spread across processors. The mechanism is the regular UNIX `fork` call: at each parallelized step, several daughter processes are forked off to carry out the work. The updated simulation state is returned to the parent process via a pipe from each process.
 
 Parallelization is controlled via the `concurrency` field of the [[Flux::World|User_Manual:_Code:_World.pm]] object, which contains the number of daughter processes to spawn. Most entry points to the FLUX library are not parallelized: only the ones with `_parallel` suffixes are.

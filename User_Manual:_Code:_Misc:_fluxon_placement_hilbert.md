@@ -1,8 +1,4 @@
----
-title: User Manual: Code: Misc: fluxon placement hilbert
-permalink: /User_Manual:_Code:_Misc:_fluxon_placement_hilbert/
----
-
+# User Manual: Code: Misc: fluxon placement hilbert
 `fluxon_placement_hilbert` is a PDL routine that uses simple linear error-propagation dithering along a [Hilbert curve](http://en.wikipedia.org/wiki/Hilbert_curve) to place fluxons on a boundary image; it is similar to Riemersma dithering, but omits Riemersma's error decay term. It works well for most fields: it is not awful for crowded fields (where Floyd-Steinberg does somewhat better), and it really shines for smooth fields (where Floyd-Steinberg chokes and introduces a lot of structure). See also [[fluxon_placement_fs|User_Manual:_Code:_Misc:_fluxon_placement_fs]].
 
 *Usage*:

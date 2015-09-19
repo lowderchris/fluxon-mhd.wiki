@@ -1,8 +1,4 @@
----
-title: Beefs and bugs
-permalink: /Beefs_and_bugs/
----
-
+# Beefs and bugs
 Current
 -------
 

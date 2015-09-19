@@ -1,8 +1,4 @@
----
-title: User Manual: ASCII data format
-permalink: /User_Manual:_ASCII_data_format/
----
-
+# User Manual: ASCII data format
 *(back to the [[User Manual|User_Manual]] or the [io.c](/User_Manual:_Code:_io.c "wikilink") section)*
 
 FLUX reads and stores fluxon arenas in a custom ASCII format that is intended to be easily generated, easily parsed, and human readable. It succeeds at the first objective but not so much at the last two. Here is a description of the format.

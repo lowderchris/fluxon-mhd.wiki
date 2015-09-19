@@ -1,8 +1,4 @@
----
-title: User Manual: Code
-permalink: /User_Manual:_Code/
----
-
+# User Manual: Code
 *(Back to [[User Manual|User_Manual]])*
 
 The FLUX distribution consists of a 'C' library that handles the heavy lifting and a Perl/PDL interface layer. Some IDL interfaces exist. The C routines are compiled into a library file, `libflux.a`, that is placed in your system's library repository (usually `/usr/lib`). The Perl/PDL interface layer dynamically links the library into your running copy of Perl, giving "plugboard" access to the compiled simulation library.

@@ -1,8 +1,4 @@
----
-title: User Manual: Code: World.pm
-permalink: /User_Manual:_Code:_World.pm/
----
-
+# User Manual: Code: World.pm
 *(back to the [[User Manual|User_Manual]] or the [code section](/User_Manual:_Code "wikilink"))*
 
 `World.pm` (and its associated XS file, `World.xs`) implements the `Flux::World` object. It consists mostly of methods that act directly on the world as a whole. The main constructors are `str2world` and `read_world`, each of which constructs a new `struct WORLD` using the code in `io.c`.

@@ -1,8 +1,4 @@
----
-title: Symmetric eruption
-permalink: /Symmetric_eruption/
----
-
+# Symmetric eruption
 Kickoff discussion 15-Nov-2007
 ==============================
 

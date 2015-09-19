@@ -1,8 +1,4 @@
----
-title: User Manual: Code: model.c
-permalink: /User_Manual:_Code:_model.c/
----
-
+# User Manual: Code: model.c
 *(Return to [[Code|User_Manual:_Code]] or the [User Manual](/User_Manual "wikilink"))*
 
 `model.c` contains the high level entry points for running a simulation.

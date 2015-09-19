@@ -1,6 +1,2 @@
----
-title: VERTEX
-permalink: /VERTEX/
----
-
+# VERTEX
 1.  REDIRECT [[User_manual\#VERTEX|User_manual#VERTEX]]

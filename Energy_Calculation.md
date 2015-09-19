@@ -1,8 +1,4 @@
----
-title: Energy Calculation
-permalink: /Energy_Calculation/
----
-
+# Energy Calculation
 Finding the energy of your world
 ================================
 

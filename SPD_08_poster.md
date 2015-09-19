@@ -1,8 +1,4 @@
----
-title: SPD 08 poster
-permalink: /SPD_08_poster/
----
-
+# SPD 08 poster
 __NOTOC__
 
 ### Solar Physics Division 2008 Student Poster Award

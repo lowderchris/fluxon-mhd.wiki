@@ -1,8 +1,4 @@
----
-title: User Manual: Code: Vertex.pm
-permalink: /User_Manual:_Code:_Vertex.pm/
----
-
+# User Manual: Code: Vertex.pm
 *(back to the [[User Manual|User_Manual]] or the [code section](/User_Manual:_Code "wikilink"))*
 
 `Vertex.pm` (and its associated XS file, `Vertex.xs`) implements the `Flux::Vertex` object. It consists mostly of methods that act specifically on one vertex.

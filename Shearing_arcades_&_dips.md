@@ -1,8 +1,4 @@
----
-title: Shearing arcades & dips
-permalink: /Shearing_arcades_&_dips/
----
-
+# Shearing arcades & dips
 Recreation of DeVore & Antiochos Simulation with FLUX: Summer 2008
 ==================================================================
 

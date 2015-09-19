@@ -1,8 +1,4 @@
----
-title: User Manual: Code: physics.c
-permalink: /User_Manual:_Code:_physics.c/
----
-
+# User Manual: Code: physics.c
 *(Return to [[Code|User_Manual:_Code]] or the [User Manual](/User_Manual "wikilink"))*
 
 `physics.c` contains the "meat" of the simulation, in the form of standardized, modular local physics calculations. Each of the routines in physics.c may be linked into a world's "force list", and all of the force list is executed in order on each VERTEX after the hull code is executed. Each physics routine performs some relevant calculation, and adds forces to the various accumulators in the VERTEX. The routines have full access to the VERTEX, and can do other things than force calculation -- for example, some routines estimate the B field and store it.

@@ -1,8 +1,4 @@
----
-title: User Manual: Code: Flux.pm
-permalink: /User_Manual:_Code:_Flux.pm/
----
-
+# User Manual: Code: Flux.pm
 *(back to the [[User Manual|User_Manual]] or the [code section](/User_Manual:_Code "wikilink"))*
 
 `Flux.pm` (and `Flux.xs`) contain infrastructure for handling the data interface between the C side libraries and Perl-accessible variables in a generic way. The C libraries are dynamically linked into the current running Perl using a custom symbol table; that is handled by the `[[/User_Manual:_Code:_Core.pm|Flux::Core]]` module. `Flux::Core` and the ancillary object modules are all loaded automatically when you `use Flux`.

@@ -1,8 +1,4 @@
----
-title: User Manual
-permalink: /User_Manual/
----
-
+# User Manual
 This User's Manual is intended to help scientists and programmers use and develop the FLUX source code. It is itself under development. As of Spring 2008, it is primarily a description and design document outlining the major functionality of the code. Sections on how to use the code are in progress.
 
 Scientific background

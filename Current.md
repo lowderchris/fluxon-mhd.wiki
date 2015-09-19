@@ -1,8 +1,4 @@
----
-title: Current
-permalink: /Current/
----
-
+# Current
 Active
 ------
 

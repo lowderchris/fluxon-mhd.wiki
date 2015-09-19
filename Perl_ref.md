@@ -1,8 +1,4 @@
----
-title: Perl ref
-permalink: /Perl_ref/
----
-
+# Perl ref
 A **ref** in Perl acts like a pointer in C: it describes the *location* rather than the value of the object it points to. Perl objects include a reference count mechanism, so that objects that are no longer pointed to are garbage-collected automatically. FLUX structured data ("C" structures) can be accessed via a glue layer of refs. Hence you can traverse all the fluxels in a fluxon with a simple Perl loop:
 
 `# traverse all the fluxels in a fluxon:`

@@ -1,8 +1,4 @@
----
-title: User Manual: Code: Misc: fluxon placement fs
-permalink: /User_Manual:_Code:_Misc:_fluxon_placement_fs/
----
-
+# User Manual: Code: Misc: fluxon placement fs
 `fluxon_placement_fs` is a PDL routine that uses [Floyd-Steinberg dithering](http://en.wikipedia.org/wiki/Floyd-Steinberg_dithering) to place fluxons on a boundary image. It works reasonably well for fields that have sufficient detail to randomize the placement of individual fluxons, but for fields without sufficient detail it fails miserably. See also [[fluxon_placement_hilbert|User_Manual:_Code:_Misc:_fluxon_placement_hilbert]].
 
 *Usage*:

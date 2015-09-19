@@ -1,8 +1,4 @@
----
-title: May 13, 2005 event
-permalink: /May_13,_2005_event/
----
-
+# May 13, 2005 event
 Notes at LWS-TR&T meeting, 14-Nov-2007
 --------------------------------------
 

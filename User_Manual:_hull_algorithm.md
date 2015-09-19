@@ -1,8 +1,4 @@
----
-title: User Manual: hull algorithm
-permalink: /User_Manual:_hull_algorithm/
----
-
+# User Manual: hull algorithm
 The core of FLUX is a **hull algorithm** that identifies the Voronoi cell of the origin, in a 2-D field of points. Each point represents a separate fluxel, projected into the perpendicular plane of the current fluxel. The Voronoi cell is the locus in the plane that is closer to the central point than to any other. That locus is considered to be the cross section of the volume into which the central fluxon's magnetic flux has expanded. The geometry of the locus is used to calculate the magnetic field strength and related quantities such as the magnetic pressure gradient.
 
 Voronoi tesselation of the plane is used for many applications; for a nice description see the textbook by Preparata and Shamos. Finding the Voronoi cell of a single point in a collection is a variant of the *convex hull problem*. It can be accomplished through a (conceptually) simple algorithm and analytic geometry.

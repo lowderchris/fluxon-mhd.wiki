@@ -1,8 +1,4 @@
----
-title: User Manual: Code: Fluxon.pm
-permalink: /User_Manual:_Code:_Fluxon.pm/
----
-
+# User Manual: Code: Fluxon.pm
 *(back to the [[User Manual|User_Manual]] or the [code section](/User_Manual:_Code "wikilink"))*
 
 `Fluxon.pm` (and its associated XS file, `Fluxon.xs`) implements the `Flux::Fluxon` object. It consists mostly of methods that act directly on each fluxon. New fluxons are produced primarily via `Flux::World` methods such as `str2world` or `emerge`, though there is a constructor if you want to build your own.

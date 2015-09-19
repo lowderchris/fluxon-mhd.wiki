@@ -1,8 +1,4 @@
----
-title: User Manual: Code: data.c
-permalink: /User_Manual:_Code:_data.c/
----
-
+# User Manual: Code: data.c
 *(Return to [[Code|User_Manual:_Code]] or the [User Manual](/User_Manual "wikilink"))*
 
 `data.c` contains low-level interface routines for the basic structures in FLUX. Here the components of the package are separated by major function.

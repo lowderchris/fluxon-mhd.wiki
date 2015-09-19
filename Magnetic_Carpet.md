@@ -1,8 +1,4 @@
----
-title: Magnetic Carpet
-permalink: /Magnetic_Carpet/
----
-
+# Magnetic Carpet
 (Investigator: DeForest)
 
 Stochastic magnetic carpets of small-scale corks have been used to demonstrate that the network can form from flux injected on only inobservably small scales. Such networks are a good proxy for the ubiquitous bubbling and moiling that Hinode and the SST observe. I am carrying out a suite of simulations to see how the small scale background field interacts with the overlying corona. [drzowie](/drzowie) 22:08, 4 October 2008 (MDT)

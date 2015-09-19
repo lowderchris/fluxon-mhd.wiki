@@ -1,8 +1,4 @@
----
-title: User Manual: Force Laws
-permalink: /User_Manual:_Force_Laws/
----
-
+# User Manual: Force Laws
 FLUX relaxes the fluxon grid to an equilibrium between forces. The forces are calculated by routines in [[physics.c|User_Manual:_Code:_physics.c]]. You queue up the force laws at run time. They are accessible by name from the Perl side. Force routines have a well-defined interface, so that they may be mixed and matched at the code level (but, of course, they lead to different physics).
 
 The force law queue is maintained as an array of function pointers, in the [[WORLD|User_Manual:_Data_Structures#WORLD]] data structure. You can access it using the [World::forces](/User_Manual:_Perl_Interface#forces "wikilink") method from the Perl interface. The force routines are executed in order on each vertex, accumulating both vector forces and their sum-of-components into the corresponding [VERTEX](/User_Manual:_Data_Structures#VERTEX "wikilink").

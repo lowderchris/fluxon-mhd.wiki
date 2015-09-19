@@ -1,8 +1,4 @@
----
-title: Voronoi cell
-permalink: /Voronoi_cell/
----
-
+# Voronoi cell
 A *Voronoi cell* is the locus of all points that are closer to a particular point than to any other of a finite collection of such points. (See the [Wikipedia entry](http://en.wikipedia.org/wiki/Voronoi_cell)).
 
 FLUX considers space to be divided into a 3-D quasi-Voronoi foam of cells that are closer to particular fluxons than to any other. The network of cells is a quasi-Voronoi foam, and not a Voronoi foam, because the core of each cell is not a single point but rather a line segment (one [[fluxel|fluxel]] of the many that compose a [fluxon](/fluxon "wikilink")). The magnetic flux associated with each fluxel is considered to be able to expand perpendicular to the direction of the fluxel, to fill the quasi-Voronoi cell of the fluxel.

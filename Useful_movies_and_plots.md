@@ -1,8 +1,4 @@
----
-title: Useful movies and plots
-permalink: /Useful_movies_and_plots/
----
-
+# Useful movies and plots
 2006/2007
 ---------
 

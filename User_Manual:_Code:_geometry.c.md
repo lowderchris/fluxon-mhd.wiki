@@ -1,8 +1,4 @@
----
-title: User Manual: Code: geometry.c
-permalink: /User_Manual:_Code:_geometry.c/
----
-
+# User Manual: Code: geometry.c
 *(Return to [[Code|User_Manual:_Code]] or the [User Manual](/User_Manual "wikilink"))*
 
 `geometry.c` is a geometry manipulation package for FLUX. The core of FLUX is coordinate free and deals with vectors as such; the code in `geometry.c` uses Cartesian coordinates and implements many basic, familiar vector functions from norm and dot product, through complex algorithm such as the hull finder. Here's a list, sorted in rough order of complexity, of all the routines.

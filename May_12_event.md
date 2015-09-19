@@ -1,8 +1,4 @@
----
-title: May 12 event
-permalink: /May_12_event/
----
-
+# May 12 event
 The May 12 1997 event is a famous and rather simply connected active region. It is being modeled by Zoran Mikic and Rick DeVore with their respective MHD codes, and they kindly asked if we would like to compare our results with the fluxon code to theirs. It is a useful system to study, and mocking up their simulation conditions as closely as possible is a useful thing for comparing the codes' behavior.
 
 Here is a sort of "virtual lab notebook" containing notes about our simulation.
