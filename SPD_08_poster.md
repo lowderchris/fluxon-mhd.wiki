@@ -18,11 +18,11 @@ The poster itself
 
 [[thumb|500px|center|FLUX poster, click for larger image|Image:SPD08.JPG]]
 
-If you want more details, you can download the [pdf](http://flux.boulder.swri.edu/files/SPD2008.pdf) of the poster.
+If you want more details, you can download the [pdf](http://data.boulder.swri.edu/FLUX_files/SPD2008.pdf) of the poster.
 
 The Quicktime movies that go with the poster
 --------------------------------------------
 
-[Simulation viewed from the side](http://flux.boulder.swri.edu/files/vertical_side.mov)
+[Simulation viewed from the side](http://data.boulder.swri.edu/FLUX_files/vertical_side.mov)
 
-[Simulation viewed from the top](http://flux.boulder.swri.edu/files/vertical_top.mov)
+[Simulation viewed from the top](http://data.boulder.swri.edu/FLUX_files/vertical_top.mov)

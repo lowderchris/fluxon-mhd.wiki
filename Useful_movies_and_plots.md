@@ -6,12 +6,12 @@
 
 <!-- -->
 
--   [Hern-5x5-4panel](http://flux.boulder.swri.edu/files/Hern-5x5-4panel.mov): Time-dependent four-panel visualization of herniation of a twisting flux rope through an overlying arcade with equal flux, made by Laurel for AGU 2006.
+-   [Hern-5x5-4panel](http://data.boulder.swri.edu/FLUX_files/Hern-5x5-4panel.mov): Time-dependent four-panel visualization of herniation of a twisting flux rope through an overlying arcade with equal flux, made by Laurel for AGU 2006.
 
 <!-- -->
 
--   [Exp-5x5-4panel](http://flux.boulder.swri.edu/files/Exp-5x5-4panel.mov): Time-dependent four-panel visualization of expansion of a twisting flux rope with no overlying arcade; compare to Hern-5x5-4panel.
+-   [Exp-5x5-4panel](http://data.boulder.swri.edu/FLUX_files/Exp-5x5-4panel.mov): Time-dependent four-panel visualization of expansion of a twisting flux rope with no overlying arcade; compare to Hern-5x5-4panel.
 
 <!-- -->
 
--   [auto-open-movie](http://flux.boulder.swri.edu/files/auto-open-movie.mov): Relaxation movie showing the demo twisted flux tube expanding under an open surface at radius=3 and losing its twist to the boundary. There's a [auto-open-movie-short](http://flux.boulder.swri.edu/files/auto-open-movie-short.mov) variant as well, that only contains the most active portion of the relaxation.
+-   [auto-open-movie](http://data.boulder.swri.edu/FLUX_files/auto-open-movie.mov): Relaxation movie showing the demo twisted flux tube expanding under an open surface at radius=3 and losing its twist to the boundary. There's a [auto-open-movie-short](http://data.boulder.swri.edu/FLUX_files/auto-open-movie-short.mov) variant as well, that only contains the most active portion of the relaxation.

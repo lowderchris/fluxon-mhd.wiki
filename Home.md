@@ -1,6 +1,6 @@
 # Field Line Universal relaXer
 
-*News: FLUX 2.3 released 1-May-2009; get it [here (496 kb)](http://flux.boulder.swri.edu/files/flux-2.2.tar.gz).*
+*News: FLUX 2.3 released 1-May-2009; get it [here (496 kb)](http://data.boulder.swri.edu/FLUX_files/flux-2.2.tar.gz).*
 
 [[images/Carpet-figure.png]]
 [[images/Twisted-loop-figure.png]]
@@ -41,7 +41,7 @@ Where to get the code
 
 If you want bleeding-edge updates, contact Craig DeForest (e-mail address at the bottom) for an account on the main CVS server.
 
-The current release is **v2.3** (1-May-2009); you can download it from [here (496 kb)](http://flux.boulder.swri.edu/files/flux-2.2.tar.gz).
+The current release is **v2.3** (1-May-2009); you can download it from [here (496 kb)](http://data.boulder.swri.edu/FLUX_files/flux-2.2.tar.gz).
 
 System requirements
 -------------------
