@@ -149,7 +149,7 @@ Papers
 
 <!-- -->
 
--   [DeForest & Kankelborg, JASTP 2007]((http://data.boulder.swri.edu/derek/FLUX_files/media/Flux.pdf): Description paper of the Voronoi method for estimating magnetic field forces.
+-   [DeForest & Kankelborg, JASTP 2007](http://data.boulder.swri.edu/derek/FLUX_files/media/Flux.pdf): Description paper of the Voronoi method for estimating magnetic field forces.
 
 Presentations
 -------------
