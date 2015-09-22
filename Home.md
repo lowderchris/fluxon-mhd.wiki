@@ -145,11 +145,11 @@ Papers
 
 <!-- -->
 
--   [[Rachmeler, DeForest & Kankelborg, APJ 2009|media:rachmeler2009.pdf]]: use of the fluxon code to demonstrate an ideal MHD instability that can in principle cause CME eruptions even without reconnection.
+-   [Rachmeler, DeForest & Kankelborg, APJ 2009](http://data.boulder.swri.edu/derek/FLUX_files/media/Rachmeler2009.pdf): use of the fluxon code to demonstrate an ideal MHD instability that can in principle cause CME eruptions even without reconnection.
 
 <!-- -->
 
--   [[DeForest & Kankelborg, JASTP 2007|media:Flux.pdf]]: Description paper of the Voronoi method for estimating magnetic field forces.
+-   [DeForest & Kankelborg, JASTP 2007]((http://data.boulder.swri.edu/derek/FLUX_files/media/Flux.pdf): Description paper of the Voronoi method for estimating magnetic field forces.
 
 Presentations
 -------------
