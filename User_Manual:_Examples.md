@@ -40,7 +40,7 @@ The flux system expands and refines, showing how normal line-tied fluxons behave
 `$a->fix_curvature(0.3,0.1);`
 `simple_relaxer($a,0,0,3000,{disp_n=>10,movie_n=>10,range=>$range,render_opt=>{points=>1,linewidth=>2}});`
 
-[[600px|image:open_twisted_demo_frame.png]]
+[[images/open_twisted_demo_frame.png]]
 
 Relaxation step 300 (frame 30 in the [demo movie](http://data.boulder.swri.edu/FLUX_files/auto-open-movie.mov)), showing some open and some closed fluxons.
 
@@ -69,4 +69,4 @@ The final stiffness coefficient is 0.1% -- the average force balance at each ver
 `$a->fix_curvature(0.3,0.1);`
 `simple_relaxer($a,0,0,3000,{disp_n=>10,movie_n=>10,range=>$range,render_opt=>{points=>1,linewidth=>2}});`
 
-[[600px|Relaxation step 970 (frame 97 in the demo movie, showing some open, some closed, and some trapped fully open field fluxons|Image:open_plasmoid_demo_frame.png]] [demo movie](http://data.boulder.swri.edu/FLUX_files/open-plasmoid-demo.mov)
+[[Relaxation step 970 (frame 97 in the demo movie, showing some open, some closed, and some trapped fully open field fluxons|images/Open_plasmoid_demo_frame.png]] [demo movie](http://data.boulder.swri.edu/FLUX_files/open-plasmoid-demo.mov)

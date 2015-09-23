@@ -2,7 +2,7 @@
 2006/2007
 ---------
 
--   [[Zoom movie|media:Zoom_movie.mov]]: This is a 10x twisted flux rope, which simply expanded above a planar model photosphere. It's a single relaxation with the field-normalized forces. The 'zoom' is a logarithmic zoom by a factor of 10 million, to capture the range of sizes in the solution.
+-   [Zoom movie](http://data.boulder.swri.edu/derek/FLUX_files/media/Zoom_movie.mov): This is a 10x twisted flux rope, which simply expanded above a planar model photosphere. It's a single relaxation with the field-normalized forces. The 'zoom' is a logarithmic zoom by a factor of 10 million, to capture the range of sizes in the solution.
 
 <!-- -->
 

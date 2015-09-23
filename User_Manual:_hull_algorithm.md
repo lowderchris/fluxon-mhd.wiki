@@ -28,7 +28,7 @@ To further save time, the current algorithm uses a crude approximation to the ar
 Voronoi cell construction: an example
 -------------------------------------
 
-[[left|300px|Image:hull_construction.png]]
+[[images/Hull_construction.png]]
 
 The figure at left illustrates the process of FLUX's unsorted hull algorithm, [[hull_2d_us()|User_Manual:_Code:_geometry.c#hull_2d_us]], operating on a central fluxel (at the origin; marked "O" and colored red) and six other neighbor candidate fluxels, projected into the plane (located around the origin; numbered and colored grey).
 

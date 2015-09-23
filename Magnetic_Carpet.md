@@ -12,13 +12,13 @@ Here are a couple of interesting sample images from the tiny run. Click on each 
 <table borderwidth=20>
 <tr>
 <td width=200>
-[[200px|Image:_corks-tiny-010.png]]
+[[images/Corks-tiny-010.png]]
 
 <td width=200>
-[[200px|Image:_corks-tiny-075.png]]
+[[images/Corks-tiny-075.png]]
 
 <td width=200>
-[[200px|Image:_corks-tiny-210.png]]
+[[images/Corks-tiny-210.png]]
 
 <tr>
 <td>

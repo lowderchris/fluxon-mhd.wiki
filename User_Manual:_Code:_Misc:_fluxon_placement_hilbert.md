@@ -14,13 +14,13 @@ Below: fluxon placements for a global solar model of the May 12, 1997 CME, as cr
 <table border=2>
 <tr>
 <td>
-[[800px|image:dithering_demo_fs.png]]
+[[images/Dithering_demo_fs.png]]
 
 Floyd-Steinberg diffusion chokes on the smooth field used for this global model.
 
 <tr>
 <td>
-[[800px|image:dithering_demo_h.png]]
+[[images/Dithering_demo_h.png]]
 
 Hilbert curve diffusion works very well.
 
@@ -32,4 +32,4 @@ Here are some sample frames showing the effect of endpoint count on resolution i
 
 Note that weak, mixed field gets "averaged over" to zero. In all panels, there is a broad empty zone between the red side of the active region and the surrounding weak background field. In the analytic model, the red side of the active region is an island surrounded by a closed neutral line; even with 4000 endpoints, the dithered image is not clearly distinguished from a weak red peninsula.
 
-[[750px|image:dither_hilbert_6panel.png]]
+[[images/Dither_hilbert_6panel.png]]

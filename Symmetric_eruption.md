@@ -112,9 +112,9 @@ conclusion: the hemispherical boundary did not provide enough of a vertical fiel
 
 [[200px|Image:600_hem_start.png]] [[200px|Image:600_hem_end.png]] [[200px|Image:600_hem_energy.jpg]]
 
-[[Media:hemisphere_top.mov|Media:hemisphere_top.mov]]
+[hemisphere_top.mov](http://data.boulder.swri.edu/derek/FLUX_files/media/Hemisphere_top.mov)
 
-[[Media:hemisphere_side.mov|Media:hemisphere_side.mov]]
+[hemisphere_side.mov](http://data.boulder.swri.edu/derek/FLUX_files/media/Hemisphere_side.mov)
 
 Vertical Cylinder
 -----------------
@@ -129,11 +129,11 @@ The times do correspond to the ARMS simulations. The simulation appears to be on
 
 [[200px|Image:250_vert_side_early.png]] [[200px|Image:250_vert_side_middle.png]] [[200px|Image:250_vert_energy.jpg]] [[200px|Image:time_vs_turn.jpg]]
 
-[[Media:vert_cyl_side_to920.mov|Media:vert_cyl_side_to920.mov]]
+[vert_cyl_side_to920.mov](http://data.boulder.swri.edu/derek/FLUX_files/media/Vert_cyl_side_to920.mov)
 
-[[Media:vert_cyl_top_to920.mov|Media:vert_cyl_top_to920.mov]]
+[vert_cyl_top_to920.mov](http://data.boulder.swri.edu/derek/FLUX_files/media/Vert_cyl_top_to920.mov)
 
-[[Media:vert_cyl_top_900to1180.mov|Media:vert_cyl_top_900to1180.mov]]
+[vert_cyl_top_900to1180.mov](http://data.boulder.swri.edu/derek/FLUX_files/media/Vert_cyl_top_900to1180.mov)
 
 Tilted Cylinder
 ---------------
@@ -150,6 +150,6 @@ I believe that the simulation has 'kinked' already, but again is in a twisting l
 
 [[200px|Image:250_15deg_side_early.png]] [[200px|Image:250_15deg_side_middle.png]] [[200px|Image:250_15deg_side_middle_zoomout.png]] [[200px|Image:250_15deg_energy.jpg]]
 
-[[Media:15deg_cyl_top_to1180.mov|Media:15deg_cyl_top_to1180.mov]]
+[15deg_cyl_top_to1180.mov](http://data.boulder.swri.edu/derek/FLUX_files/media/15deg_cyl_top_to1180.mov)
 
-[[Media:15deg_cyl_side_to1180.mov|Media:15deg_cyl_side_to1180.mov]]
+[15deg_cyl_side_to1180.mov](http://data.boulder.swri.edu/derek/FLUX_files/media/15deg_cyl_side_to1180.mov)

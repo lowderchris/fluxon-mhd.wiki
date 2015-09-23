@@ -1216,8 +1216,8 @@ This is the maximum allowable number of acceleration coefficients. Do not write 
 Example
 =======
 
-To see how the various high level structures above link together it is helpful to refer to Laurel's diagram below (click on it for full size; it is 3179x2048 pixels). You can also get it in [[open-document|media:_fluxon_diagram.odg]] or [[PDF|media:_fluxon_diagram.pdf]] formats.
+To see how the various high level structures above link together it is helpful to refer to Laurel's diagram below (click on it for full size; it is 3179x2048 pixels). You can also get it in [open-document](http://data.boulder.swri.edu/derek/FLUX_files/media/Fluxon_diagram.odg) or [PDF](http://data.boulder.swri.edu/derek/FLUX_files/media/Fluxon_diagram.pdf) formats.
 
-[[900px|Fluxon diagram (original size is 3179x2048)|image:_fluxon_diagram.png]]
+[[Fluxon diagram (original size is 3179x2048)|images/Fluxon_diagram.png]]
 
 The example WORLD has three flux concentrations, and two fluxons connecting them. Concentrations 7 and 9 each source one fluxon; concentration 8 sinks both of them. Each fluxon contains three vertices. Neighbor relations are not shown.
