@@ -22,23 +22,25 @@ Here's an example of a twisted flux rope expanding through an open boundary with
 
 The flux system expands and refines, showing how normal line-tied fluxons behave as they pass through the open boundary. In the end, all of the flux in the simulation is open. When enough of the flux has opened, the twist propagates outward through the boundary. All but a small remnant escapes, leaving two open field regions in a near potential state.
 
-`## Remember to start from the FLUX distribution directory`
-`## (Enter the following commands into the perldl shell)`
-`push(@PDLLIB,"+./pdl/PDL");                     # Find autoload helper files`
-`use PDL::AutoLoader;                            # Make sure autoloading happens`
-`use Flux;                                       # Load the FLUX modules`
-`$a = read_world('pdl/menagerie/twisted.flux');  # Read the sample file`
-`$range = pdl([-2,-2,0],[2,2,4]);                # Specify a volume to render`
-`$a->render(1,$range);`
-`$a->forces('f_pressure_equi2b','f_curvature','f_vertex4');`
-`$a->{auto_open} = 1;`
-`$a->{fc_oe}->{locale_radius} = 3;`
-`$a->{fc_ob}->{locale_radius} = 3;`
-`$a->{scale_s_power} = 0;`
-`$a->{dtau} = 0.15;`
-`simple_relaxer($a,0,0,10,{disp_n=>10,movie_n=>10,range=>$range,render_opt=>{points=>1,linewidth=>2}});`
-`$a->fix_curvature(0.3,0.1);`
-`simple_relaxer($a,0,0,3000,{disp_n=>10,movie_n=>10,range=>$range,render_opt=>{points=>1,linewidth=>2}});`
+~~~~perl
+## Remember to start from the FLUX distribution directory
+## (Enter the following commands into the perldl shell)
+push(@PDLLIB,"+./pdl/PDL");                     # Find autoload helper files
+use PDL::AutoLoader;                            # Make sure autoloading happens
+use Flux;                                       # Load the FLUX modules
+$a = read_world('pdl/menagerie/twisted.flux');  # Read the sample file
+$range = pdl([-2,-2,0],[2,2,4]);                # Specify a volume to render
+$a->render(1,$range);
+$a->forces('f_pressure_equi2b','f_curvature','f_vertex4');
+$a->{auto_open} = 1;
+$a->{fc_oe}->{locale_radius} = 3;
+$a->{fc_ob}->{locale_radius} = 3;
+$a->{scale_s_power} = 0;
+$a->{dtau} = 0.15;
+simple_relaxer($a,0,0,10,{disp_n=>10,movie_n=>10,range=>$range,render_opt=>{points=>1,linewidth=>2}});
+$a->fix_curvature(0.3,0.1);
+simple_relaxer($a,0,0,3000,{disp_n=>10,movie_n=>10,range=>$range,render_opt=>{points=>1,linewidth=>2}});
+~~~~
 
 [[images/open_twisted_demo_frame.png]]
 
@@ -54,19 +56,21 @@ Interestingly, metastable states aren't hard to come by -- here, we're left with
 
 The final stiffness coefficient is 0.1% -- the average force balance at each vertex is accurate to about 1 part in a thousand.
 
-`push(@PDLLIB,"+/usr/local/src/flux/pdl/PDL");`
-`use PDL; use Flux;`
-`$a = read_world('/usr/local/src/flux/pdl/menagerie/pot_with_plasmoid.flux');`
-`$range = pdl([-2,-2,0],[2,2,4]);`
-`$a->render(1,$range);`
-`$a->forces('f_pressure_equi2b','f_curvature','f_vertex4');`
-`$a->{auto_open} = 1;`
-`$a->{fc_oe}->{locale_radius} = 3;`
-`$a->{fc_ob}->{locale_radius} = 3;`
-`$a->{scale_s_power} = 0;`
-`$a->{dtau} = 0.15;`
-`simple_relaxer($a,0,0,10,{disp_n=>10,movie_n=>10,range=>$range,render_opt=>{points=>1,linewidth=>2}});`
-`$a->fix_curvature(0.3,0.1);`
-`simple_relaxer($a,0,0,3000,{disp_n=>10,movie_n=>10,range=>$range,render_opt=>{points=>1,linewidth=>2}});`
+~~~~perl
+push(@PDLLIB,"+/usr/local/src/flux/pdl/PDL");
+use PDL; use Flux;
+$a = read_world('/usr/local/src/flux/pdl/menagerie/pot_with_plasmoid.flux');
+$range = pdl([-2,-2,0],[2,2,4]);
+$a->render(1,$range);
+$a->forces('f_pressure_equi2b','f_curvature','f_vertex4');
+$a->{auto_open} = 1;
+$a->{fc_oe}->{locale_radius} = 3;
+$a->{fc_ob}->{locale_radius} = 3;
+$a->{scale_s_power} = 0;
+$a->{dtau} = 0.15;
+simple_relaxer($a,0,0,10,{disp_n=>10,movie_n=>10,range=>$range,render_opt=>{points=>1,linewidth=>2}});
+$a->fix_curvature(0.3,0.1);
+simple_relaxer($a,0,0,3000,{disp_n=>10,movie_n=>10,range=>$range,render_opt=>{points=>1,linewidth=>2}});
+~~~~
 
 [[Relaxation step 970 (frame 97 in the demo movie, showing some open, some closed, and some trapped fully open field fluxons|images/Open_plasmoid_demo_frame.png]] [demo movie](http://data.boulder.swri.edu/FLUX_files/open-plasmoid-demo.mov)
