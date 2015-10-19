@@ -42,7 +42,7 @@ $a->fix_curvature(0.3,0.1);
 simple_relaxer($a,0,0,3000,{disp_n=>10,movie_n=>10,range=>$range,render_opt=>{points=>1,linewidth=>2}});
 ~~~~
 
-[[images/open_twisted_demo_frame.png]]
+[[images/Open_twisted_demo_frame.png]]
 
 Relaxation step 300 (frame 30 in the [demo movie](http://data.boulder.swri.edu/FLUX_files/auto-open-movie.mov)), showing some open and some closed fluxons.
 
