@@ -37,6 +37,7 @@ $a->{fc_oe}->{locale_radius} = 3;
 $a->{fc_ob}->{locale_radius} = 3;
 $a->{scale_s_power} = 0;
 $a->{dtau} = 0.15;
+$a->{concurrency}=0; #turn off parallel processing for now
 simple_relaxer($a,0,0,10,{disp_n=>10,movie_n=>10,range=>$range,render_opt=>{points=>1,linewidth=>2}});
 $a->fix_curvature(0.3,0.1);
 simple_relaxer($a,0,0,3000,{disp_n=>10,movie_n=>10,range=>$range,render_opt=>{points=>1,linewidth=>2}});
@@ -68,6 +69,7 @@ $a->{fc_oe}->{locale_radius} = 3;
 $a->{fc_ob}->{locale_radius} = 3;
 $a->{scale_s_power} = 0;
 $a->{dtau} = 0.15;
+$a->{concurrency}=0; #turn of parallel processing for now
 simple_relaxer($a,0,0,10,{disp_n=>10,movie_n=>10,range=>$range,render_opt=>{points=>1,linewidth=>2}});
 $a->fix_curvature(0.3,0.1);
 simple_relaxer($a,0,0,3000,{disp_n=>10,movie_n=>10,range=>$range,render_opt=>{points=>1,linewidth=>2}});
