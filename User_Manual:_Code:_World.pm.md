@@ -244,7 +244,8 @@ rw
 Controls the current force laws in effect in the simulation. The force laws are specific named routines in `physics.c`, and they are delivered and parsed as a Perl list ref of function names. You can set them with `$a->{forces} = ['name1','name2',...]`, though manipulating the individual names (as in `$a->{forces}->[2]='name3' # doesn't work`) doesn't work. If you need to see a list of currently-recognized forces, just set a field to a random string, and the error message will contain a nice list.
 
 <tr>
-td&gt;m_funcs
+<td>
+m_funcs
 
 <td>
 Forces
