@@ -56,29 +56,29 @@ Each VERTEX currently uses 320 bytes. The fields are as follows:
 <table border=1>
 <tr>
 <td>
-**C name**
+<b>C name</b>
 
 <td>
-**C type**
+<b>C type</b>
 
 <td>
-**Perl name**
+<b>Perl name</b>
 
 <td>
-**Perl type**
+<b>Perl type</b>
 
 <td>
-**Perl R/W?**
+<b>Perl R/W?</b>
 
 <td>
-**Description**
+<b>Description</b>
 
 <tr>
 <td>
 line
 
 <td>
-FLUXON \*
+FLUXON *
 
 <td>
 line
@@ -97,7 +97,7 @@ Pointer to the fluxon that contains this fluxel
 prev next
 
 <td>
-VERTEX \*
+VERTEX *
 
 <td>
 prev next
