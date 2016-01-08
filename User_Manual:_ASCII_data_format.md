@@ -141,126 +141,132 @@ The top of the definition file consists of global definitions that apply to the 
 
 The COEFFICIENTS tag sets the final step for each vertex to be dependent on only calculated step for that vertex, and not on any of its neighbors' motions. An impermeable planar boundary is set to pass through the origin, with a normal vector of (0,0,1).
 
-`FRAME 0`
-`GLOBAL FORCES f_pressure_equi2b f_curvature f_vertex4 `
-`GLOBAL STATE 0  (NEW)`
-`GLOBAL BOUNDARY  PLANE 0 0 0 0 0 1`
-`GLOBAL SCALING B 0`
-`GLOBAL SCALING D 2`
-`GLOBAL SCALING S 0`
-`GLOBAL SCALING DS 0`
-`GLOBAL RSTEP 0`
-`GLOBAL DTAU 0.100000`
-`GLOBAL COEFFICIENTS 1 1.000000`
-`GLOBAL SKEW_HANDLING 0`
-
+~~~pre~~~
+FRAME 0
+GLOBAL FORCES f_pressure_equi2b f_curvature f_vertex4 
+GLOBAL STATE 0  (NEW)
+GLOBAL BOUNDARY  PLANE 0 0 0 0 0 1
+GLOBAL SCALING B 0
+GLOBAL SCALING D 2
+GLOBAL SCALING S 0
+GLOBAL SCALING DS 0
+GLOBAL RSTEP 0
+GLOBAL DTAU 0.100000
+GLOBAL COEFFICIENTS 1 1.000000
+GLOBAL SKEW_HANDLING 0
+~~~
 This file has four fluxons, hence eight endpoints. It happens to have one fluxon per flux concentration, so that eight flux concentrations are needed. Flux concentrations 101 and 102 correspond to a single fluxon (source and sink, respectively), etc.
 
-`NEW    101     -0.475  -0.025  0       1`
-`NEW    102     0.525   0.025   1.39e-06        -1`
-`NEW    103     -0.475  0.025   0       1`
-`NEW    104     0.525   -0.025  1.39e-06        -1`
-`NEW    105     -0.525  -0.025  0       1`
-`NEW    106     0.475   0.025   1.26e-06        -1`
-`NEW    107     -0.525  0.025   0       1`
-`NEW    108     0.475   -0.025  1.26e-06        -1`
+~~~pre~~~
+NEW    101     -0.475  -0.025  0       1
+NEW    102     0.525   0.025   1.39e-06        -1
+NEW    103     -0.475  0.025   0       1
+NEW    104     0.525   -0.025  1.39e-06        -1
+NEW    105     -0.525  -0.025  0       1
+NEW    106     0.475   0.025   1.26e-06        -1
+NEW    107     -0.525  0.025   0       1
+NEW    108     0.475   -0.025  1.26e-06        -1
+~~~
 
 Comment lines in the file begin with '\#'. Here, fluxon definitions are grouped by source flux concentration. There are no plasmoids (FC -3) and no fluxons originating from an open boundary (FC -1), so those sections are blank. Each source flux concentration is noted in a comment and followed by all the fluxons that originate from that flux concentration.
 
 There are two forms of the LINE command. In the six-number form shown here, the "-2002" and "-2001" refer to placeholder vertices that are automatically generated for each fluxon. When creating a new FLUX arena, you needn't worry about these placeholder vertices, which will be assigned their own unique numbers automatically; omitting the placeholder vertices gives the simpler four-number form of the LINE command.
-
-`# FC -3`
-`# FC -1`
-`# FC 101`
-`LINE   1001    -2002   -2001   101     102     1`
-`       VERTEX  1001    1002    1       -0.449  -0.0327 0.186`
-`       VERTEX  1001    1003    2       -0.354  -0.0354 0.354`
-`       VERTEX  1001    1004    3       -0.197  -0.0327 0.474`
-`       VERTEX  1001    1005    4       -6.97e-07       -0.025  0.525`
-`       VERTEX  1001    1006    5       0.204   -0.0135 0.492`
-`       VERTEX  1001    1007    6       0.379   2.71e-13        0.379`
-`       VERTEX  1001    1008    7       0.492   0.0135  0.204`
+~~~pre~~~
+# FC -3
+# FC -1
+# FC 101
+LINE   1001    -2002   -2001   101     102     1
+       VERTEX  1001    1002    1       -0.449  -0.0327 0.186
+       VERTEX  1001    1003    2       -0.354  -0.0354 0.354
+       VERTEX  1001    1004    3       -0.197  -0.0327 0.474
+       VERTEX  1001    1005    4       -6.97e-07       -0.025  0.525
+       VERTEX  1001    1006    5       0.204   -0.0135 0.492
+       VERTEX  1001    1007    6       0.379   2.71e-13        0.379
+       VERTEX  1001    1008    7       0.492   0.0135  0.204
+~~~
 
 The fluxon definition line is followed by all of its vertices and their locations, in order. It would be marginally faster to load the file by listing all the vertices in reverse order and listing their position as "1" (instead of the current listing in numerical order), but the forward listing is more readable.
 
-`# FC 103`
-`LINE   1009    -2018   -2017   103     104     1`
-`       VERTEX  1009    1010    1       -0.432  0.0135  0.179`
-`       VERTEX  1009    1011    2       -0.329  -9.02e-14       0.329`
-`       VERTEX  1009    1012    3       -0.179  -0.0135 0.432`
-`       VERTEX  1009    1013    4       -6.3e-07        -0.025  0.475`
-`       VERTEX  1009    1014    5       0.186   -0.0327 0.449`
-`       VERTEX  1009    1015    6       0.354   -0.0354 0.354`
-`       VERTEX  1009    1016    7       0.474   -0.0327 0.197`
-`# FC 105`
-`LINE   1017    -2034   -2033   105     106     1`
-`       VERTEX  1017    1018    1       -0.492  -0.0135 0.204`
-`       VERTEX  1017    1019    2       -0.379  9.02e-14        0.379`
-`       VERTEX  1017    1020    3       -0.204  0.0135  0.492`
-`       VERTEX  1017    1021    4       -6.97e-07       0.025   0.525`
-`       VERTEX  1017    1022    5       0.197   0.0327  0.474`
-`       VERTEX  1017    1023    6       0.354   0.0354  0.354`
-`       VERTEX  1017    1024    7       0.449   0.0327  0.186`
-`# FC 107`
-`LINE   1025    -2050   -2049   107     108     1`
-`       VERTEX  1025    1026    1       -0.474  0.0327  0.197`
-`       VERTEX  1025    1027    2       -0.354  0.0354  0.354`
-`       VERTEX  1025    1028    3       -0.186  0.0327  0.449`
-`       VERTEX  1025    1029    4       -6.3e-07        0.025   0.475`
-`       VERTEX  1025    1030    5       0.179   0.0135  0.432`
-`       VERTEX  1025    1031    6       0.329   -2.71e-13       0.329`
-`       VERTEX  1025    1032    7       0.432   -0.0135 0.179`
+~~~pre~~~
+# FC 103
+LINE   1009    -2018   -2017   103     104     1
+       VERTEX  1009    1010    1       -0.432  0.0135  0.179
+       VERTEX  1009    1011    2       -0.329  -9.02e-14       0.329
+       VERTEX  1009    1012    3       -0.179  -0.0135 0.432
+       VERTEX  1009    1013    4       -6.3e-07        -0.025  0.475
+       VERTEX  1009    1014    5       0.186   -0.0327 0.449
+       VERTEX  1009    1015    6       0.354   -0.0354 0.354
+       VERTEX  1009    1016    7       0.474   -0.0327 0.197
+# FC 105
+LINE   1017    -2034   -2033   105     106     1
+       VERTEX  1017    1018    1       -0.492  -0.0135 0.204
+       VERTEX  1017    1019    2       -0.379  9.02e-14        0.379
+       VERTEX  1017    1020    3       -0.204  0.0135  0.492
+       VERTEX  1017    1021    4       -6.97e-07       0.025  0.525
+       VERTEX  1017    1022    5       0.197   0.0327  0.474
+       VERTEX  1017    1023    6       0.354   0.0354  0.354
+       VERTEX  1017    1024    7       0.449   0.0327  0.186
+# FC 107
+LINE   1025    -2050   -2049   107     108     1
+       VERTEX  1025    1026    1       -0.474  0.0327  0.197
+       VERTEX  1025    1027    2       -0.354  0.0354  0.354
+       VERTEX  1025    1028    3       -0.186  0.0327  0.449
+       VERTEX  1025    1029    4       -6.3e-07        0.025   0.475
+       VERTEX  1025    1030    5       0.179   0.0135  0.432
+       VERTEX  1025    1031    6       0.329   -2.71e-13       0.329
+       VERTEX  1025    1032    7       0.432   -0.0135 0.179
+~~~
 
 After all the fluxons and vertices are declared, any neighbor relations follow. A freshly declared arena has no neighbor relations stored, and must be initialized with a global neighbor update (on the Perl side, `[[/User_Manual:_Code:_World.pm#update_neighbors|update_neighbors(1)]]`). Once the neighbor relations have been seeded, a much faster local neighbor update (`update_neighbors(0)`) can be used.
 
-`VNEIGHBOR -2050 1018`
-`VNEIGHBOR -2050 -2034`
-`VNEIGHBOR -2050 1010`
-`VNEIGHBOR -2050 -2018`
-`VNEIGHBOR -2050 1024`
-`VNEIGHBOR -2034 1002`
-`VNEIGHBOR -2034 -2002`
-`VNEIGHBOR -2034 1026`
-`VNEIGHBOR -2034 -2050`
-`VNEIGHBOR -2018 -2050`
-`VNEIGHBOR -2018 1002`
-`VNEIGHBOR -2018 -2002`
-`VNEIGHBOR -2018 1032`
-`VNEIGHBOR -2018 1024`
-`VNEIGHBOR -2018 1026`
-`VNEIGHBOR -2002 -2034`
-`VNEIGHBOR -2002 1016`
-`VNEIGHBOR -2002 1015`
-`VNEIGHBOR -2002 1032`
-`VNEIGHBOR -2002 1011`
-`VNEIGHBOR -2002 1010`
-`VNEIGHBOR -2002 -2018`
-`VNEIGHBOR -2002 1018`
-`VNEIGHBOR 1002 1`
-`VNEIGHBOR 1002 1015`
-`VNEIGHBOR 1002 1032`
-`VNEIGHBOR 1002 1012`
-`VNEIGHBOR 1002 1011`
-`VNEIGHBOR 1002 1010`
-`VNEIGHBOR 1002 -2018`
-`VNEIGHBOR 1002 1019`
-`VNEIGHBOR 1002 1018`
-`VNEIGHBOR 1002 -2034`
-`VNEIGHBOR 1003 1015`
-`VNEIGHBOR 1003 1014`
-`VNEIGHBOR 1003 1013`
-`VNEIGHBOR 1003 1012`
-`VNEIGHBOR 1003 1011`
-`VNEIGHBOR 1003 1010`
-`VNEIGHBOR 1003 1020`
-`VNEIGHBOR 1003 1019`
-`VNEIGHBOR 1003 1018`
-`VNEIGHBOR 1004 1014`
-`VNEIGHBOR 1004 1013`
-`VNEIGHBOR 1004 1012`
-`VNEIGHBOR 1004 1011`
-`VNEIGHBOR 1004 1021`
-`VNEIGHBOR 1004 1020`
+VNEIGHBOR -2050 1018
+VNEIGHBOR -2050 -2034`
+VNEIGHBOR -2050 1010
+VNEIGHBOR -2050 -2018`
+VNEIGHBOR -2050 1024
+VNEIGHBOR -2034 1002
+VNEIGHBOR -2034 -2002`
+VNEIGHBOR -2034 1026
+VNEIGHBOR -2034 -2050`
+VNEIGHBOR -2018 -2050`
+VNEIGHBOR -2018 1002
+VNEIGHBOR -2018 -2002`
+VNEIGHBOR -2018 1032
+VNEIGHBOR -2018 1024
+VNEIGHBOR -2018 1026
+VNEIGHBOR -2002 -203
+VNEIGHBOR -2002 1016
+VNEIGHBOR -2002 1015
+VNEIGHBOR -2002 1032
+VNEIGHBOR -2002 1011
+VNEIGHBOR -2002 1010
+VNEIGHBOR -2002 -2018`
+VNEIGHBOR -2002 1018
+VNEIGHBOR 1002 1`
+VNEIGHBOR 1002 1015`
+VNEIGHBOR 1002 1032`
+VNEIGHBOR 1002 1012`
+VNEIGHBOR 1002 1011`
+VNEIGHBOR 1002 1010`
+VNEIGHBOR 1002 -2018`
+VNEIGHBOR 1002 1019`
+VNEIGHBOR 1002 1018`
+VNEIGHBOR 1002 -2034`
+VNEIGHBOR 1003 1015`
+VNEIGHBOR 1003 1014`
+VNEIGHBOR 1003 1013`
+VNEIGHBOR 1003 1012`
+VNEIGHBOR 1003 1011`
+VNEIGHBOR 1003 1010`
+VNEIGHBOR 1003 1020`
+VNEIGHBOR 1003 1019`
+VNEIGHBOR 1003 1018`
+VNEIGHBOR 1004 1014`
+VNEIGHBOR 1004 1013`
+VNEIGHBOR 1004 1012`
+VNEIGHBOR 1004 1011`
+VNEIGHBOR 1004 1021`
+VNEIGHBOR 1004 1020`
 `VNEIGHBOR 1004 1019`
 `VNEIGHBOR 1005 1014`
 `VNEIGHBOR 1005 1013`
