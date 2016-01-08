@@ -217,7 +217,7 @@ LINE   1025    -2050   -2049   107     108     1
        VERTEX  1025    1032    7       0.432   -0.0135 0.179
 ~~~
 
-After all the fluxons and vertices are declared, any neighbor relations follow. A freshly declared arena has no neighbor relations stored, and must be initialized with a global neighbor update (on the Perl side, `[[/User_Manual:_Code:_World.pm#update_neighbors|update_neighbors(1)]]`). Once the neighbor relations have been seeded, a much faster local neighbor update (`update_neighbors(0)`) can be used.
+After all the fluxons and vertices are declared, any neighbor relations follow. A freshly declared arena has no neighbor relations stored, and must be initialized with a global neighbor update (on the Perl side, [[update_neighbors(1)|User_Manual:_Code:_World.pm#update_neighbors]]). Once the neighbor relations have been seeded, a much faster local neighbor update (`update_neighbors(0)`) can be used.
 
 ~~~pre~~~
 VNEIGHBOR -2050 1018
