@@ -135,7 +135,7 @@ Maked vertex *v2* a neighbor of *v1*. This is useful because neighbor calculatio
 Example
 =======
 
-Here is an annotated definition file, generated with the Perl method [[User_Manual:_Code:_World.pm#string|Flux::World::string()]].
+Here is an annotated definition file, generated with the Perl method [[Flux::World::string()|User_Manual:_Code:_World.pm#string]].
 
 The top of the definition file consists of global definitions that apply to the whole world. The `FRAME` statement is currently ignored but may be used for storage of time-dependent evolution later.
 
