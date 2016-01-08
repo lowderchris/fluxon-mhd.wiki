@@ -7,13 +7,13 @@ FLUX input files are considered to *manipulate* rather than merely to *define* a
 
 The ASCII file is divided into whitespace-delimited lines that are parsed independently. Each one modifies the state of the simulation. Each line begins with a keywords. The currently accepted keywords are:
 
-FRAME:begins the description for a single time step (starts a FRAME block). Currently mostly ignored.
-FINISH:ends a FRAME block. Can be omitted for the last (or only) FRAME block.
-GLOBAL:changes the global settings in some way. See the section below.
-NEW:creates a new [[FLUX_CONCENTRATION|FLUX_CONCENTRATION]] - an endpoint for fluxons.
-LINE:creates a new [[FLUXON|FLUXON]] connecting two [[FLUX_CONCENTRATIONs|FLUX_CONCENTRATION]].
-VERTEX: creates a new [[VERTEX|VERTEX]] at a specified location on a particular [[FLUXON|FLUXON]].
-VNEIGHBOR: creates a neighbor relation between two vertices
+* FRAME:begins the description for a single time step (starts a FRAME block). Currently mostly ignored.
+* FINISH:ends a FRAME block. Can be omitted for the last (or only) FRAME block.
+* GLOBAL:changes the global settings in some way. See the section below.
+* NEW:creates a new [[FLUX_CONCENTRATION|FLUX_CONCENTRATION]] - an endpoint for fluxons.
+* LINE:creates a new [[FLUXON|FLUXON]] connecting two [[FLUX_CONCENTRATIONs|FLUX_CONCENTRATION]].
+* VERTEX: creates a new [[VERTEX|VERTEX]] at a specified location on a particular [[FLUXON|FLUXON]].
+* VNEIGHBOR: creates a neighbor relation between two vertices
 
 The lines are parsed in order to build up the geometry of the simulation. The exact format of each type of keyword line is listed below.
 
@@ -135,7 +135,7 @@ Maked vertex *v2* a neighbor of *v1*. This is useful because neighbor calculatio
 Example
 =======
 
-Here is an annotated definition file, generated with the Perl method `[[/User_Manual:_Code:_World.pm#string|Flux::World::string()]]`.
+Here is an annotated definition file, generated with the Perl method [[User_Manual:_Code:_World.pm#string|Flux::World::string()]].
 
 The top of the definition file consists of global definitions that apply to the whole world. The `FRAME` statement is currently ignored but may be used for storage of time-dependent evolution later.
 
