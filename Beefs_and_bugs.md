@@ -1,5 +1,5 @@
 # Beefs and bugs
-Current
+Moved to Github Issues tracker
 -------
 
 ### Occasional crash-and-burn when reconnecting
