@@ -2,7 +2,7 @@
 
 ##News
 * September 2015, this wiki ported from a defunct MediaWiki into a GitHub markdown wiki. Some things may look funny (e.g., no math rendering), and there are probably old references to MediaWiki & CVS that will be updated in time.
-* FLUX 2.3 released 1-May-2009; get it [here (496 kb)](http://data.boulder.swri.edu/FLUX_files/flux-2.2.tar.gz).
+* FLUX 2.3 released 1-May-2009; get it [here (496 kb)](http://data.boulder.swri.edu/derek/FLUX_files/flux-2.2.tar.gz).
 
 [[images/Carpet-figure.png]]
 [[images/Twisted-loop-figure.png]]
@@ -43,7 +43,7 @@ Where to get the code
 
 If you want bleeding-edge updates, contact Craig DeForest (e-mail address at the bottom) for an account on the main CVS server.
 
-The current release is **v2.3** (1-May-2009); you can download it from [here (496 kb)](http://data.boulder.swri.edu/FLUX_files/flux-2.2.tar.gz).
+The current release is **v2.3** (1-May-2009); you can download it from [here (496 kb)](http://data.boulder.swri.edu/derek/FLUX_files/flux-2.2.tar.gz).
 
 System requirements
 -------------------

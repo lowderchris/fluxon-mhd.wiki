@@ -45,7 +45,7 @@ simple_relaxer($a,0,0,3000,{disp_n=>10,movie_n=>10,range=>$range,render_opt=>{po
 
 [[images/Open_twisted_demo_frame.png]]
 
-Relaxation step 300 (frame 30 in the [demo movie](http://data.boulder.swri.edu/FLUX_files/auto-open-movie.mov)), showing some open and some closed fluxons.
+Relaxation step 300 (frame 30 in the [demo movie](http://data.boulder.swri.edu/derek/FLUX_files/auto-open-movie.mov)), showing some open and some closed fluxons.
 
 ### Plasmoid
 
@@ -75,4 +75,4 @@ $a->fix_curvature(0.3,0.1);
 simple_relaxer($a,0,0,3000,{disp_n=>10,movie_n=>10,range=>$range,render_opt=>{points=>1,linewidth=>2}});
 ~~~~
 
-[[images/Open_plasmoid_demo_frame.png]] Relaxation step 970 (frame 97 in the [demo movie](http://data.boulder.swri.edu/FLUX_files/open-plasmoid-demo.mov)) showing some open, some closed, and some trapped fully open field fluxons
+[[images/Open_plasmoid_demo_frame.png]] Relaxation step 970 (frame 97 in the [demo movie](http://data.boulder.swri.edu/derek/FLUX_files/open-plasmoid-demo.mov)) showing some open, some closed, and some trapped fully open field fluxons
