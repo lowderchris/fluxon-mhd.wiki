@@ -419,22 +419,22 @@ The FLUXON structure represents a single fluxon. It contains information that is
 <table border=1>
 <tr>
 <td>
-**C name**
+<b>C name</b>
 
 <td>
-**C type**
+<b>C type</b>
 
 <td>
-**Perl name**
+<b>Perl name</b>
 
 <td>
-**Perl type**
+<b>Perl type</b>
 
 <td>
-**Perl R/W?**
+<b>Perl R/W?</b>
 
 <td>
-**Description**
+<b>Description</b>
 
 <tr>
 <td>
@@ -624,22 +624,22 @@ These represent a pole on the solar photosphere -- a point at which some flux is
 <table border=1>
 <tr>
 <td>
-**C name**
+<b>C name</b>
 
 <td>
-**C type**
+<b>C type</b>
 
 <td>
-**Perl name**
+<b>Perl name</b>
 
 <td>
-**Perl type**
+<b>Perl type</b>
 
 <td>
-**Perl R/W?**
+<b>Perl R/W?</b>
 
 <td>
-**Description**
+<b>Description</b>
 
 <tr>
 <td>
@@ -804,22 +804,22 @@ The WORLD represents a simulation arena. It should contain everything that the c
 <table border=1>
 <tr>
 <td>
-**C name**
+<b>C name</b>
 
 <td>
-**C type**
+<b>C type</b>
 
 <td>
-**Perl name**
+<b>Perl name</b>
 
 <td>
-**Perl type**
+<b>Perl type</b>
 
 <td>
-**Perl R/W?**
+<b>Perl R/W?</b>
 
 <td>
-**Description**
+<b>Description</b>
 
 <tr>
 <td>
