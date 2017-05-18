@@ -410,6 +410,7 @@ RW
 This is a scratch space for the calculated naive relaxation step, before large-eigenvector acceleration (see the discussion on stepping in `model.c`).
 
 </table>
+
 FLUXON
 ------
 
@@ -614,6 +615,7 @@ char
 This is a flag indicating that the fluxon is actually a plasmoid. It should not be set arbitrarily, and exists as a convenience -- plasmoids should also be linked to the specific plasmoid flux concentrations associated with the WORLD that contains them.
 
 </table>
+
 FLUX_CONCENTRATION
 -------------------
 
@@ -793,6 +795,7 @@ void (\*bound)(VERTEX \*v)
 This is a function pointer to the boundary condition routine associated with this flux concentration. See the discussion on [[boundary conditions|User_Manual:_boundary_conditions]] for details.
 
 </table>
+
 WORLD
 -----
 
@@ -1213,6 +1216,7 @@ RW
 This is the maximum allowable number of acceleration coefficients. Do not write to this lightly, as it will probably break things. It's primarily there as a way of getting the \#defined number MAXNUMCOEFFS out of the C world and into the perl world.
 
 </table>
+
 Example
 =======
 
