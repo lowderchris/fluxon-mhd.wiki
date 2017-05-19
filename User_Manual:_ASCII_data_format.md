@@ -53,7 +53,7 @@ Legacy interface for the newer, more versatile [GLOBAL BOUNDARY](#global_boundar
 Declares high-beta line-tied boundary at the specified location, with the specified type. Note that nothing prevents you from placing naked flux concentrations anywhere in space -- the boundary merely has the property of being impenetrable to fluxons. The *x* and *n* vectors are parameters used to specify the surface. The *type* is as follows:
 
 
-0 - no boundary:*x* and *n* are ignored.
+0 - no boundary: *x* and *n* are ignored.
 
 1 (or 'PLANE') - planar boundary: *x* is the origin vector; *n* is a normal vector.
 
