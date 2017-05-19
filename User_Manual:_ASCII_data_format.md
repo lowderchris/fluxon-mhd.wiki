@@ -5,7 +5,7 @@ FLUX reads and stores fluxon arenas in a custom ASCII format that is intended to
 
 FLUX input files are considered to *manipulate* rather than merely to *define* an arena. Each file is considered to be acting on an existing arena that (at the beginning) is completely empty.
 
-The ASCII file is divided into whitespace-delimited lines that are parsed independently. Each one modifies the state of the simulation. Each line begins with a keywords. The currently accepted keywords are:
+The ASCII file is divided into whitespace-delimited lines that are parsed independently. Each one modifies the state of the simulation. Each line begins with a keyword. The currently accepted keywords are:
 
 * FRAME:begins the description for a single time step (starts a FRAME block). Currently mostly ignored.
 * FINISH:ends a FRAME block. Can be omitted for the last (or only) FRAME block.
@@ -13,7 +13,7 @@ The ASCII file is divided into whitespace-delimited lines that are parsed indepe
 * NEW:creates a new [[FLUX_CONCENTRATION|FLUX_CONCENTRATION]] - an endpoint for fluxons.
 * LINE:creates a new [[FLUXON|FLUXON]] connecting two [[FLUX_CONCENTRATIONs|FLUX_CONCENTRATION]].
 * VERTEX: creates a new [[VERTEX|VERTEX]] at a specified location on a particular [[FLUXON|FLUXON]].
-* VNEIGHBOR: creates a neighbor relation between two vertices
+* VNEIGHBOR: creates a neighbor relation between two vertices.
 
 The lines are parsed in order to build up the geometry of the simulation. The exact format of each type of keyword line is listed below.
 
@@ -25,7 +25,7 @@ FRAME/FINISH
 
 `FRAME `*n*
 
-Starts a description of the simulation boundary for a particular time step. This is currently not used -- it is intended to be useful for future files that include a full description of a time-deendent boundary. You should start most files with the line "`FRAME 1`".
+Starts a description of the simulation boundary for a particular time step. This is currently not used -- it is intended to be useful for future files that include a full description of a time-dependent boundary. You should start most files with the line "`FRAME 1`".
 
 `FINISH`
 
@@ -34,7 +34,7 @@ Ends a frame description. Parsing of the file stops at the FINISH. Can be omitte
 GLOBAL
 ------
 
-`GLOBAL` sets up global parameters of the simulation, including boundary conditions, force laws, and even step scaling laws. Here're formats for different styles of GLOBAL statement:
+`GLOBAL` sets up global parameters of the simulation, including boundary conditions, force laws, and even step scaling laws. Here are formats for different styles of GLOBAL statement:
 
 ### GLOBAL FORCE
 
@@ -44,14 +44,26 @@ Sets up the force laws that are to be used for this simulation. The names must b
 
 ### GLOBAL PHOTOSPHERE
 
+Legacy interface for the newer, more versatile [GLOBAL BOUNDARY](#global_boundary).
+
+### GLOBAL BOUNDARY
+
 `GLOBAL BOUNDARY `*x1* *x2* *x3* *n1* *n2* *n3* *type*
 
 Declares high-beta line-tied boundary at the specified location, with the specified type. Note that nothing prevents you from placing naked flux concentrations anywhere in space -- the boundary merely has the property of being impenetrable to fluxons. The *x* and *n* vectors are parameters used to specify the surface. The *type* is as follows:
 
+
 0 - no boundary:*x* and *n* are ignored.
-1 (or 'PLANE') - planar boundary:*x* is the origin vector; *n* is a normal vector.
-2 (or 'SPHERE') - spherical boundary:*x* is the center of the sphere; *n1* is its radius. *n3* is ignored. If *n2* is zero or positive, the system is outside the sphere. If *n2* is negative, the system is inside the sphere.
-3 (or 'CYL') - cylindrical boundary:*x* is the center of the cylinder; The length of *n* is its radius. The cylinder's axis is in the direction of *n*.
+
+1 (or 'PLANE') - planar boundary: *x* is the origin vector; *n* is a normal vector.
+
+2 (or 'SPHERE') - spherical boundary: *x* is the center of the sphere; *n1* is its radius. *n3* is ignored. If *n2* is zero or positive, the system is outside the sphere. If *n2* is negative, the system is inside the sphere.
+
+3 (or 'CYL') - cylindrical boundary: *x* is the center of the cylinder; The length of *n* is its radius. The cylinder's axis is in the direction of *n*.
+
+### GLOBAL B2
+
+A second [GLOBAL BOUNDARY](#global_boundary).
 
 ### GLOBAL OPEN
 
@@ -73,9 +85,9 @@ Sets the current relaxation step number field in the arena. This is used for boo
 
 ### GLOBAL DTAU
 
-`GLOBAL DTAU `*d\(\tau\)*
+`GLOBAL DTAU `*dtau*
 
-Sets the \(\tau\) relaxation timestep in the simulation. As \(\tau\) is measured in local linear relaxation times, you generally want it to be less than 1, for stability. See [[User Manual: relaxation|User_Manual:_relaxation]] for a full description.
+Sets the *tau* relaxation timestep in the simulation. As *tau* is measured in local linear relaxation times, you generally want it to be less than 1, for stability. See [[User Manual: relaxation|User_Manual:_relaxation]] for a full description.
 
 ### GLOBAL SCALING
 
