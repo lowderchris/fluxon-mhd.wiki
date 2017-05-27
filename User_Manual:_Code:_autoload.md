@@ -12,7 +12,7 @@ The `twisted_loop` routine is a basic building block of *a priori* simulations -
 
 To shoot field lines through an existing analytic field or datacube, you'll need to use your own `rk4` shooter. One is available in the `sswpdl` distribution that is part of [SolarSoft](http://www.lmsal.com/solarsoft). A more sophisticated shooter will be included in a future release. Finding field line starting points from a magnetogram is the *dithering problem* and it is handled by `fluxon_placement_fs` and `fluxon_placement_hilbert`.
 
-If you develop a fluxon geometry as a collection of 3xN PDLs, `make_world` will convert it to a line-tied Flux::World.
+If you develop a fluxon geometry as a collection of 3xN PDLs, `make_world` will convert it to string that can be passed to `str2world` to make a line-tied Flux::World.
 
 Some yet higher level constructors can be used for specific test cases: place_loop_vertex, random_carpet, and coronal_hole are useful for testing, but also as demos of how to use the other construction tools.
 
