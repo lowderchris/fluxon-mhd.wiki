@@ -201,7 +201,7 @@ It is largely a programmer's reference, containing descriptions of the routines 
 Beefs/bugs
 ==========
 
-Track [[Beefs and bugs|Beefs_and_bugs]] here.
+Please submit any issues to the GitHub Issues tracker at the top of this page.  The old [[Beefs and bugs|Beefs_and_bugs]] page is mainly for historical interest.
 
 Author(s)
 =========
