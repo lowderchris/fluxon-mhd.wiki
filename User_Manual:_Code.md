@@ -1,11 +1,11 @@
 # User Manual: Code
 *(Back to [[User Manual|User_Manual]])*
 
-The FLUX distribution consists of a 'C' library that handles the heavy lifting and a Perl/PDL interface layer. Some IDL interfaces exist. The C routines are compiled into a library file, `libflux.a`, that is placed in your system's library repository (usually `/usr/lib`). The Perl/PDL interface layer dynamically links the library into your running copy of Perl, giving "plugboard" access to the compiled simulation library.
+The FLUX distribution consists of a 'C' library that handles the heavy lifting and a Perl/PDL interface layer.  The C routines are compiled into a library file, `libflux.a`, that is placed in your system's library repository (usually `/usr/local/lib`, but this can be specified during installation). The Perl/PDL interface layer dynamically links the library into your running copy of Perl, giving "plugboard" access to the compiled simulation library.
 
 High level functions, such as simulation setup, control, and rendering, are handled via Perl, so FLUX is most easily controlled by Perl scripts that set up each simulation run. Because Perl/PDL includes an interactive shell, you are not restricted to batch mode: you can test and run your simulations interactively. In addition to control subroutines and save/restore methods, the Perl interface gives you access to FLUX's internal data structures. FLUX data structures appear as Perl hashes, so you can access, set, test, adjust, and follow individual fields (including pointers) in the FLUX simulation arena.
 
-3-D graphics I/O is largely through the PDL::Graphics::TriD package that is supplied as part of PDL; this in turn depends on a system installation of GL (either accelerated with your graphics card or a software version like Mesa). Within PDL, you can use the PLPlot or PGPLOT plotting packages (PDL::Graphics::PLPlot and PDL::Graphics::PGPLOT, respectively) to render cuts or plots.
+3-D graphics I/O is through the [PDL::Graphics::Gnuplot package that is available from CPAN](http://search.cpan.org/perldoc?PDL%3A%3AGraphics%3A%3AGnuplot); this in turn depends on a system installation of [Gnuplot](http://www.gnuplot.info) >= version 4.6.  PDL::Graphics::Gnuplot, through its dependency [Alien::Gnuplot](http://search.cpan.org/perldoc?Alien%3A%3AGnuplot), will attempt to install Gnuplot for you if it is not already present on your system.  Within PDL, you can use any available plotting package (PDL::Graphics::Gnuplot, PDL::Graphics::PLPlot and PDL::Graphics::PGPLOT, respectively) to render cuts or plots.
 
 C library
 =========
@@ -82,4 +82,3 @@ Modules
 <!-- -->
 
 [[Autoload files|User_Manual:_Code:_autoload]]: Not a module at all, this suite of scripts and subroutine declarations contains high level control functions and useful demonstrations.l
-
