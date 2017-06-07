@@ -1,7 +1,7 @@
 # User Manual: Code: io.c
 *(Return to [[Code|User_Manual:_Code]] or the [[User Manual|User_Manual]])*
 
-io.c contains some simple I/O utilities -- save and restoral of a FLUX arena from an ASCII file, and some miscellany for dumping trees and/or rendering simple drawings to debug the geometry code. The basic I/O interface is also used for generation of new simulation arenas: the simplest way to create a new FLUX interface is to generate a string in the FLUX ASCII data format, and then parse it with the file I/O routines. On the Perl interface side, that is accomplished by the Perl routine `[[/User_Manual:_Code:_World.pm#str2world|str2world]]`.
+io.c contains some simple I/O utilities -- save and restoral of a FLUX arena from an ASCII file, and some miscellany for dumping trees and/or rendering simple drawings to debug the geometry code. The basic I/O interface is also used for generation of new simulation arenas: the simplest way to create a new FLUX interface is to generate a string in the FLUX ASCII data format, and then parse it with the file I/O routines. On the Perl interface side, that is accomplished by the Perl routine [[str2world|User_Manual:_Code:_World.pm#str2world]].
 
 [[The ASCII data format|User_Manual:_ASCII_data_format]] is a custom keyword-based format that is intended to be simple to emit and parse. It succeeds in the former, but not necessarily in the latter.
 
