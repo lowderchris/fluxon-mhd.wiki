@@ -26,77 +26,41 @@ Many of the fields are used to control aspects of the simulation; some are dange
 |Key|Type|RW?|Description|
 |---|---|---|---|
 |frame_number|int|rw|Used to keep track of time step in a time-dependent simulation (see also `rel_step`, below).|
-
 |state|int|rw|Unused (but reserved)|
-
 |concentrations|Flux::Concentration|ro|Holds the top of a tree containing all flux concentrations, via the `links_up`, `links_left`, and `links_right` fields in each Flux::Concentration.|
-
 |lines|Flux::Fluxon|ro|Holds the top of a tree containing all fluxons in the simulation, via the `all_links_up`, `all_links_left`, and `all_links_right` fields in each Flux::Fluxon.|
-
 |vertices|Flux::Vertex|ro|Holds the top of a tree containing all vertices in the simulation, via the `links_up`, `links_left`, and `links_right` fields in each Flux::Vertex.|
-
 |photosphere|Photosphere|rw|The current boundary condition, accessed as a hash ref. The hash ref contains three fields: **`type`**, which is an integer - 0 for none, 1 for a plane, 2 for a sphere, 3 for a cylinder; **`origin`**, which is a 3-PDL containing the origin of the plane or sphere; and **`normal`**, which is a 3-PDL containing the normal vector for a plane or the radius of the sphere (in the 0th element). Modifying the fields in the hash ref doesn't put data back into the WORLD; you have to set the whole photosphere, as in `$hash = $a->{photosphere}; $a->{origin}->((0)) += 5; $a->{photosphere} = $hash` to move the origin up by five units.|
-
 |photosphere2|Photosphere|rw|A second photosphere-like boundary condition, accessed exactly like the `photosphere` field. This is useful for (e.g.) a bounded photosphere simulation, with an open surface at the top, a photosphere at the bottom, and a bounding cylindrical wall.|
-
 |image|Flux::Vertex|ro|Holds one of the two vertices of the image segment used for enforcing boundary conditions. Not very useful but present for completeness.|
-
 |image2|Flux::Vertex|ro|Holds one of the two vertices of the image segment used for enforcing boundary conditions. Not very useful but present for completeness.|
-
 |locale_radius|float|rw|Holds the default locale_radius for newly produced flux concentrations.|
-
 |fc_ob|Concentration|ro|Holds the worldwide "open start" flux concentration, at which all fluxons that start on the open boundary originate.|
-
 |fc_oe|Concentration|ro|Holds the worldwide "open end" flux concentration, at which all fluxons that end on the open boundary terminate.|
-
 |fc_pb|Concentration|ro|Holds the worldwide "plasmoid start" flux concentration, at which all plasmoid fluxons originate.|
-
 |fc_pe|Concentration|ro|Holds the worldwide "plasmoid end" flux concentration, at which all plasmoid fluxons terminate.|
-
 |verbosity|int|rw|Controls the amount of verbiage printed to the screen. 0=minimal, 1=chatty, ..., 6=unusable|
-
 |forces|Forces|rw|Controls the current force laws in effect in the simulation. The force laws are specific named routines in `physics.c`, and they are delivered and parsed as a Perl list ref of function names. You can set them with `$a->{forces} = ['name1','name2',...]`, though manipulating the individual names (as in `$a->{forces}->[2]='name3' # doesn't work`) doesn't work. If you need to see a list of currently-recognized forces, just set a field to a random string, and the error message will contain a nice list.|
-
 |m_funcs|Forces|rw|Contains a list of "mass update" routines to be called in between (and separately from) the force laws. Currently not useful for much, this is part of the massy-plasma infrastructure.|
-
 |scale_b_power|float|rw|Controls the exponent to which the magnetic field strength is raised, when calculating the step coefficient.|
-
 |scale_d_power|float|rw|Controls the exponent to which the distance between fluxons is raised, when calculating the step coefficient.|
-
 |scale_s_power|float|rw|Controls the exponent to which the stiffness coefficient (average of the ratio: magnitude-sum of forces / sum-magnitude of forces at each vertex) is raised, when calculating the step coefficient.|
-
 |scale_ds_power|float|rw|Controls the exponent to which the differential coefficient between adjacent' vertices' total forces (magnitude-of-difference / magnitude-of-sum) is raised, when calculating the step coefficient.|
-
 |refct|int|rw|Used to account for the number of Perl variables that refer to the world (ie the number of Flux objects floating around in Perl-space, that refer to this world). Don't write to this unless you REALLY know what you are doing.|
-
 |rc_funcs|RCFuncs|rw|Controls the current set of reconnection criteria, and their parameters, that are used to determine where reconnection should happen (when you call the `reconnect` method). This field is expanded as a list ref, each element of which is itself a list ref containing a function name and a set of parameters for it. You can configure the world by setting this field, though manipulating the subfields of it (without a bulk assignment) won't do anything.|
-
 |max_angle|float|rw|Holds the calculated maximum angle between adjacent fluxon segments, as of the last `update_forces` call. Writing is harmless but useless.|
-
 |mean_angle|float|rw|Holds the calculated mean angle between adjacent fluxon segments, as of the last `update_forces` call. Writing is harmless but useless.|
-
 |dtau|float|rw|Controls the relaxation time step, in nominal units of relaxation e-folding widths. The maximum stable value with `vertex4` appears to be about 0.125. Typical run value is about 0.1.|
-
 |rel_step|int|rw|Used to keep track of relaxation step number during relaxation (as distinct from time step in a time-dependent sim; see `frame_number`, above).|
-
 |coeffs|Coeffs|rw|Used to control the acceleration coefficients that are intended to speed up relaxations in complex systems. The coefficients are handled as a list ref containing acceleration coefficients by neighbor generation. This is experimental -- leave it at the default value of `[1]` unless you really know what you are doing.|
-
 |n_coeffs|int|rw|Used to keep track of how many acceleration coefficients there are. Don't write to this, except possibly to decrement it -- it is set automatically when you assign to `coeffs`, and increasing it could really screw you up.|
-
 |maxn_coeffs|int|rw|Largest allowable number of acceleration coefficients. The code won't let you exceed it. Don't write here even though you can.|
-
 |handle_skew|int|rw|Experimental feature flag -- leave this set to 0.|
-
 |auto_open|int|rw|Controls whether field lines should be cut when they cross the open-field boundary. Leave this at 0 for simulations without an open boundary, set it to 1 and adust the location and locale_radius of `fc_oe` and `fc_ob` for simulations with an open boundary.|
-
 |default_bound|Bound|rw|Controls what fluxon end condition is to be used for flux concentrations with no specified boundary handler -- which is most of them. The end condition handlers have specific names, and setting it to an unknown one will print an error message listing them. Setting this to 0 or undef yields standard line-tied behavior; `fl_b_tied_inject` and `fl_b_tied_force` prevent instabilities from vertex sparseness, either by injecting new vertices when necessary or by forcing the first nontrivial vertex to lie on a small sphere near the flux concentration.|
-
 |concurrency|int|rw|Controls how many CPUs are to be used ([[first-stage parallelization|first-stage_parallelization]]). Setting this to 0 uses single-threaded code. Setting it to 1 uses the first-stage parallelized code, but specifies just a single workhorse (slave) process. Higher values give greater parallelization.|
-
 |f_min, f_max|float|ro|The minimum/maximum force value accumulators (updated during a call to `relax_step` or `relax_step_parallel`, below): these values record the min and max total forces on vertices.|
-
 |fr_min, fr_max|float|ro|The minimum/maximum sum-of-components force value accumulators (updated during a call to `relax_step` or `relax_step_parallel`, below).|
-
 |ca_min,ca_max, ca_acc, ca_ct|float|ro|Cosine-vertex-angle accumulators: these are used to store the min, max, and "average" angle between adjacent segments throughout the sim. The average cosine is ca_acc/ca_ct. (Cosines are used because they are faster to calculate).|
 
 
