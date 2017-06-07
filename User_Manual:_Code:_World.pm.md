@@ -23,502 +23,83 @@ Because the hash is not a true Perl hash but rather is tied to an underlying C s
 
 Many of the fields are used to control aspects of the simulation; some are dangerous to manipulate, and are noted. Some of the fields (mostly the ones that return other Flux::<foo> objects) are read-only. The returned objects can themselves be treated as hashes and manipulated, but to preserve the integrity of the data structure they can't be assigned to directly. For that (e.g. to add a new fluxon or to force a fluxon to terminate at a different flux concentration) you must use higher level manipulation methods.
 
-<table border=2>
-<tr>
-<td>
-Key
+|Key|Type|RW?|Description|
+|---|---|---|---|
+|frame_number|int|rw|Used to keep track of time step in a time-dependent simulation (see also `rel_step`, below).|
 
-<td>
-Type
+|state|int|rw|Unused (but reserved)|
 
-<td>
-RW?
+|concentrations|Flux::Concentration|ro|Holds the top of a tree containing all flux concentrations, via the `links_up`, `links_left`, and `links_right` fields in each Flux::Concentration.|
 
-<td>
-Description
+|lines|Flux::Fluxon|ro|Holds the top of a tree containing all fluxons in the simulation, via the `all_links_up`, `all_links_left`, and `all_links_right` fields in each Flux::Fluxon.|
 
-<tr>
-<td>
-frame_number
+|vertices|Flux::Vertex|ro|Holds the top of a tree containing all vertices in the simulation, via the `links_up`, `links_left`, and `links_right` fields in each Flux::Vertex.|
 
-<td>
-int
+|photosphere|Photosphere|rw|The current boundary condition, accessed as a hash ref. The hash ref contains three fields: **`type`**, which is an integer - 0 for none, 1 for a plane, 2 for a sphere, 3 for a cylinder; **`origin`**, which is a 3-PDL containing the origin of the plane or sphere; and **`normal`**, which is a 3-PDL containing the normal vector for a plane or the radius of the sphere (in the 0th element). Modifying the fields in the hash ref doesn't put data back into the WORLD; you have to set the whole photosphere, as in `$hash = $a->{photosphere}; $a->{origin}->((0)) += 5; $a->{photosphere} = $hash` to move the origin up by five units.|
 
-<td>
-rw
+|photosphere2|Photosphere|rw|A second photosphere-like boundary condition, accessed exactly like the `photosphere` field. This is useful for (e.g.) a bounded photosphere simulation, with an open surface at the top, a photosphere at the bottom, and a bounding cylindrical wall.|
 
-<td>
-Used to keep track of time step in a time-dependent simulation (see also `rel_step`, below).
+|image|Flux::Vertex|ro|Holds one of the two vertices of the image segment used for enforcing boundary conditions. Not very useful but present for completeness.|
 
-<tr>
-<td>
-state
+|image2|Flux::Vertex|ro|Holds one of the two vertices of the image segment used for enforcing boundary conditions. Not very useful but present for completeness.|
 
-<td>
-int
+|locale_radius|float|rw|Holds the default locale_radius for newly produced flux concentrations.|
 
-<td>
-rw
+|fc_ob|Concentration|ro|Holds the worldwide "open start" flux concentration, at which all fluxons that start on the open boundary originate.|
 
-<td>
-Unused (but reserved)
+|fc_oe|Concentration|ro|Holds the worldwide "open end" flux concentration, at which all fluxons that end on the open boundary terminate.|
 
-<tr>
-<td>
-concentrations
+|fc_pb|Concentration|ro|Holds the worldwide "plasmoid start" flux concentration, at which all plasmoid fluxons originate.|
 
-<td>
-Flux::Concentration
+|fc_pe|Concentration|ro|Holds the worldwide "plasmoid end" flux concentration, at which all plasmoid fluxons terminate.|
 
-<td>
-ro
+|verbosity|int|rw|Controls the amount of verbiage printed to the screen. 0=minimal, 1=chatty, ..., 6=unusable|
 
-<td>
-Holds the top of a tree containing all flux concentrations, via the `links_up`, `links_left`, and `links_right` fields in each Flux::Concentration.
+|forces|Forces|rw|Controls the current force laws in effect in the simulation. The force laws are specific named routines in `physics.c`, and they are delivered and parsed as a Perl list ref of function names. You can set them with `$a->{forces} = ['name1','name2',...]`, though manipulating the individual names (as in `$a->{forces}->[2]='name3' # doesn't work`) doesn't work. If you need to see a list of currently-recognized forces, just set a field to a random string, and the error message will contain a nice list.|
 
-<tr>
-<td>
-lines
+|m_funcs|Forces|rw|Contains a list of "mass update" routines to be called in between (and separately from) the force laws. Currently not useful for much, this is part of the massy-plasma infrastructure.|
 
-<td>
-Flux::Fluxon
+|scale_b_power|float|rw|Controls the exponent to which the magnetic field strength is raised, when calculating the step coefficient.|
 
-<td>
-ro
+|scale_d_power|float|rw|Controls the exponent to which the distance between fluxons is raised, when calculating the step coefficient.|
 
-<td>
-Holds the top of a tree containing all fluxons in the simulation, via the `all_links_up`, `all_links_left`, and `all_links_right` fields in each Flux::Fluxon.
+|scale_s_power|float|rw|Controls the exponent to which the stiffness coefficient (average of the ratio: magnitude-sum of forces / sum-magnitude of forces at each vertex) is raised, when calculating the step coefficient.|
 
-<tr>
-<td>
-vertices
+|scale_ds_power|float|rw|Controls the exponent to which the differential coefficient between adjacent' vertices' total forces (magnitude-of-difference / magnitude-of-sum) is raised, when calculating the step coefficient.|
 
-<td>
-Flux::Vertex
+|refct|int|rw|Used to account for the number of Perl variables that refer to the world (ie the number of Flux objects floating around in Perl-space, that refer to this world). Don't write to this unless you REALLY know what you are doing.|
 
-<td>
-ro
+|rc_funcs|RCFuncs|rw|Controls the current set of reconnection criteria, and their parameters, that are used to determine where reconnection should happen (when you call the `reconnect` method). This field is expanded as a list ref, each element of which is itself a list ref containing a function name and a set of parameters for it. You can configure the world by setting this field, though manipulating the subfields of it (without a bulk assignment) won't do anything.|
 
-<td>
-Holds the top of a tree containing all vertices in the simulation, via the `links_up`, `links_left`, and `links_right` fields in each Flux::Vertex.
+|max_angle|float|rw|Holds the calculated maximum angle between adjacent fluxon segments, as of the last `update_forces` call. Writing is harmless but useless.|
 
-<tr>
-<td>
-photosphere
+|mean_angle|float|rw|Holds the calculated mean angle between adjacent fluxon segments, as of the last `update_forces` call. Writing is harmless but useless.|
 
-<td>
-Photosphere
+|dtau|float|rw|Controls the relaxation time step, in nominal units of relaxation e-folding widths. The maximum stable value with `vertex4` appears to be about 0.125. Typical run value is about 0.1.|
 
-<td>
-rw
+|rel_step|int|rw|Used to keep track of relaxation step number during relaxation (as distinct from time step in a time-dependent sim; see `frame_number`, above).|
 
-<td>
-The current boundary condition, accessed as a hash ref. The hash ref contains three fields: **`type`**, which is an integer - 0 for none, 1 for a plane, 2 for a sphere, 3 for a cylinder; **`origin`**, which is a 3-PDL containing the origin of the plane or sphere; and **`normal`**, which is a 3-PDL containing the normal vector for a plane or the radius of the sphere (in the 0th element). Modifying the fields in the hash ref doesn't put data back into the WORLD; you have to set the whole photosphere, as in `$hash = $a->{photosphere}; $a->{origin}->((0)) += 5; $a->{photosphere} = $hash` to move the origin up by five units.
+|coeffs|Coeffs|rw|Used to control the acceleration coefficients that are intended to speed up relaxations in complex systems. The coefficients are handled as a list ref containing acceleration coefficients by neighbor generation. This is experimental -- leave it at the default value of `[1]` unless you really know what you are doing.|
 
-<tr>
-<td>
-photosphere2
+|n_coeffs|int|rw|Used to keep track of how many acceleration coefficients there are. Don't write to this, except possibly to decrement it -- it is set automatically when you assign to `coeffs`, and increasing it could really screw you up.|
 
-<td>
-Photosphere
+|maxn_coeffs|int|rw|Largest allowable number of acceleration coefficients. The code won't let you exceed it. Don't write here even though you can.|
 
-<td>
-rw
+|handle_skew|int|rw|Experimental feature flag -- leave this set to 0.|
 
-<td>
-A second photosphere-like boundary condition, accessed exactly like the `photosphere` field. This is useful for (e.g.) a bounded photosphere simulation, with an open surface at the top, a photosphere at the bottom, and a bounding cylindrical wall.
+|auto_open|int|rw|Controls whether field lines should be cut when they cross the open-field boundary. Leave this at 0 for simulations without an open boundary, set it to 1 and adust the location and locale_radius of `fc_oe` and `fc_ob` for simulations with an open boundary.|
 
-<tr>
-<td>
-image
+|default_bound|Bound|rw|Controls what fluxon end condition is to be used for flux concentrations with no specified boundary handler -- which is most of them. The end condition handlers have specific names, and setting it to an unknown one will print an error message listing them. Setting this to 0 or undef yields standard line-tied behavior; `fl_b_tied_inject` and `fl_b_tied_force` prevent instabilities from vertex sparseness, either by injecting new vertices when necessary or by forcing the first nontrivial vertex to lie on a small sphere near the flux concentration.|
 
-<td>
-Flux::Vertex
+|concurrency|int|rw|Controls how many CPUs are to be used ([[first-stage parallelization|first-stage_parallelization]]). Setting this to 0 uses single-threaded code. Setting it to 1 uses the first-stage parallelized code, but specifies just a single workhorse (slave) process. Higher values give greater parallelization.|
 
-<td>
-ro
+|f_min, f_max|float|ro|The minimum/maximum force value accumulators (updated during a call to `relax_step` or `relax_step_parallel`, below): these values record the min and max total forces on vertices.|
 
-<td>
-Holds one of the two vertices of the image segment used for enforcing boundary conditions. Not very useful but present for completeness.
+|fr_min, fr_max|float|ro|The minimum/maximum sum-of-components force value accumulators (updated during a call to `relax_step` or `relax_step_parallel`, below).|
 
-<tr>
-<td>
-image2
+|ca_min,ca_max, ca_acc, ca_ct|float|ro|Cosine-vertex-angle accumulators: these are used to store the min, max, and "average" angle between adjacent segments throughout the sim. The average cosine is ca_acc/ca_ct. (Cosines are used because they are faster to calculate).|
 
-<td>
-Flux::Vertex
 
-<td>
-ro
-
-<td>
-Holds one of the two vertices of the image segment used for enforcing boundary conditions. Not very useful but present for completeness.
-
-<tr>
-<td>
-locale_radius
-
-<td>
-float
-
-<td>
-rw
-
-<td>
-Holds the default locale_radius for newly produced flux concentrations.
-
-<tr>
-<td>
-fc_ob
-
-<td>
-Concentration
-
-<td>
-ro
-
-<td>
-Holds the worldwide "open start" flux concentration, at which all fluxons that start on the open boundary originate.
-
-<tr>
-<td>
-fc_oe
-
-<td>
-Concentration
-
-<td>
-ro
-
-<td>
-Holds the worldwide "open end" flux concentration, at which all fluxons that end on the open boundary terminate.
-
-<tr>
-<td>
-fc_pb
-
-<td>
-Concentration
-
-<td>
-ro
-
-<td>
-Holds the worldwide "plasmoid start" flux concentration, at which all plasmoid fluxons originate.
-
-<tr>
-<td>
-fc_pe
-
-<td>
-Concentration
-
-<td>
-ro
-
-<td>
-Holds the worldwide "plasmoid end" flux concentration, at which all plasmoid fluxons terminate.
-
-<tr>
-<td>
-verbosity
-
-<td>
-int
-
-<td>
-rw
-
-<td>
-Controls the amount of verbiage printed to the screen. 0=minimal, 1=chatty, ..., 6=unusable
-
-<tr>
-<td>
-forces
-
-<td>
-Forces
-
-<td>
-rw
-
-<td>
-Controls the current force laws in effect in the simulation. The force laws are specific named routines in `physics.c`, and they are delivered and parsed as a Perl list ref of function names. You can set them with `$a->{forces} = ['name1','name2',...]`, though manipulating the individual names (as in `$a->{forces}->[2]='name3' # doesn't work`) doesn't work. If you need to see a list of currently-recognized forces, just set a field to a random string, and the error message will contain a nice list.
-
-<tr>
-<td>
-m_funcs
-
-<td>
-Forces
-
-<td>
-rw
-
-<td>
-Contains a list of "mass update" routines to be called in between (and separately from) the force laws. Currently not useful for much, this is part of the massy-plasma infrastructure.
-
-<tr>
-<td>
-scale_b_power
-
-<td>
-float
-
-<td>
-rw
-
-<td>
-Controls the exponent to which the magnetic field strength is raised, when calculating the step coefficient.
-
-<tr>
-<td>
-scale_d_power
-
-<td>
-float
-
-<td>
-rw
-
-<td>
-Controls the exponent to which the distance between fluxons is raised, when calculating the step coefficient.
-
-<tr>
-<td>
-scale_s_power
-
-<td>
-float
-
-<td>
-rw
-
-<td>
-Controls the exponent to which the stiffness coefficient (average of the ratio: magnitude-sum of forces / sum-magnitude of forces at each vertex) is raised, when calculating the step coefficient.
-
-<tr>
-<td>
-scale_ds_power
-
-<td>
-float
-
-<td>
-rw
-
-<td>
-Controls the exponent to which the differential coefficient between adjacent' vertices' total forces (magnitude-of-difference / magnitude-of-sum) is raised, when calculating the step coefficient.
-
-<tr>
-<td>
-refct
-
-<td>
-int
-
-<td>
-rw
-
-<td>
-Used to account for the number of Perl variables that refer to the world (ie the number of Flux objects floating around in Perl-space, that refer to this world). Don't write to this unless you REALLY know what you are doing.
-
-<tr>
-<td>
-rc_funcs
-
-<td>
-RCFuncs
-
-<td>
-rw
-
-<td>
-Controls the current set of reconnection criteria, and their parameters, that are used to determine where reconnection should happen (when you call the `reconnect` method). This field is expanded as a list ref, each element of which is itself a list ref containing a function name and a set of parameters for it. You can configure the world by setting this field, though manipulating the subfields of it (without a bulk assignment) won't do anything.
-
-<tr>
-<td>
-max_angle
-
-<td>
-float
-
-<td>
-rw
-
-<td>
-Holds the calculated maximum angle between adjacent fluxon segments, as of the last `update_forces` call. Writing is harmless but useless.
-
-<tr>
-<td>
-mean_angle
-
-<td>
-float
-
-<td>
-rw
-
-<td>
-Holds the calculated mean angle between adjacent fluxon segments, as of the last `update_forces` call. Writing is harmless but useless.
-
-<tr>
-<td>
-dtau
-
-<td>
-float
-
-<td>
-rw
-
-<td>
-Controls the relaxation time step, in nominal units of relaxation e-folding widths. The maximum stable value with `vertex4` appears to be about 0.125. Typical run value is about 0.1.
-
-<tr>
-<td>
-rel_step
-
-<td>
-int
-
-<td>
-rw
-
-<td>
-Used to keep track of relaxation step number during relaxation (as distinct from time step in a time-dependent sim; see `frame_number`, above).
-
-<tr>
-<td>
-coeffs
-
-<td>
-Coeffs
-
-<td>
-rw
-
-<td>
-Used to control the acceleration coefficients that are intended to speed up relaxations in complex systems. The coefficients are handled as a list ref containing acceleration coefficients by neighbor generation. This is experimental -- leave it at the default value of `[1]` unless you really know what you are doing.
-
-<tr>
-<td>
-n_coeffs
-
-<td>
-int
-
-<td>
-rw
-
-<td>
-Used to keep track of how many acceleration coefficients there are. Don't write to this, except possibly to decrement it -- it is set automatically when you assign to `coeffs`, and increasing it could really screw you up.
-
-<tr>
-<td>
-maxn_coeffs
-
-<td>
-int
-
-<td>
-rw
-
-<td>
-Largest allowable number of acceleration coefficients. The code won't let you exceed it. Don't write here even though you can.
-
-<tr>
-<td>
-handle_skew
-
-<td>
-int
-
-<td>
-rw
-
-<td>
-Experimental feature flag -- leave this set to 0.
-
-<tr>
-<td>
-auto_open
-
-<td>
-int
-
-<td>
-rw
-
-<td>
-Controls whether field lines should be cut when they cross the open-field boundary. Leave this at 0 for simulations without an open boundary, set it to 1 and adust the location and locale_radius of `fc_oe` and `fc_ob` for simulations with an open boundary.
-
-<tr>
-<td>
-default_bound
-
-<td>
-Bound
-
-<td>
-rw
-
-<td>
-Controls what fluxon end condition is to be used for flux concentrations with no specified boundary handler -- which is most of them. The end condition handlers have specific names, and setting it to an unknown one will print an error message listing them. Setting this to 0 or undef yields standard line-tied behavior; `fl_b_tied_inject` and `fl_b_tied_force` prevent instabilities from vertex sparseness, either by injecting new vertices when necessary or by forcing the first nontrivial vertex to lie on a small sphere near the flux concentration.
-
-<tr>
-<td>
-concurrency
-
-<td>
-int
-
-<td>
-rw
-
-<td>
-Controls how many CPUs are to be used ([[first-stage parallelization|first-stage_parallelization]]). Setting this to 0 uses single-threaded code. Setting it to 1 uses the first-stage parallelized code, but specifies just a single workhorse (slave) process. Higher values give greater parallelization.
-
-<tr>
-<td>
-f_min, f_max
-
-<td>
-float
-
-<td>
-ro
-
-<td>
-The minimum/maximum force value accumulators (updated during a call to `relax_step` or `relax_step_parallel`, below): these values record the min and max total forces on vertices.
-
-<tr>
-<td>
-fr_min, fr_max
-
-<td>
-float
-
-<td>
-ro
-
-<td>
-The minimum/maximum sum-of-components force value accumulators (updated during a call to `relax_step` or `relax_step_parallel`, below).
-
-<tr>
-<td>
-ca_min,ca_max, ca_acc, ca_ct
-
-<td>
-float
-
-<td>
-ro
-
-<td>
-Cosine-vertex-angle accumulators: these are used to store the min, max, and "average" angle between adjacent segments throughout the sim. The average cosine is ca_acc/ca_ct. (Cosines are used because they are faster to calculate).
-
-</table>
 
 Methods
 =======
