@@ -12,38 +12,23 @@ C library
 
 The C library resides in `$FLUX/lib/` (if `$FLUX` is the location of the unpacked main source distribution). It consists of five files:
 
-[[data.c|User_Manual:_Code:_data.c]]:low-level routines to handle manipulation of the data structures
-[[geometry.c|User_Manual:_Code:_geometry.c]]:a geometry library to handle vector algebra, metrics, and hull finding
-[[io.c|User_Manual:_Code:_io.c]]:an I/O package
-[[physics.c|User_Manual:_Code:_physics.c]]:a collection of force- and field-estimating routines for use in the relaxations
-[[model.c|User_Manual:_Code:_model.c]]:the high level entry points for manipulation and relaxation of a fluxon model
+* [[data.c|User_Manual:_Code:_data.c]]: low-level routines to handle manipulation of the data structures
+* [[geometry.c|User_Manual:_Code:_geometry.c]]: a geometry library to handle vector algebra, metrics, and hull finding
+* [[io.c|User_Manual:_Code:_io.c]]: an I/O package
+* [[physics.c|User_Manual:_Code:_physics.c]]: a collection of force- and field-estimating routines for use in the relaxations
+* [[model.c|User_Manual:_Code:_model.c]]: the high level entry points for manipulation and relaxation of a fluxon model
 
 Header files
 ============
 
 There are corresponding header files in `$FLUX/include/`, to declare the routines and global variables associated with the C library:
 
-data.h:Declares the base structure types
-
-<!-- -->
-
-geometry.h:Declares the subroutines for the geometry library
-
-<!-- -->
-
-io.h:Declares the subroutines for the I/O library
-
-<!-- -->
-
-physics.h:Declares the subroutines for the physics handling code
-
-<!-- -->
-
-model.h:Declares the subroutines for model infrastructure
-
-<!-- -->
-
-fluxperl.h:Declares the core structure used for dynamic linking to Perl (see [[Flux::Core|User_Manual:_Code:_Core.pm]]).
+* data.h: Declares the base structure types
+* geometry.h: Declares the subroutines for the geometry library
+* io.h: Declares the subroutines for the I/O library
+* physics.h: Declares the subroutines for the physics handling code
+* model.h: Declares the subroutines for model infrastructure
+* fluxperl.h: Declares the core structure used for dynamic linking to Perl (see [[Flux::Core|User_Manual:_Code:_Core.pm]]).
 
 PDL library
 ===========
@@ -57,28 +42,16 @@ The main data objects in FLUX -- WORLD, FLUXON, VERTEX, and FLUX_CONCENTRATION -
 Modules
 -------
 
-[[Flux.pm (and Flux.xs)|User_Manual:_Code:_Flux.pm]]:Implements Flux, the base class for fluxon simulations, including the glue code required to make FLUX structures behave like Perl hashes.
+[[Flux.pm (and Flux.xs)|User_Manual:_Code:_Flux.pm]]: Implements Flux, the base class for fluxon simulations, including the glue code required to make FLUX structures behave like Perl hashes.
 
-<!-- -->
-
-[[Core.pm (and Core.xs)|User_Manual:_Code:_Core.pm]]:Handles dynamic linking of the FLUX C libraries into Perl
-
-<!-- -->
+[[Core.pm (and Core.xs)|User_Manual:_Code:_Core.pm]]: Handles dynamic linking of the FLUX C libraries into Perl
 
 [[World.pm (and World.xs)|User_Manual:_Code:_World.pm]]: Implements Flux::World, the WORLD object class.
 
-<!-- -->
-
 [[Fluxon.pm (and Fluxon.xs)|User_Manual:_Code:_Fluxon.pm]]: Implements Flux::Fluxon, the FLUXON object class.
-
-<!-- -->
 
 [[Vertex.pm (and Vertex.xs)|User_Manual:_Code:_Vertex.pm]]: Implements Flux::Vertex, the VERTEX object class.
 
-<!-- -->
-
 [[Concentration.pm (and Concentration.xs)|User_Manual:_Code:_Concentration.pm]]: Implements Flux::Concentration, the FLUX_CONCENTRATION object class (albeit a bit sparsely).
-
-<!-- -->
 
 [[Autoload files|User_Manual:_Code:_autoload]]: Not a module at all, this suite of scripts and subroutine declarations contains high level control functions and useful demonstrations.l
