@@ -519,6 +519,7 @@ ro
 Cosine-vertex-angle accumulators: these are used to store the min, max, and "average" angle between adjacent segments throughout the sim. The average cosine is ca_acc/ca_ct. (Cosines are used because they are faster to calculate).
 
 </table>
+
 Methods
 =======
 
