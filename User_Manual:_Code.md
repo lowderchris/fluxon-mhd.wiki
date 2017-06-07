@@ -54,4 +54,4 @@ Modules
 
 [[Concentration.pm (and Concentration.xs)|User_Manual:_Code:_Concentration.pm]]: Implements Flux::Concentration, the FLUX_CONCENTRATION object class (albeit a bit sparsely).
 
-[[Autoload files|User_Manual:_Code:_autoload]]: Not a module at all, this suite of scripts and subroutine declarations contains high level control functions and useful demonstrations.l
+[[Autoload files|User_Manual:_Code:_autoload]]: Not a module at all, this suite of scripts and subroutine declarations contains high level control functions and useful demonstrations.
