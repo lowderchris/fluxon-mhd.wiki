@@ -185,6 +185,7 @@ rw
 The fluxon end-condition handling routine (interpreted as a name string), or undef for default \[line-tied\] conditions. For a list of all possible boundaries, assign a short random string (like "foo") to this field, and the error message will list current possibilities.
 
 </table>
+
 Methods
 =======
 
