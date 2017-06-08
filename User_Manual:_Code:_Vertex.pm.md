@@ -378,6 +378,7 @@ rw
 Planned vector displacement at the next step (used for accelerated stepping)
 
 </table>
+
 Methods
 =======
 
