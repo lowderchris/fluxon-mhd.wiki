@@ -324,6 +324,7 @@ rw
 A flag indicating whether the current fluxon is a plasmoid. Don't write to this unless you really know what you are doing -- if it is TRUE, then `fc_start` should point to the WORLD's `fc_pb` field and `fc_end` should point to the WORLD's `fc_pe`.
 
 </table>
+
 Methods
 =======
 
