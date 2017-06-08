@@ -1,7 +1,7 @@
 # User Manual: Code: Flux.pm
 *(back to the [[User Manual|User_Manual]] or the [[code section|User_Manual:_Code]])*
 
-`Flux.pm` (and `Flux.xs`) contain infrastructure for handling the data interface between the C side libraries and Perl-accessible variables in a generic way. The C libraries are dynamically linked into the current running Perl using a custom symbol table; that is handled by the `[[/User_Manual:_Code:_Core.pm|Flux::Core]]` module. `Flux::Core` and the ancillary object modules are all loaded automatically when you `use Flux`.
+`Flux.pm` (and `Flux.xs`) contain infrastructure for handling the data interface between the C side libraries and Perl-accessible variables in a generic way. The C libraries are dynamically linked into the current running Perl using a custom symbol table; that is handled by the [[Flux::Core|User_Manual:_Code:_Core.pm]] module. `Flux::Core` and the ancillary object modules are all loaded automatically when you `use Flux`.
 
 To load FLUX into a running Perl, you must have PDL installed on your system. Then you say:
 
@@ -15,7 +15,7 @@ The main entry points for constructing and manipulating FLUX simulations are in 
 Code Structure
 ==============
 
-The `Flux` module is merely an umbrella for the various object-specific subclasses of `[[/User_Manual:_Code:_World.pm|Flux::World]]`, `[[/User_Manual:_Code:_Fluxon.pm|Flux::Fluxon]]`, `[[/User_Manual:_Code:_Vertex.pm|Flux::Vertex]]`, and `[[/User_Manual:_Code:_Concentration.pm|Flux::Concentration]]`. Almost the only code in it is a generic data access mechanism for tying FLUX objects to Perl hashes.
+The `Flux` module is merely an umbrella for the various object-specific subclasses of [[Flux::World|User_Manual:_Code:_World.pm]], [[Flux::Fluxon|User_Manual:_Code:_Fluxon.pm]], [[Flux::Vertex|User_Manual:_Code:_Vertex.pm]], and [[Flux::Concentration|User_Manual:_Code:_Concentration.pm]]. Almost the only code in it is a generic data access mechanism for tying FLUX objects to Perl hashes.
 
 As with all the FLUX Perl-side modules there is both a pure-Perl module declaration file and a PerlXS interface module. (PerlXS is an interface metalanguage that compiles into glue code. The glue code can be dynamically linked into Perl, and allows snippets of C language to appear as normal predeclared Perl subroutines in the Perl name space).
 
