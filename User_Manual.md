@@ -152,7 +152,7 @@ The current setup seems to work well with a `dtau` setting of 0.25. This yields 
 
 ### curvature maintenance
 
-You can maintain close to the ideal number of vertices by periodically calling `[[/User_Manual:_Code:_model.c#fix_curvature|fix_curvature]]` (which is accessible from within Perl). Fix_curvature takes a maximum curvature and a minimum curvature to allow, and inserts and removes vertices to keep the curvature at each vertex within those values.
+You can maintain close to the ideal number of vertices by periodically calling [[fix_curvature|User_Manual:_Code:_model.c#fix_curvature]] (which is accessible from within Perl). Fix_curvature takes a maximum curvature and a minimum curvature to allow, and inserts and removes vertices to keep the curvature at each vertex within those values.
 
 Calling fix_curvature every 100 or so steps during the initial stages of relaxation, with values of (0.3, 0.1), seems to work quite well. That limits the per-vertex curvature to be between about 6 and about 20 degrees, and speeds convergence considerably compared to just adding a large fixed number of vertices at the beginning.
 
@@ -245,11 +245,11 @@ C library
 
 There are five basic parts to the C library:
 
-`[[/User_Manual:_Code:_data.c|data.c]]`: contains low-level interface routines for interacting with the data structures
-`[[/User_Manual:_Code:_io.c|io.c]]`: contains a simple set of routines for generating and parsing ASCII files that describe FLUX arenas.
-`[[/User_Manual:_Code:_geometry.c|geometry.c]]`: contains a low-level 3-D geometry library including quite complex tasks such as the non-Cartesian projection and hull algorithms.
-`[[/User_Manual:_Code:_physics.c|physics.c]]`: contains all of the physics-specific code: forces, pseudo-forces, and magnetic field calculation.
-`[[/User_Manual:_Code:_model.c|model.c]]`: contains most of the entry points necessary to run a FLUX model, notably the `global_relax_step()` function that calculates forces and updates positions of all vertices.
+[[data.c|User_Manual:_Code:_data.c]]: contains low-level interface routines for interacting with the data structures
+[[io.c|User_Manual:_Code:_io.c]]: contains a simple set of routines for generating and parsing ASCII files that describe FLUX arenas.
+[[geometry.c|User_Manual:_Code:_geometry.c]]: contains a low-level 3-D geometry library including quite complex tasks such as the non-Cartesian projection and hull algorithms.
+[[physics.c|User_Manual:_Code:_physics.c]]: contains all of the physics-specific code: forces, pseudo-forces, and magnetic field calculation.
+[[model.c|User_Manual:_Code:_model.c]]: contains most of the entry points necessary to run a FLUX model, notably the `global_relax_step()` function that calculates forces and updates positions of all vertices.
 
 ### Model infrastructure
 
@@ -290,7 +290,7 @@ For more detail, see [[User Manual: Code: model.c|User_Manual:_Code:_model.c]].
 
 ### Geometry package
 
-''(Main article: [[User Manual: Code: geometry.c|User_Manual:_Code:_geometry.c]]
+*(main article: [[User Manual: Code: geometry.c|User_Manual:_Code:_geometry.c]])*
 
 The geometry package provides two main functions: it contains the hull algorithm used to find the Voronoi cell of each vertex for the magnetic field and force-balance calculation; and it contains an extensive set of utilities for manipulating 2- and 3-vectors. That is important because it aids writing the physics routines in a co-ordinate free manner. While vectors are stored in Cartesian coordinates, the higher level portions of the code (such as the hull calculation and the physics modules) are written in a coordinate free manner using vector primitives implemented in geometry.c.
 
