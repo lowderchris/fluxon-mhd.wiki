@@ -265,7 +265,11 @@ Returns a 17x*n* PDL containing the \((x, y ,z , B_x, B_y, B_z, F_{sx}, F_{sy}, 
 
 ### closest_vertex
 
-`$vertex = $world->closest_vertex(pdl($x,$y,$z));` `$vertex = $world->closest_vertex(pdl($x,$y,$z),1);` `$vertex = $world->closest_vertex(pdl($x,$y,$z),0,$vstart)`
+`$vertex = $world->closest_vertex(pdl($x,$y,$z));`
+
+`$vertex = $world->closest_vertex(pdl($x,$y,$z),1);`
+
+`$vertex = $world->closest_vertex(pdl($x,$y,$z),0,$vstart);`
 
 Returns the Flux::Vertex that is closest to the given point (which must be supplied as a PDL). The second argument is a "global" flag indicating whether the search should be by stepping from neighbor to neighbor (local minimization) or explicit looping over all vertices in the simulation (global minimization). If you supply 0 (local minimization), you can also supply a start vertex if you want, to speed up the search.
 
@@ -404,7 +408,9 @@ The main interpolation routine is `interpolate_value`; the ones with leading und
 
 ### interpolate_value
 
-`$val = $world->interpolate_value($name, $location, $global, $vertex_hint);` `$val = $world->interpolate_value($name, $location);`
+`$val = $world->interpolate_value($name, $location, $global, $vertex_hint);`
+
+`$val = $world->interpolate_value($name, $location);`
 
 Interpolates the value corresponding to the [[World::Vertex|User_Manual:_Code:_Vertex.pm]] hash key `$name` (for example `b_vec`) from the World's vertices, and returns it. You can only apply this to numeric values or vectors. Numeric scalar values are returned as perl scalars, while vectors are returned as 3-PDLs.
 
