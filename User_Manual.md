@@ -75,10 +75,10 @@ type: a scalar containing a type code describing what the photosphere is.
 
 There are currently four types of photospheric boundary:
 
-No boundary: set the type code to 0; all other values are ignored.
-Planar boundary: set the type code to 1; the origin and normal of the plane are specified as you might expect. Non-endpoint vertices are forced to the same side of the plane as the normal vector.
-Spherical boundary: set the type code to 2; the origin is the center of the sphere, and the 0 component of the normal vector is the radius of the sphere. The 1 component of the normal vector indicates whether the sphere is an inner boundary (the usual case, with the simulation outside the sphere; set the 1 component to be nonnegative) or an outer boundary (ie an enclosing ball, with the simulation inside; set 1 component is negative).
-Infinite cylindrical boundary: set the type code to 3; the origin is the center of the cylinder, and the normal vector points along the cylinder's axis. The length of the normal vector indicates the cylinder's radius. There are no end-caps on the cylinder. Only the interior of the cylinder can be used.
+* No boundary: set the type code to 0; all other values are ignored.
+* Planar boundary: set the type code to 1; the origin and normal of the plane are specified as you might expect. Non-endpoint vertices are forced to the same side of the plane as the normal vector.
+* Spherical boundary: set the type code to 2; the origin is the center of the sphere, and the 0 component of the normal vector is the radius of the sphere. The 1 component of the normal vector indicates whether the sphere is an inner boundary (the usual case, with the simulation outside the sphere; set the 1 component to be nonnegative) or an outer boundary (ie an enclosing ball, with the simulation inside; set 1 component is negative).
+* Infinite cylindrical boundary: set the type code to 3; the origin is the center of the cylinder, and the normal vector points along the cylinder's axis. The length of the normal vector indicates the cylinder's radius. There are no end-caps on the cylinder. Only the interior of the cylinder can be used.
 
 The boundaries are enforced at each relaxation step in two ways: compliant vertices interact with image vertices reflected through the boundary; and any non-compliant vertices are forced to be just inside the boundary at the end of the relaxation step. Vertices can become non-compliant through quirks of the relaxation, or through interaction with a different boundary -- for example, an open boundary (below) can move a vertex through a photosphere, making it non-compliant. At the end of the relaxation step the vertex is moved to the closest boundary-compliant part of space.
 
@@ -106,19 +106,13 @@ You can tweak the way that endpoints of fluxons are handled, by changing the `bo
 
 In Perl, the end conditions are represented as specific strings that name the C subroutine used to implement the end condition. They are:
 
-fl_b_tied_inject: ties the endpoint of the fluxon to the location of the flux concentration; injects new vertices if the fluxon stretches so that the first non-endpoint vertex is outside the locale_radius of the flux concentration.
+* fl_b_tied_inject: ties the endpoint of the fluxon to the location of the flux concentration; injects new vertices if the fluxon stretches so that the first non-endpoint vertex is outside the locale_radius of the flux concentration.
 
-<!-- -->
+* fl_b_tied_force: ties the endpoint of the fluxon to the location of the flux concentration; forces the first non-endpoint vertex to lie on a sphere centered on the flux concentration, with the locale_radius of the concentration.
 
-fl_b_tied_force: ties the endpoint of the fluxon to the location of the flux concentration; forces the first non-endpoint vertex to lie on a sphere centered on the flux concentration, with the locale_radius of the concentration.
+* fl_b_open: causes a flux concentration to be associated with an open boundary condition -- the endpoint is forced to the surface of a sphere with the locale_radius of the concentration, centered on the concentration itself.
 
-<!-- -->
-
-fl_b_open: causes a flux concentration to be associated with an open boundary condition -- the endpoint is forced to the surface of a sphere with the locale_radius of the concentration, centered on the concentration itself.
-
-<!-- -->
-
-fl_b_plasmoid: causes a flux concentration to hold a plasmoid with no explicit anchor to the rest of the simulation (except for geometric linking). The endpoint locations are copied from the second-to-last vertex locations on the other end of the fluxon, forcing the fluxon to be a free-floating plasmoid. If one endpoint of a fluxon is connected to a plasmoid concentration, the other end should also be connected to a different (opposite sign) plasmoid concentration. The World comes with two plasmoid concentrations explicitly defined, in the `fc_pb` and `fc_pe` fields.
+* fl_b_plasmoid: causes a flux concentration to hold a plasmoid with no explicit anchor to the rest of the simulation (except for geometric linking). The endpoint locations are copied from the second-to-last vertex locations on the other end of the fluxon, forcing the fluxon to be a free-floating plasmoid. If one endpoint of a fluxon is connected to a plasmoid concentration, the other end should also be connected to a different (opposite sign) plasmoid concentration. The World comes with two plasmoid concentrations explicitly defined, in the `fc_pb` and `fc_pe` fields.
 
 Force laws
 ----------
