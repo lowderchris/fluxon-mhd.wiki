@@ -71,16 +71,15 @@ Returns the stored B vector at each vertex location in the fluxon, in order, as 
 `$vecs = $fluxon->dump_vecs()`
 
 Returns a 17xN PDL containing most of the numeric information about the vertices in the fluxon, as follows:
-
-cols 0-2: vertex location
-cols 3-5: B field vector
-cols 6-8: following segment partial force
-cols 9-11: vertex partial force
-col 12: following segment partial force sum-of-magnitudes
-col 13: vertex partial force sum-of-magnitudes
-col 14: projected neighborhood radius for segment forces (`r_s`)
-col 15: projected neighborhood radius for vertex forces (`r_v`)
-col 16: closest neighbor approach projected radius (`r_cl`)
+* cols 0-2: vertex location
+* cols 3-5: B field vector
+* cols 6-8: following segment partial force
+* cols 9-11: vertex partial force
+* col 12: following segment partial force sum-of-magnitudes
+* col 13: vertex partial force sum-of-magnitudes
+* col 14: projected neighborhood radius for segment forces (`r_s`)
+* col 15: projected neighborhood radius for vertex forces (`r_v`)
+* col 16: closest neighbor approach projected radius (`r_cl`)
 
 Multiple-access & search methods
 --------------------------------
