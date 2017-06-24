@@ -7,7 +7,7 @@
 
 Flux::Concentrations exist primarily as a repository for fluxons that begin and/or end at a certain place, or in a certain way (e.g. the open flux concentrations defined with each Flux::World hold all fluxons that begin or end at the open surface). Each concentration may only source or sink fluxons, but not both. Which it does is determined by the first fluxon that is attached to it -- you can find out (if there is at least one attached fluxon) by testing `$concentration->{lines}->{fc_start}==$concentration`. That condition will be true if it's a source concentration, false if it's a sink.
 
-All Flux::Concentration objects have a unique integer label each. Flux concentration labels between -9 and 0, inclusive, are reserved for internal use by FLUX.
+All Flux::Concentration objects have a unique integer label each. Flux concentration labels between -99 and 0, inclusive, are reserved for internal use by FLUX.
 
 Hash structure
 ==============
