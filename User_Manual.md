@@ -27,7 +27,7 @@ Several tools exist to input initial topologies into FLUX. The principal tools u
 
 ### Hand entry
 
-You can of course hand-tweak fluxon geometries *a priori*. The simplest ways to to do this are to generate a fragment of an [[ASCII-format FLUX file|User_Manual:_ASCII_data_format]] with `printf` or the equivalent, or (in Perl/PDL) to generate a Perl list of 3x\(n_i\) PDLs that each describe the vertices in one fluxon. There is an autoload routine, [[make_world()|User_Manual:_Code:_autoload#make_world]], that will convert the list of PDLs to an ASCIIfied FLUX World.
+You can of course hand-tweak fluxon geometries *a priori*. The simplest ways to to do this are to generate a fragment of an [[ASCII-format FLUX file|User_Manual:_ASCII_data_format]] with `printf` or the equivalent, or (in Perl/PDL) to generate a Perl list of 3x\(n_i\) PDLs that each describe the vertices in one fluxon. There is an autoload routine, [[make_world()|User_Manual:_Code:_autoload#make_world]], that will convert the list of PDLs to an ASCII FLUX World string.  That string can, in turn, be made into a Flux::World object with [[str2world|User_Manual:_Code:_World.pm#str2world]].
 
 ### A priori domains
 
