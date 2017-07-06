@@ -25,10 +25,11 @@ Floyd-Steinberg diffusion chokes on the smooth field used for this global model.
 Hilbert curve diffusion works very well.
 
 </table>
+
 Performance at resolving solar features
 ---------------------------------------
 
-Here are some sample frames showing the effect of endpoint count on resolution in a full-sphere simulation of a simple solar flux system (a simplified mockup of the May 12, 1997 event, using the potential field from a central dipole and a small oblique dipole under the active region). With just 125 fluxons requested (104 found), the active region (which contains about 1/20 of the total unsigned flux on the surface of the Sun) is barey resolved. By 1000 endpoints, te active region is reasonably well resolved, and by 4000 it is quite well resolved.
+Here are some sample frames showing the effect of endpoint count on resolution in a full-sphere simulation of a simple solar flux system (a simplified mockup of the May 12, 1997 event, using the potential field from a central dipole and a small oblique dipole under the active region). With just 125 fluxons requested (104 found), the active region (which contains about 1/20 of the total unsigned flux on the surface of the Sun) is barey resolved. By 1000 endpoints, the active region is reasonably well resolved, and by 4000 it is quite well resolved.
 
 Note that weak, mixed field gets "averaged over" to zero. In all panels, there is a broad empty zone between the red side of the active region and the surrounding weak background field. In the analytic model, the red side of the active region is an island surrounded by a closed neutral line; even with 4000 endpoints, the dithered image is not clearly distinguished from a weak red peninsula.
 
