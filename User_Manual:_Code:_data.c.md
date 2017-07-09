@@ -230,7 +230,7 @@ Removes all copies of a particular `void *` from a DUMBLIST. It is not an error 
 
 `void dumblist_rm(DUMBLIST *dl, int i)`
 
-Removes the \(i^{th}\) element of the dumblist, crunching the remaining elements down into the remaining space. This is faster toward the end of the list and slower toward the beginning.
+Removes the ith element of the dumblist, crunching the remaining elements down into the remaining space. This is faster toward the end of the list and slower toward the beginning.
 
 ### dumblist_grow
 
@@ -245,7 +245,7 @@ Sorting
 
 `void **dumblist_qsort(void **l, int n, void **wk_start)`
 
-Implements the \(O(n log n)\) [Quicksort](http://en.wikipedia.org/wiki/Quicksort) (recursively) on the list, calling a supplied comparator function that is placed into a global static function pointer. You should probably not call qsort yourself, but instead call `dumblist_sort`, below: the calling interface is, not well encapsulated.
+Implements the O(n log n) [Quicksort](http://en.wikipedia.org/wiki/Quicksort) (recursively) on the list, calling a supplied comparator function that is placed into a global static function pointer. You should probably not call qsort yourself, but instead call `dumblist_sort`, below: the calling interface is, not well encapsulated.
 
 Quicksort is indeed a very fast sort for huge numbers of items, but it's surprisingly slow for small numbers of items -- so if you have a skillion short lists of things to sort, quicksort is the Wrong choice. Quicksorting was originally implemented because the early geometric Voronoi hull algorithm required presorting the elements. It turns out that presorting is a waste of time: the slight inefficiency added to the algorithm by sorting new neighbor candidates on-the-fly is tiny compared to the cost of sorting hundreds of neighbor candidates each time.
 
@@ -255,7 +255,7 @@ Duplicates are preserved -- call `dumblist_crunch` after sorting to get rid of t
 
 `void dumblist_shellsort( DUMBLIST *dl, int (*cmp)(void *a, void *b)))`
 
-Implements [Shell Sort](http://en.wikipedia.org/wiki/Shell_sort) on the list, calling the supplied comparator to order the elements. Shell Sort is a \(O(n^2)\) sort algorithm, but it's faster than dumblist_qsort for up to about 50 elements, and allocates no additional memory. Although the calling interface is nicely encapsulated, you should probably call `dumblist_sort` (below) instead.
+Implements [Shell Sort](http://en.wikipedia.org/wiki/Shell_sort) on the list, calling the supplied comparator to order the elements. Shell Sort is a O(n^2) sort algorithm, but it's faster than dumblist_qsort for up to about 50 elements, and allocates no additional memory. Although the calling interface is nicely encapsulated, you should probably call `dumblist_sort` (below) instead.
 
 Duplicates are preserved -- call `dumblist_crunch` after sorting to get rid of them.
 
@@ -265,7 +265,7 @@ Duplicates are preserved -- call `dumblist_crunch` after sorting to get rid of t
 
 Removes NULLs and duplicates in a DUMBLIST. The DUMBLIST need not be sorted, and if there are NULLs or duplicates it will end up in a random order: `dumblist_rm` is used to delete the unwanted elements, and it works by moving the last element in the DUMBLIST into the unoccupied position.
 
-Because the DUMBLIST can be unsorted, the algorithm is inefficient for large lists: each element must be checked against every other element, so the testing is \(O(n^2)\). For collections of order 10-30 elements it's not too bad, but crunching a list of 15,000 items is much slower than it could be.
+Because the DUMBLIST can be unsorted, the algorithm is inefficient for large lists: each element must be checked against every other element, so the testing is O(n^2). For collections of order 10-30 elements it's not too bad, but crunching a list of 15,000 items is much slower than it could be.
 
 ### dumblist_sort
 
