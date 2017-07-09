@@ -175,7 +175,7 @@ Y
 Deprecated
 
 <td>
-This was the original angular-equipartition force. It is almost exactly a factor of two too small, because it neglects one of two terms in the geometric calculation of field strenth. (The calculated one is ![\nabla(dN/rdr)](images/math/6caa60c27ccf58078794cdb5ba17829a.png) and the other one is ![\nabla(dN/rd\theta)](images/math/42ef0f81bf1b60139bbfe0e24697296f.png).) This yields field configurations that are too stable: they don't fly apart as they should.
+This was the original angular-equipartition force. It is almost exactly a factor of two too small, because it neglects one of two terms in the geometric calculation of field strenth. (The calculated one is <img alt="\nabla(dN/rdr)" src="images/math/6caa60c27ccf58078794cdb5ba17829a.png"> and the other one is <img alt="\nabla(dN/rd\theta)" src="images/math/42ef0f81bf1b60139bbfe0e24697296f.png">.) This yields field configurations that are too stable: they don't fly apart as they should.
 
 <tr>
 <td>
