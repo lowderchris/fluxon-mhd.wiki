@@ -1137,7 +1137,7 @@ scalar
 RW
 
 <td>
-These are accumulators for keeping track of bend angle characteristics in the simulation. They are updated automatically during a relaxation step. The angles are poorly named: they are not angles in radians but rather \((cos \theta)^2\), because that takes many fewer cycles to calculate.
+These are accumulators for keeping track of bend angle characteristics in the simulation. They are updated automatically during a relaxation step. The angles are poorly named: they are not angles in radians but rather <img alt="(cos \theta)^2" src="images/math/8b622a988b8e83bf53189a976de22a83.png">, because that takes many fewer cycles to calculate.
 
 <tr>
 <td>
