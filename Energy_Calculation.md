@@ -13,7 +13,7 @@ To print out the energy of a given vertex (say vertex \#2202):
 
 <b>NOTE:</b> The energy printed out is not the physical energy, but it can easily be converted into ergs. We use the following formula to calculate the energy for each vertex
 
-\(E_v \approx \frac{ds}{8\pi}\sum \frac{\Phi_v^2}{A_v}\)
+![E_v \approx \frac{ds}{8\pi}\sum \frac{\Phi_v^2}{A_v}](images/math/582a9ce90495e6bea41f43bc6d54ef0a.png)
 
 However, at the moment, all magnetic fluxes are equal to one. To convert to physical energy, you need to find what the magnetic flux is supposed to be. If you used [[Hilbert|User_Manual:_Code:_Misc:_fluxon_placement_hilbert]] or [[Floyd-Steinberg|User_Manual:_Code:_Misc:_fluxon_placement_fs]] dithering to place your fluxons, then the procedure is rather simple. First, find the total magnetic flux into the area where you placed your fluxons, and add it to the total magnetic flux out of the area. Take this total unsigned flux value and divide it by the number of fluxons you have in your world (don't include the negatively labeled fluxons). This will be roughly equivalent to the magnetic flux in each fluxon. Convert the energy you got from the code by multiplying it by the square of the magnetic flux in each fluxon.
 
