@@ -48,26 +48,26 @@ We need to be able to derive an expression for the magnetic field strength as a 
 
 We do this because \(d\Phi/d\theta\) is a constant due to the equi-angular flux partition:
 
-\(d\Phi=\frac{\Phi}{2\pi}d\theta.\)
+![d\Phi=\frac{\Phi}{2\pi}d\theta](images/math/2e249998408db27c06cb7566c5e541ec.png)
 
 Now we need to calculate \(dA/d\theta\). From the figure [[images/Energy.png]] we have
 
-\(r=\frac{r_{o}}{\cos\theta}\)
+![r=\frac{r_{o}}{\cos\theta}](images/math/6ccf9e42b9ae32dd815a53b8366c7554.png)
 
 The formula for the area of the shaded triangle is the basic formula where the base is the arclength, \(rd\theta\) and the height is \(r\).
 
-\(dA=\frac{1}{2}bh=\frac{1}{2}rrd\theta=\frac{r_{o}^{2}}{2\cos^{2}\theta}d\theta\)
+![dA=\frac{1}{2}bh=\frac{1}{2}rrd\theta=\frac{r_{o}^{2}}{2\cos^{2}\theta}d\theta](images/math/5c25a09a4102bccc45e1bc0aa0bfe498.png)
 
 Putting this into the formula for the magnetic field strength, we get
 
-\(B=\frac{\Phi}{2\pi}\frac{2\cos^{2}\theta}{r_{o}^{2}}=\frac{\Phi\cos^{2}\theta}{\pi r_{o}^{2}}\)
+![B=\frac{\Phi}{2\pi}\frac{2\cos^{2}\theta}{r_{o}^{2}}=\frac{\Phi\cos^{2}\theta}{\pi r_{o}^{2}}](images/math/c895dde0ef82df970930d798daa03ea6.png)
 
 So the energy of a given Voronoi triangle is
 
-\(E_{i}=\frac{s}{8\pi}\int B^{2}d^{2}A=\frac{s}{8\pi}\int\int B^{2}r'dr'd\theta=\frac{s\Phi^{2}}{8\pi^{3}r_{o}^{4}}\int\int_{0}^{r}\cos^{4}\theta\, r'dr'd\theta\)
+![E_{i}=\frac{s}{8\pi}\int B^{2}d^{2}A=\frac{s}{8\pi}\int\int B^{2}r'dr'd\theta=\frac{s\Phi^{2}}{8\pi^{3}r_{o}^{4}}\int\int_{0}^{r}\cos^{4}\theta\, r'dr'd\theta](images/math/cd34144144ba91dd5e0c2599e883d3bf.png)
 
-\(E_{i}=\frac{s\Phi^{2}}{8\pi^{3}r_{o}^{4}}\int\frac{r^{2}}{2}\cos^{4}\theta\, d\theta=\frac{s\Phi^{2}}{16\pi^{3}r_{o}^{2}}\int\cos^{2}\theta\, d\theta\)
+![E_{i}=\frac{s\Phi^{2}}{8\pi^{3}r_{o}^{4}}\int\frac{r^{2}}{2}\cos^{4}\theta\, d\theta=\frac{s\Phi^{2}}{16\pi^{3}r_{o}^{2}}\int\cos^{2}\theta\, d\theta](images/math/cddd87bd1d6758970b994936c5c201b4.png)
 
-\(E_{i}=\frac{s\Phi^{2}}{32\pi r_{o}^{2}}\left(\theta+\cos\theta\sin\theta\right)_{\theta_{1}}^{\theta_{2}}\)
+![E_{i}=\frac{s\Phi^{2}}{32\pi r_{o}^{2}}\left(\theta+\cos\theta\sin\theta\right)_{\theta_{1}}^{\theta_{2}}](images/math/ab8b7d223a53211c198bad7542e7dd59.png)
 
 This method now accounts for much of the energy in the open part of the Voronoi cell. Note though, that it does not account for the part that is not shaded.
