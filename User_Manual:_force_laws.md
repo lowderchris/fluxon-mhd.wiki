@@ -61,7 +61,7 @@ N
 Iffy
 
 <td>
-Uses angular equipartition to estimate the B field at the center of each fluxel. The B field is averaged over ![\theta](images/math/3e346b30f72b7310835e673d13991b19.png) around the segment. (Does not take curvature into account)
+Uses angular equipartition to estimate the B field at the center of each fluxel. The B field is averaged over <img alt="\theta" src="images/math/3e346b30f72b7310835e673d13991b19.png"> around the segment. (Does not take curvature into account)
 
 <tr>
 <td>
