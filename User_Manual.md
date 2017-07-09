@@ -186,7 +186,7 @@ The power laws need to be selected carefully to avoid instability while simultan
 
 <!-- -->
 
--   ds (hash element: `scale_ds_ower`) - the similarity of the force on the current vertex to those of the adjacent vertices on the same fluxon. Calculated as the ratio of the magnitudes of the sum and difference of the local and nearby forces. Useful for accelerating relaxation of fluxons with many vertices, where each vertex may have nearly the same force on it as its neighbors.
+-   ds (hash element: `scale_ds_power`) - the similarity of the force on the current vertex to those of the adjacent vertices on the same fluxon. Calculated as the ratio of the magnitudes of the sum and difference of the local and nearby forces. Useful for accelerating relaxation of fluxons with many vertices, where each vertex may have nearly the same force on it as its neighbors.
 
 Currently recommended values for field-normalized relaxations: `scale_s_power`=0, `scale_d_power`=2, `scale_b_power`=0, `scale_ds_power`=0 (but not more than 0.25).
 

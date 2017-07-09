@@ -70,7 +70,7 @@ The currently (25-Sep-2007) recommended set of force laws is `f_curvature`, `f_p
 
 **(Recommended)**
 
-Normalized curvature force, located at the vertex. The force per unit length per unit magnetic field is \(\left(\hat B\cdot\bold{\nabla}\right)\hat B\); that is a curvature (inverse radius). That's just the bend at the vertex, divided by the associated segment length.
+Normalized curvature force, located at the vertex. The force per unit length per unit magnetic field is ![\left(\hat B\cdot\bold{\nabla}\right)\hat B](images/math/ff866c704837cdf20c21dac349da2b08.png); that is a curvature (inverse radius). That's just the bend at the vertex, divided by the associated segment length.
 
 ### f_curvature2
 
@@ -78,9 +78,9 @@ Modified normalized curvature force has an extra fudge factor to avoid runaway w
 
 ### f_pressure_equi
 
-This is \(-\nabla_\perp\left(|B|\right)/|B|\). It uses the approximation:
+This is ![-\nabla_\perp\left(|B|\right)/|B|](images/math/411eedf0eb26e26bd44cf51b58d62dc5.png). It uses the approximation:
 
-\(\nabla_\perp\left(|B|\right)/|B| \sim \sum_i\left(\hat n_i \Delta\phi_i\right) / \left(\pi r_i\right)\) where \(\hat n_i\) is the (2-D) unit vector normal to the Voronoi cell boundary segment, \(\Delta\phi\) is the range of angles subtended by the Voronoi cell boundary segment, and \(r_i\) is the radius to the segment.
+![\nabla_\perp\left(|B|\right)/|B| \sim \sum_i\left(\hat n_i \Delta\phi_i\right) / \left(\pi r_i\right)](images/math/a63fc3d7a1d1d1887be654173b48eb95.png) where ![\hat n_i](images/math/9213398f136f6d69c0310f96d8b5893b.png) is the (2-D) unit vector normal to the Voronoi cell boundary segment, ![\Delta\phi](images/math/b0ef39fe544d99f1e9038110acfbbf58.png) is the range of angles subtended by the Voronoi cell boundary segment, and ![r_i](images/math/ed7c5983e73371308cc521fac6e6b43e.png) is the radius to the segment.
 
 This approximation (the Kankelborg/DeForest discretization) underestimates the magnetic pressure gradient by approximately a factor of two and is not recommended. See below for more.
 
