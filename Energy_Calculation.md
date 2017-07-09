@@ -46,7 +46,7 @@ We need to be able to derive an expression for the magnetic field strength as a 
 
 ![B=\frac{d\Phi}{dA}=\frac{d\Phi}{d\theta}\frac{d\theta}{dA}](images/math/01876b8a41397e738adac51e7428b5ce.png)
 
-We do this because \(d\Phi/d\theta\) is a constant due to the equi-angular flux partition:
+We do this because ![d\Phi \over d\theta](images/math/b4ab8b00c77c29883e49e80507605137.png) is a constant due to the equi-angular flux partition:
 
 ![d\Phi=\frac{\Phi}{2\pi}d\theta](images/math/2e249998408db27c06cb7566c5e541ec.png)
 
