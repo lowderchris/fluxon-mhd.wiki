@@ -54,7 +54,7 @@ Now we need to calculate ![dA \over d\theta](images/math/ab258ae2952bdcafa7ffe37
 
 ![r=\frac{r_{o}}{\cos\theta}](images/math/6ccf9e42b9ae32dd815a53b8366c7554.png)
 
-The formula for the area of the shaded triangle is the basic formula where the base is the arclength, \(rd\theta\) and the height is \(r\).
+The formula for the area of the shaded triangle is the basic formula where the base is the arclength, ![rd\theta](images/math/a97ac7e3c36ab1a892f9a207c635a042.png) and the height is r.
 
 ![dA=\frac{1}{2}bh=\frac{1}{2}rrd\theta=\frac{r_{o}^{2}}{2\cos^{2}\theta}d\theta](images/math/5c25a09a4102bccc45e1bc0aa0bfe498.png)
 
