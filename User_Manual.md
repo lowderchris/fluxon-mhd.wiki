@@ -158,17 +158,17 @@ FLUX is a relaxation code, so the fundamental operation is a series of *relaxati
 
 At each step, all the individual force terms acting on each (\(i{th}\)) vertex are summed to produce a total force:
 
-\(\bold{F}_{i}=\sum_{j}{f_{i,j}}\)
+![\bold{F}_{i}=\sum_{j}{f_{i,j}}](images/math/d218c6adfe0be5fb88f95cb6bb327a62.png)
 
 The vertices are relaxed in the direction of the force:
 
-\(\Delta\bold{x}_{i} = \alpha\ \Delta\tau\ \bold{F}_i\)
+![\Delta\bold{x}_{i} = \alpha\ \Delta\tau\ \bold{F}_i](images/math/927f0021e2da5a04b3fd03649c68143f.png)
 
 where \(\alpha\) is a proportionality factor and \(\Delta\tau\) is a relaxation step size.
 
 Simple force-proportional stepping doesn't work efficiently or even adequately for a system like FLUX: field lines are far apart where forces are weak, and close where forces are strong -- so that the relaxation step \(\Delta\tau\) would have to be tiny to prevent instability in strong-field regions, and simultaneously huge to prevent taking forever in weak-field regions. FLUX overcomes that by multiplying the step size by locally calculated parameters. Each of several coefficients is raised to a power, and they are all multiplied together to create \(\alpha\):
 
-\(\alpha=\prod_{k}{\xi_{k}^{\gamma_{k}}}\)
+![\alpha=\prod_{k}{\xi_{k}^{\gamma_{k}}}](images/math/ab4c4cce4406547700f37ddb4b340ae7.png)
 
 where the \(\xi_{k}\) are several locally calculable quantities and the \(\gamma_k\) are adjustable power laws intended to make the actual step size scale like the needed step size.
 
