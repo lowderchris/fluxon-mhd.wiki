@@ -50,7 +50,7 @@ We do this because \(d\Phi/d\theta\) is a constant due to the equi-angular flux 
 
 ![d\Phi=\frac{\Phi}{2\pi}d\theta](images/math/2e249998408db27c06cb7566c5e541ec.png)
 
-Now we need to calculate \(dA/d\theta\). From the figure [[images/Energy.png]] we have
+Now we need to calculate ![dA \over d\theta](images/math/ab258ae2952bdcafa7ffe37f090f7de5.png). From the figure [[images/Energy.png]] we have
 
 ![r=\frac{r_{o}}{\cos\theta}](images/math/6ccf9e42b9ae32dd815a53b8366c7554.png)
 
