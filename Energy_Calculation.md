@@ -32,11 +32,11 @@ This method of energy calculation works by flux equipartition. That is to say, t
 
 The energy contained in a given magnetic field (uniform) is
 
-\(E=\frac{VB^2}{8\pi}=\frac{l\Phi^2}{8\pi A}\)
+![E=\frac{VB^2}{8\pi}=\frac{l\Phi^2}{8\pi A}](images/math/f2284033e03051973e948c37fb74d83e.png)
 
 So the total energy of the vertex is given by
 
-\(E_v = \frac{ds}{8\pi}\sum \frac{\Phi^2 \left( \frac{a_i}{2\pi} \right)^2 }{A_i}\)
+![E_v = \frac{ds}{8\pi}\sum \frac{\Phi^2 \left( \frac{a_i}{2\pi} \right)^2 }{A_i}](images/math/ec08ef0edf94a07e77a40505d0848e21.png)
 
 ### e_open
 
@@ -44,7 +44,7 @@ So the total energy of the vertex is given by
 
 We need to be able to derive an expression for the magnetic field strength as a function of angle
 
-\(B=\frac{d\Phi}{dA}=\frac{d\Phi}{d\theta}\frac{d\theta}{dA}\)
+![B=\frac{d\Phi}{dA}=\frac{d\Phi}{d\theta}\frac{d\theta}{dA}](images/math/01876b8a41397e738adac51e7428b5ce.png)
 
 We do this because \(d\Phi/d\theta\) is a constant due to the equi-angular flux partition:
 
