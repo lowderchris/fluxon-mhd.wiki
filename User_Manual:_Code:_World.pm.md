@@ -249,19 +249,19 @@ Returns a giant 4x*n* PDL containing an (x,y,z,pen) polyline for the whole World
 
 `$bfield = $world->bfield;`
 
-Returns a giant 6x*n* PDL containing \((x,y,z,B_x,B_y,B_z)\) for every vertex in the World. Works by caling [[Flux::Fluxon::bfield|User_Manual:_Code:_Fluxon.pm#bfield]] for each fluxon, and gluing the results together. It doesn't generate new bfield values, only returns the contents of each vertex's cache -- so if you don't have a `b_`*foo* force in the force list, or if you haven't recently called `update_forces` (below), then you will get garbage.
+Returns a giant 6x*n* PDL containing (x,y,z,B<sub>x</sub>,B<sub>y</sub>,B<sub>z</sub>) for every vertex in the World. Works by caling [[Flux::Fluxon::bfield|User_Manual:_Code:_Fluxon.pm#bfield]] for each fluxon, and gluing the results together. It doesn't generate new bfield values, only returns the contents of each vertex's cache -- so if you don't have a `b_`*foo* force in the force list, or if you haven't recently called `update_forces` (below), then you will get garbage.
 
 ### energy
 
 `$e = $world->energy;`
 
-Returns the total energy stored in the World, in units of \(\Phi_{fluxon} l^2\). It just accumulates the energy value stored in each vertex, so if you don't have a `e_`*foo* force in the force list, or if you haven't recently called `update_forces` (below) then you will get garbage. Relaxation generally causes this energy to go down (and that monotonic trend is a good diagnostic that all is working OK), as the point of relaxation is to minimize the energy, subject to the topological constraint.
+Returns the total energy stored in the World, in units of &Phi;<sub>fluxon</sub> l<sup>2</sup>. It just accumulates the energy value stored in each vertex, so if you don't have a `e_`*foo* force in the force list, or if you haven't recently called `update_forces` (below) then you will get garbage. Relaxation generally causes this energy to go down (and that monotonic trend is a good diagnostic that all is working OK), as the point of relaxation is to minimize the energy, subject to the topological constraint.
 
 ### dump_vecs
 
 `$vecs = $world->dump_vecs;`
 
-Returns a 17x*n* PDL containing the \((x, y ,z , B_x, B_y, B_z, F_{sx}, F_{sy}, F_{sz}, F_{vx}, F_{vy}, F_{vz}, r_s, r_v, r_{cl})\) for every vertex in the simulation. Works by calling [[Flux::Fluxon::dump_vecs|User_Manual:_Code:_Fluxon.pm#dump_vecs]] for each fluxon, and gluing the results together.
+Returns a 17&times;*n* PDL containing the (x, y ,z , B<sub>x</sub>, B<sub>y</sub>, B<sub>z</sub>, F<sub>sx</sub>, F<sub>sy</sub>, F<sub>sz</sub>, F<sub>vx</sub>, F<sub>vy</sub>, F<sub>vz</sub>, r<sub>s</sub>, r<sub>v</sub>, r<sub>cl</sub>) for every vertex in the simulation. Works by calling [[Flux::Fluxon::dump_vecs|User_Manual:_Code:_Fluxon.pm#dump_vecs]] for each fluxon, and gluing the results together.
 
 ### closest_vertex
 
@@ -314,7 +314,7 @@ So for normal operation, leave `$globalflag` false.
 
 <!-- -->
 
-1:Use every single fluxel as a neighbor candidate for every other fluxel. Necessary for initial seeding of the model, but runs in \(O(n^2)\) time.
+1:Use every single fluxel as a neighbor candidate for every other fluxel. Necessary for initial seeding of the model, but runs in O(n<sup>2</sup>) time.
 
 <!-- -->
 
