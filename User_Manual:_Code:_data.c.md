@@ -255,7 +255,7 @@ Duplicates are preserved -- call `dumblist_crunch` after sorting to get rid of t
 
 `void dumblist_shellsort( DUMBLIST *dl, int (*cmp)(void *a, void *b)))`
 
-Implements [Shell Sort](http://en.wikipedia.org/wiki/Shell_sort) on the list, calling the supplied comparator to order the elements. Shell Sort is a O(n^2) sort algorithm, but it's faster than dumblist_qsort for up to about 50 elements, and allocates no additional memory. Although the calling interface is nicely encapsulated, you should probably call `dumblist_sort` (below) instead.
+Implements [Shell Sort](http://en.wikipedia.org/wiki/Shell_sort) on the list, calling the supplied comparator to order the elements. Shell Sort is a O(n<sup>2</sup>) sort algorithm, but it's faster than dumblist_qsort for up to about 50 elements, and allocates no additional memory. Although the calling interface is nicely encapsulated, you should probably call `dumblist_sort` (below) instead.
 
 Duplicates are preserved -- call `dumblist_crunch` after sorting to get rid of them.
 
@@ -265,7 +265,7 @@ Duplicates are preserved -- call `dumblist_crunch` after sorting to get rid of t
 
 Removes NULLs and duplicates in a DUMBLIST. The DUMBLIST need not be sorted, and if there are NULLs or duplicates it will end up in a random order: `dumblist_rm` is used to delete the unwanted elements, and it works by moving the last element in the DUMBLIST into the unoccupied position.
 
-Because the DUMBLIST can be unsorted, the algorithm is inefficient for large lists: each element must be checked against every other element, so the testing is O(n^2). For collections of order 10-30 elements it's not too bad, but crunching a list of 15,000 items is much slower than it could be.
+Because the DUMBLIST can be unsorted, the algorithm is inefficient for large lists: each element must be checked against every other element, so the testing is O(n<sup>2</sup>). For collections of order 10-30 elements it's not too bad, but crunching a list of 15,000 items is much slower than it could be.
 
 ### dumblist_sort
 
