@@ -11,7 +11,7 @@ Zoran sent the following information:
 Initial conditions 1
 --------------------
 
-`From mikicz@saic.com  Thu Nov  1 12:16:42 2007`
+`From mikicz@...  Thu Nov  1 12:16:42 2007`
 `Cc: Richard DeVore `<devore@...>` `
 `From: Zoran Mikic `<mikicz@...>
 `Subject: Fwd: Two cases`
@@ -269,6 +269,6 @@ Four-panel comparison shows that I match OK with Zoran, though I do better with 
 Interpolation onto a fluxon sphere
 ==================================
 
-I placed fluxons on a spherical Sun using Hilbert (modified Riemersma) dithering onto the lat/lon plane. Because the Plate Caree projection isn't authalic, the background field gets scaled by \(cos(\phi)\) to account for the area effect.
+I placed fluxons on a spherical Sun using Hilbert (modified Riemersma) dithering onto the lat/lon plane. Because the Plate Caree projection isn't authalic, the background field gets scaled by cos(&phi;) to account for the area effect.
 
 [[images/May-12-initial.png]]
