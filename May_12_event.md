@@ -256,6 +256,7 @@ M_{s}
 \(B_{r,phot.}=2cos(\theta)M_{s}\)
 
 </table>
+
 Initial condition comparison
 ============================
 
