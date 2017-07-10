@@ -27,7 +27,7 @@ Several tools exist to input initial topologies into FLUX. The principal tools u
 
 ### Hand entry
 
-You can of course hand-tweak fluxon geometries *a priori*. The simplest ways to to do this are to generate a fragment of an [[ASCII-format FLUX file|User_Manual:_ASCII_data_format]] with `printf` or the equivalent, or (in Perl/PDL) to generate a Perl list of 3x\(n_i\) PDLs that each describe the vertices in one fluxon. There is an autoload routine, [[make_world()|User_Manual:_Code:_autoload#make_world]], that will convert the list of PDLs to an ASCII FLUX World string.  That string can, in turn, be made into a Flux::World object with [[str2world|User_Manual:_Code:_World.pm#str2world]].
+You can of course hand-tweak fluxon geometries *a priori*. The simplest ways to to do this are to generate a fragment of an [[ASCII-format FLUX file|User_Manual:_ASCII_data_format]] with `printf` or the equivalent, or (in Perl/PDL) to generate a Perl list of 3&times;n<sub>i</sub> PDLs that each describe the vertices in one fluxon. There is an autoload routine, [[make_world()|User_Manual:_Code:_autoload#make_world]], that will convert the list of PDLs to an ASCII FLUX World string.  That string can, in turn, be made into a Flux::World object with [[str2world|User_Manual:_Code:_World.pm#str2world]].
 
 ### A priori domains
 
@@ -156,7 +156,7 @@ A word of warning -- instabilities that might be tolerable without periodic curv
 
 FLUX is a relaxation code, so the fundamental operation is a series of *relaxation steps* that successively approach an equilibrium by moving the vertices of the simulation. The forces driving the vertices are tuned so that when the forces are at equilbrium, the system is a good approximation of the physical state.
 
-At each step, all the individual force terms acting on each (\(i{th}\)) vertex are summed to produce a total force:
+At each step, all the individual force terms acting on each i<sup>th</sup> vertex are summed to produce a total force:
 
 ![\bold{F}_{i}=\sum_{j}{f_{i,j}}](images/math/d218c6adfe0be5fb88f95cb6bb327a62.png)
 
@@ -164,13 +164,13 @@ The vertices are relaxed in the direction of the force:
 
 ![\Delta\bold{x}_{i} = \alpha\ \Delta\tau\ \bold{F}_i](images/math/927f0021e2da5a04b3fd03649c68143f.png)
 
-where \(\alpha\) is a proportionality factor and \(\Delta\tau\) is a relaxation step size.
+where &alpha; is a proportionality factor and &Delta;&tau; is a relaxation step size.
 
-Simple force-proportional stepping doesn't work efficiently or even adequately for a system like FLUX: field lines are far apart where forces are weak, and close where forces are strong -- so that the relaxation step \(\Delta\tau\) would have to be tiny to prevent instability in strong-field regions, and simultaneously huge to prevent taking forever in weak-field regions. FLUX overcomes that by multiplying the step size by locally calculated parameters. Each of several coefficients is raised to a power, and they are all multiplied together to create \(\alpha\):
+Simple force-proportional stepping doesn't work efficiently or even adequately for a system like FLUX: field lines are far apart where forces are weak, and close where forces are strong -- so that the relaxation step &Delta;&tau; would have to be tiny to prevent instability in strong-field regions, and simultaneously huge to prevent taking forever in weak-field regions. FLUX overcomes that by multiplying the step size by locally calculated parameters. Each of several coefficients is raised to a power, and they are all multiplied together to create &alpha;:
 
 ![\alpha=\prod_{k}{\xi_{k}^{\gamma_{k}}}](images/math/ab4c4cce4406547700f37ddb4b340ae7.png)
 
-where the \(\xi_{k}\) are several locally calculable quantities and the \(\gamma_k\) are adjustable power laws intended to make the actual step size scale like the needed step size.
+where the &xi;<sub>k</sub> are several locally calculable quantities and the &gamma;<sub>k</sub> are adjustable power laws intended to make the actual step size scale like the needed step size.
 
 The power laws need to be selected carefully to avoid instability while simultaneously not sinking the simulation into molasses. They are accessible via the Perl hash interface. The current scaling coefficient powers are:
 
@@ -192,7 +192,7 @@ Currently recommended values for field-normalized relaxations: `scale_s_power`=0
 
 ### Neighborhood acceleration coefficients
 
-All relaxation codes have a specific efficency problem: near equilibrium, the force law can be described as a linear expansion around the equilibrium: with \(n\) free parameters, the force law Jacobian is an \(n\times n\) matrix. The eigenvectors of the matrix that have high eigenvalues converge rapidly and require small relaxation steps to avoid instability. The eigenvectors that have low eigenvalues converge slowly. The ratio of largest to smallest eigenvalue sets the number of relaxation steps required to converge. In general, those eigenvalues can range over many orders of magnitude.
+All relaxation codes have a specific efficency problem: near equilibrium, the force law can be described as a linear expansion around the equilibrium: with n free parameters, the force law Jacobian is an n&times;n matrix. The eigenvectors of the matrix that have high eigenvalues converge rapidly and require small relaxation steps to avoid instability. The eigenvectors that have low eigenvalues converge slowly. The ratio of largest to smallest eigenvalue sets the number of relaxation steps required to converge. In general, those eigenvalues can range over many orders of magnitude.
 
 Because FLUX uses local gradients to generate forces, the lowest eigenvalues correspond to broad spatial displacements: motions of many vertices in the same direction. FLUX includes a mechanism to boost those eigenvalues in the relaxation. At each relaxation step, the "naive step" for each vertex is calculated using the force laws as described, and stored in the vertex structure. Then a second pass is made through the data, to accumulate local average motions. The final step made by each fluxon is the sum of several spatial averages of calculated naive steps over successively broader areas.
 
