@@ -57,7 +57,7 @@ Cross product of two 2-vectors (this is an antisymmetric two-tensor, ie a pseudo
 
 `int above_plane(POINT3D A, POINT3D B, POINT3D C, POINT3D X)`
 
-Given three noncolinear points A, B, and C, and a test point X, determine whether X is "above" the oriented plane defined by the triangle ABC. ("above" here means displaced in the same direction as the vector \(AB\times AC\)).
+Given three noncolinear points A, B, and C, and a test point X, determine whether X is "above" the oriented plane defined by the triangle ABC. ("above" here means displaced in the same direction as the vector AB &times; AC).
 
 ### in_simplex
 
@@ -418,6 +418,6 @@ A few routines exist only to trade off unnecessary computational accuracy for sp
 
 `NUM atan2_oct( NUM y, NUM x )`
 
-Because the `a` field of each VERTEX is only used to sort by angle, and not for any quantitative purpose, any monotonically increasing function of angle will do. The arctan is computationally expensive, so atan2_oct gives a sleazy approximation by treating the unit circle as an octagon -- rather than integrated distance along the circumference of a unit circle, it returns integrated distance along the circumference of an octagon with vertices on the X and Y axes and the 45-degree lines, and total perimeter \(2\pi\). This is much faster because no convergent series is required.
+Because the `a` field of each VERTEX is only used to sort by angle, and not for any quantitative purpose, any monotonically increasing function of angle will do. The arctan is computationally expensive, so atan2_oct gives a sleazy approximation by treating the unit circle as an octagon -- rather than integrated distance along the circumference of a unit circle, it returns integrated distance along the circumference of an octagon with vertices on the X and Y axes and the 45-degree lines, and total perimeter 2&pi;. This is much faster because no convergent series is required.
 
 atan2_oct isn't called directly; instead it is invoked with the macro `ATAN2`, which can be switched between `atan2` and `atan2_oct` by a `#define` in [[geometry.h|User_Manual:_Code:_headers#geometry.h]].
