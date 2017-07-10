@@ -26,7 +26,7 @@ The energy calculation is done in two different ways, depending on if the `e_sim
 
 ### e_simple2
 
-This method of energy calculation works by flux equipartition. That is to say, that we assume that the total magnetic flux \(\Phi,\) in the cell is divided into each of the triangles and the amount of flux \(\phi_i,\) is proportional to the angle, \(a_i,\) of the triangle.
+This method of energy calculation works by flux equipartition. That is to say, that we assume that the total magnetic flux ![\Phi](images/math/a18cef03d985d4d714f4d61ade8c30fa.png), in the cell is divided into each of the triangles and the amount of flux ![\phi_i](images/math/ebf8a861726e14c55dfd5293a11e9d85.png), is proportional to the angle, ![a_i](images/math/23964da68639b41804773393e0ad820c.png), of the triangle.
 
 [[images/Closed_voronoi.png]]
 
