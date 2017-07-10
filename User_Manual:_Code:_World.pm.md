@@ -243,13 +243,13 @@ Given a vertex id, returns that vertex as a Flux::Vertex object, or returns unde
 
 `$lines = $world->polyline;`
 
-Returns a giant 4x*n* PDL containing an (x,y,z,pen) polyline for the whole World. Works by calling [[Flux::Fluxon::polyline|User_Manual:_Code:_Fluxon.pm#polyline]] for each fluxon, and gluing the results together.
+Returns a giant 4&times;*n* PDL containing an (x,y,z,pen) polyline for the whole World. Works by calling [[Flux::Fluxon::polyline|User_Manual:_Code:_Fluxon.pm#polyline]] for each fluxon, and gluing the results together.
 
 ### bfield
 
 `$bfield = $world->bfield;`
 
-Returns a giant 6x*n* PDL containing (x,y,z,B<sub>x</sub>,B<sub>y</sub>,B<sub>z</sub>) for every vertex in the World. Works by caling [[Flux::Fluxon::bfield|User_Manual:_Code:_Fluxon.pm#bfield]] for each fluxon, and gluing the results together. It doesn't generate new bfield values, only returns the contents of each vertex's cache -- so if you don't have a `b_`*foo* force in the force list, or if you haven't recently called `update_forces` (below), then you will get garbage.
+Returns a giant 6&times;*n* PDL containing (x,y,z,B<sub>x</sub>,B<sub>y</sub>,B<sub>z</sub>) for every vertex in the World. Works by caling [[Flux::Fluxon::bfield|User_Manual:_Code:_Fluxon.pm#bfield]] for each fluxon, and gluing the results together. It doesn't generate new bfield values, only returns the contents of each vertex's cache -- so if you don't have a `b_`*foo* force in the force list, or if you haven't recently called `update_forces` (below), then you will get garbage.
 
 ### energy
 
@@ -370,7 +370,7 @@ Generates a new flux concentration in the world at the given location. `$where` 
 
 `$source = $world->emerge($source_loc, $sink_loc, $flux, $n);`
 
-`emerge` is the opposite of [[Flux::Concentration::cancel|User_Manual:_Code:_Concentration.pm#cancel]] - it produces a pair of flux concentrations, connected by a single fluxon. If you specify `$vertices` as a 3xN-PDL, then N intermediate vertices will be created, shaping the fluxon exactly. If you only specify `$n` as a Perl or PDL scalar, then that number of vertices are autocreated, connecting the two concentrations in a straight line.
+`emerge` is the opposite of [[Flux::Concentration::cancel|User_Manual:_Code:_Concentration.pm#cancel]] - it produces a pair of flux concentrations, connected by a single fluxon. If you specify `$vertices` as a 3&times;N-PDL, then N intermediate vertices will be created, shaping the fluxon exactly. If you only specify `$n` as a Perl or PDL scalar, then that number of vertices are autocreated, connecting the two concentrations in a straight line.
 
 ### reconnect
 
