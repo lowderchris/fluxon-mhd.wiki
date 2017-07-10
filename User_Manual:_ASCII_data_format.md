@@ -142,7 +142,7 @@ Creates a new vertex on the given *fluxon*, with unique label *label* (should be
 
 `VNEIGHBOR `*v1* *v2* `VN `*v1* *v2*
 
-Maked vertex *v2* a neighbor of *v1*. This is useful because neighbor calculation is much more expensive working from scratch than from a previous time step. The initial neighbor calculation runs in \(O(n^2)\) time and can take many seconds or minutes for not-very-large simulations. Subsequent time steps run in \(O(n)\) time. By storing the existing neighbor relations with VNEIGHBOR, the code avoids having to do another global search when a file is read in. You can abbreviate VNEIGHBOR with just VN.
+Maked vertex *v2* a neighbor of *v1*. This is useful because neighbor calculation is much more expensive working from scratch than from a previous time step. The initial neighbor calculation runs in O(n<sup>2</sup>) time and can take many seconds or minutes for not-very-large simulations. Subsequent time steps run in O(n) time. By storing the existing neighbor relations with VNEIGHBOR, the code avoids having to do another global search when a file is read in. You can abbreviate VNEIGHBOR with just VN.
 
 Example
 =======
