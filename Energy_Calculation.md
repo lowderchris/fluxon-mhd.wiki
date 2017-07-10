@@ -26,7 +26,7 @@ The energy calculation is done in two different ways, depending on if the `e_sim
 
 ### e_simple2
 
-This method of energy calculation works by flux equipartition. That is to say, that we assume that the total magnetic flux ![\Phi](images/math/a18cef03d985d4d714f4d61ade8c30fa.png), in the cell is divided into each of the triangles and the amount of flux ![\phi_i](images/math/ebf8a861726e14c55dfd5293a11e9d85.png), is proportional to the angle, ![a_i](images/math/23964da68639b41804773393e0ad820c.png), of the triangle.
+This method of energy calculation works by flux equipartition. That is to say, that we assume that the total magnetic flux &Phi;, in the cell is divided into each of the triangles and the amount of flux &Phi;<sub>i</sub>, is proportional to the angle, a<sub>i</sub>, of the triangle.
 
 [[images/Closed_voronoi.png]]
 
@@ -54,7 +54,7 @@ Now we need to calculate ![dA \over d\theta](images/math/ab258ae2952bdcafa7ffe37
 
 ![r=\frac{r_{o}}{\cos\theta}](images/math/6ccf9e42b9ae32dd815a53b8366c7554.png)
 
-The formula for the area of the shaded triangle is the basic formula where the base is the arclength, ![rd\theta](images/math/a97ac7e3c36ab1a892f9a207c635a042.png) and the height is r.
+The formula for the area of the shaded triangle is the basic formula where the base is the arclength (r d&theta;) and the height is r.
 
 ![dA=\frac{1}{2}bh=\frac{1}{2}rrd\theta=\frac{r_{o}^{2}}{2\cos^{2}\theta}d\theta](images/math/5c25a09a4102bccc45e1bc0aa0bfe498.png)
 
