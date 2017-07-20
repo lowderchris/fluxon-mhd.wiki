@@ -51,7 +51,7 @@ VERTEX
 
 VERTEX describes an individual fluxel. Recall, a fluxon is an ordered list of fluxels, with vertices between them. Each VERTEX stores the information about itself and the *following* fluxel on the same fluxon. Thus some values (for example the neighbor list) aren't valid for the last VERTEX in a fluxon data structure. VERTEX structures correspond to Perl objects of type [[Flux::Vertex|User_Manual:_Code:_Vertex.pm]].
 
-Each VERTEX currently uses 320 bytes. The fields are as follows:
+Each VERTEX currently uses ~~320 bytes~~. The fields are as follows:
 
 <table border=1>
 <tr>
@@ -408,6 +408,38 @@ RW
 
 <td>
 This is a scratch space for the calculated naive relaxation step, before large-eigenvector acceleration (see the discussion on stepping in `model.c`).
+
+<tr>
+<td>rho
+<td>NUM
+<td>rho
+<td>scalar
+<td>RW
+<td>Density (measured in particles (electrons) per unit volume)
+
+<tr>
+<td>T
+<td>NUM
+<td>T
+<td>scalar
+<td>RW
+<td>Internal energy (sort-of-Kelvin; see conversion in World object)
+
+<tr>
+<td>p
+<td>POINT3D
+<td>p
+<td>PDL (3)
+<td>RW
+<td>Momentum (particle-distances per unit time)
+
+<tr>
+<td>A
+<td>NUM
+<td>A
+<td>scalar
+<td>RW
+<td>Cross-sectional area (for conservation of stuff)
 
 </table>
 
