@@ -412,7 +412,7 @@ The main interpolation routine is `interpolate_value`; the ones with leading und
 
 `$val = $world->interpolate_value($name, $location);`
 
-Interpolates the value corresponding to the [[World::Vertex|User_Manual:_Code:_Vertex.pm]] hash key `$name` (for example `b_vec`) from the World's vertices, and returns it. You can only apply this to numeric values or vectors. Numeric scalar values are returned as perl scalars, while vectors are returned as 3-PDLs.
+Interpolates the value corresponding to the [[Flux::Vertex|User_Manual:_Code:_Vertex.pm]] hash key `$name` (for example `b_vec`) from the World's vertices, and returns it. You can only apply this to numeric values or vectors. Numeric scalar values are returned as perl scalars, while vectors are returned as 3-PDLs.
 
 The parameters are:
 
