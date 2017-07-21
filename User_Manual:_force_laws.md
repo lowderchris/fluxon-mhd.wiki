@@ -12,9 +12,9 @@ Forces and nomenclature
 
 The force subroutines generally have a single-letter prefix that indicates what they calculate, followed by a name of some sort. Prefixes are:
 
-f_:Actually accumulates something into the force accumulators.
-b_:Calculates some approximation of the B field at the fluxel center.
-e_:Calculates the magnetic energy associated with a particular fluxel.
+* f_: Actually accumulates something into the force accumulators.
+* b_: Calculates some approximation of the B field at the fluxel center.
+* e_: Calculates the magnetic energy associated with a particular fluxel.
 
 Force laws with highly abbreviated names (e.g. `f_p_eqa_radial`) tend to generate true forces (which may, e.g., be represented in units of Newtons), while force laws with less abbreviated names (e.g. `f_pressure_equi2`) tend to generate *field-normalized forces* (which have units of, e.g., Newtons/Gauss).
 
