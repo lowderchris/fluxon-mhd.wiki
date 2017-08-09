@@ -7,13 +7,13 @@ FLUX input files are considered to *manipulate* rather than merely to *define* a
 
 The ASCII file is divided into whitespace-delimited lines that are parsed independently. Each one modifies the state of the simulation. Each line begins with a keyword. The currently accepted keywords are:
 
-* FRAME:begins the description for a single time step (starts a FRAME block). Currently mostly ignored.
-* FINISH:ends a FRAME block. Can be omitted for the last (or only) FRAME block.
-* GLOBAL:changes the global settings in some way. See the section below.
-* NEW:creates a new [[FLUX_CONCENTRATION|FLUX_CONCENTRATION]] - an endpoint for fluxons.
-* LINE:creates a new [[FLUXON|FLUXON]] connecting two [[FLUX_CONCENTRATIONs|FLUX_CONCENTRATION]].
-* VERTEX: creates a new [[VERTEX|VERTEX]] at a specified location on a particular [[FLUXON|FLUXON]].
-* VNEIGHBOR: creates a neighbor relation between two vertices.
+* [FRAME](#framefinish): begins the description for a single time step (starts a FRAME block). Currently mostly ignored.
+* [FINISH](#framefinish): ends a FRAME block. Can be omitted for the last (or only) FRAME block.
+* [GLOBAL](#global): changes the global settings in some way. See the section below.
+* [NEW](#new): creates a new [[FLUX_CONCENTRATION|FLUX_CONCENTRATION]] - an endpoint for fluxons.
+* [LINE](#line): creates a new [[FLUXON|FLUXON]] connecting two [[FLUX_CONCENTRATIONs|FLUX_CONCENTRATION]].
+* [VERTEX](#vertex): creates a new [[VERTEX|VERTEX]] at a specified location on a particular [[FLUXON|FLUXON]].
+* [VNEIGHBOR](#vneighbor): creates a neighbor relation between two vertices.
 
 The lines are parsed in order to build up the geometry of the simulation. The exact format of each type of keyword line is listed below.
 
