@@ -139,15 +139,15 @@ Usage: `$val = Flux::cross_2d($x1, $x2, $y1, $y2);`
 
 ### above_plane
 
-Usage: `$ok = Flux::above_plane($a,$b,$c, $x);`
+Usage: `$ok = Flux::above_plane($pa,$pb,$pc, $x);`
 
-*(in Flux.xs)* - given 3-PDLs $a, $b, and $c, which define an oriented plane, determine whether the 3-PDL $x is above or below it. This just jumps out into [[above_plane()|User_Manual:_Code:_geometry.c#above_plane]] in [[geometry.c|User_Manual:_Code:_geometry.c]].
+*(in Flux.xs)* - given 3-PDLs $pa, $pb, and $pc, which define an oriented plane, determine whether the 3-PDL $x is above or below it. This just jumps out into [[above_plane()|User_Manual:_Code:_geometry.c#above_plane]] in [[geometry.c|User_Manual:_Code:_geometry.c]].
 
 ### in_simplex
 
-Usage: `$ok = Flux::in_simplex($a,$b,$c,$d,$x);`
+Usage: `$ok = Flux::in_simplex($pa,$pb,$pc,$pd,$x);`
 
-*(in Flux.xs)* - given 3-PDLs describing 5 points, determine whether the 5th one is inside the simplex whose vertices are the other four. This just jumps out into [[in_simplex()|User_Manual:_Code:_geometry.c#in_simplex]] in [[geometry.c|User_Manual:_Code:_geometry.c]].
+*(in Flux.xs)* - given 3-PDLs describing 5 points, determine whether the 5th one is inside the simplex whose vertices are the first four. This just jumps out into [[in_simplex()|User_Manual:_Code:_geometry.c#in_simplex]] in [[geometry.c|User_Manual:_Code:_geometry.c]].
 
 ### interpolate_lin_3d
 
