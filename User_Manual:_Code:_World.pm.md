@@ -12,11 +12,11 @@ You can access the hash fields in a `Flux::World` in the usual way, for example:
 
 ~~~~perl
 use Flux;
-$a = read_world('/usr/local/src/flux/pdl/menagerie/potential.flux');
-print $a->{refct};          # Retrieve a simple field
-@forces = @{$a->{forces}};  # Retrieve a list field
-$a->{dtau} = 0.1;           # Set a simple field
-print keys %$a;             # Display all the possible keys
+$world = read_world('/usr/local/src/flux/pdl/menagerie/potential.flux');
+print $world->{refct};          # Retrieve a simple field
+@forces = @{$world->{forces}};  # Retrieve a list field
+$world->{dtau} = 0.1;           # Set a simple field
+print keys %$world;             # Display all the possible keys
 ~~~~
 
 Because the hash is not a true Perl hash but rather is tied to an underlying C structure, you can't set any keys that aren't part of the predefined set -- they are silently dropped on the floor. Likewise, retrieving any other key than the predefined set will return `undef`.
@@ -30,7 +30,7 @@ Many of the fields are used to control aspects of the simulation; some are dange
 |concentrations|Flux::Concentration|ro|Holds the top of a tree containing all flux concentrations, via the `links_up`, `links_left`, and `links_right` fields in each Flux::Concentration.|
 |lines|Flux::Fluxon|ro|Holds the top of a tree containing all fluxons in the simulation, via the `all_links_up`, `all_links_left`, and `all_links_right` fields in each Flux::Fluxon.|
 |vertices|Flux::Vertex|ro|Holds the top of a tree containing all vertices in the simulation, via the `links_up`, `links_left`, and `links_right` fields in each Flux::Vertex.|
-|photosphere|Photosphere|rw|The current boundary condition, accessed as a hash ref. The hash ref contains three fields: **`type`**, which is an integer - 0 for none, 1 for a plane, 2 for a sphere, 3 for a cylinder; **`origin`**, which is a 3-PDL containing the origin of the plane or sphere; and **`normal`**, which is a 3-PDL containing the normal vector for a plane or the radius of the sphere (in the 0th element). Modifying the fields in the hash ref doesn't put data back into the WORLD; you have to set the whole photosphere, as in `$hash = $a->{photosphere}; $a->{origin}->((0)) += 5; $a->{photosphere} = $hash` to move the origin up by five units.|
+|photosphere|Photosphere|rw|The current boundary condition, accessed as a hash ref. The hash ref contains three fields: **`type`**, which is an integer - 0 for none, 1 for a plane, 2 for a sphere, 3 for a cylinder; **`origin`**, which is a 3-PDL containing the origin of the plane or sphere; and **`normal`**, which is a 3-PDL containing the normal vector for a plane or the radius of the sphere (in the 0th element). Modifying the fields in the hash ref doesn't put data back into the WORLD; you have to set the whole photosphere, as in `$hash = $world->{photosphere}; $hash->{origin}->((0)) += 5; $world->{photosphere} = $hash` to move the origin up by five units.|
 |photosphere2|Photosphere|rw|A second photosphere-like boundary condition, accessed exactly like the `photosphere` field. This is useful for (e.g.) a bounded photosphere simulation, with an open surface at the top, a photosphere at the bottom, and a bounding cylindrical wall.|
 |image|Flux::Vertex|ro|Holds one of the two vertices of the image segment used for enforcing boundary conditions. Not very useful but present for completeness.|
 |image2|Flux::Vertex|ro|Holds one of the two vertices of the image segment used for enforcing boundary conditions. Not very useful but present for completeness.|
@@ -40,7 +40,7 @@ Many of the fields are used to control aspects of the simulation; some are dange
 |fc_pb|Concentration|ro|Holds the worldwide "plasmoid start" flux concentration, at which all plasmoid fluxons originate.|
 |fc_pe|Concentration|ro|Holds the worldwide "plasmoid end" flux concentration, at which all plasmoid fluxons terminate.|
 |verbosity|int|rw|Controls the amount of verbiage printed to the screen. 0=minimal, 1=chatty, ..., 6=unusable|
-|forces|Forces|rw|Controls the current force laws in effect in the simulation. The force laws are specific named routines in `physics.c`, and they are delivered and parsed as a Perl list ref of function names. You can set them with `$a->{forces} = ['name1','name2',...]`, though manipulating the individual names (as in `$a->{forces}->[2]='name3' # doesn't work`) doesn't work. If you need to see a list of currently-recognized forces, just set a field to a random string, and the error message will contain a nice list.|
+|forces|Forces|rw|Controls the current force laws in effect in the simulation. The force laws are specific named routines in `physics.c`, and they are delivered and parsed as a Perl list ref of function names. You can set them with `$world->{forces} = ['name1','name2',...]`, though manipulating the individual names (as in `$world->{forces}->[2]='name3' # doesn't work`) doesn't work. If you need to see a list of currently-recognized forces, just set a field to a random string, and the error message will contain a nice list.|
 |m_funcs|Forces|rw|Contains a list of "mass update" routines to be called in between (and separately from) the force laws. Currently not useful for much, this is part of the massy-plasma infrastructure.|
 |scale_b_power|float|rw|Controls the exponent to which the magnetic field strength is raised, when calculating the step coefficient.|
 |scale_d_power|float|rw|Controls the exponent to which the distance between fluxons is raised, when calculating the step coefficient.|
@@ -73,7 +73,7 @@ Constructors & I/O
 
 ### read_world
 
-`$a = read_world($filename);`
+`$world = read_world($filename);`
 
 This just jumps into the [[read_world|User_Manual:_Code:_io.c#read_world]] defined in [[io.c|User_Manual:_Code:_io.c]], returning an assembled Flux::World object.
 
@@ -117,7 +117,7 @@ This is meant to produce a longer summary than `_stringify` (above), but for now
 
 ### render
 
-`$a->render($iflag, $range, \%options);`
+`$world->render($iflag, $range, \%options);`
 
 This is the generic renderer for FLUX, using PDL's built-in `PDL::Graphics::TriD` module. It renders images to the default 3-D manipulation window. If `$iflag` is a true value, then it will wait while the user manipulates the image, until 'q' is entered *in the graphics window*. If `$range` is specified, it must be a 2x3-PDL containing opposite corners of a region of interest to render, in 3-space. Many options exist, and can be used to manipulate the rendering (see below).
 

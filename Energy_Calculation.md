@@ -2,14 +2,14 @@
 Finding the energy of your world
 ================================
 
-For a given world ($a) that has been relaxed, to print out the total energy:
+For a given world ($world) that has been relaxed, to print out the total energy:
 
-`$a->update_force();`
-`p $a->energy;`
+`$world->update_force();`
+`p $world->energy;`
 
 To print out the energy of a given vertex (say vertex \#2202):
 
-`p $a->vertex(2202)->{energy};`
+`p $world->vertex(2202)->{energy};`
 
 <b>NOTE:</b> The energy printed out is not the physical energy, but it can easily be converted into ergs. We use the following formula to calculate the energy for each vertex
 
