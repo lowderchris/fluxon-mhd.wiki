@@ -417,8 +417,11 @@ Interpolates the value corresponding to the [[Flux::Vertex|User_Manual:_Code:_Ve
 The parameters are:
 
 `$name`: the name of the value to interpolate
+
 `$location`: the location to interpolate from (as a 3-PDL; it is not threadable (yet), sorry)
-`$global`: an optional flag indicating whether to use the standard (0) or global (1) vertex search. Normally 0 is OK
+
+`$global`: an optional flag indicating whether to use the standard (0) or global (1) vertex search. The standard (0) vertex search should be considered experimental, and used with caution. The global (1) search is slower, but for now appears to be more robust.
+
 `$vertex_hint`: an optional Flux::Vertex object indicating where to start the localization search. May normally be omitted.
 
 ### _closest_vertex
