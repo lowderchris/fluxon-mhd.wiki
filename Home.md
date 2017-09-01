@@ -38,13 +38,6 @@ Because FLUX grid size need only be large enough to resolve the structures being
 
 In a direct comparison with a more conventional MHD model (ARMS) in early 2008, FLUX obtained similar answers in its appropriate computational domain, but used under 1% of the computing power as ARMS.
 
-Where to get the code
-=====================
-
-If you want bleeding-edge updates, contact Craig DeForest (e-mail address at the bottom) for an account on the main CVS server.
-
-The current release is **v2.3** (1-May-2009); you can download it from [here (496 kb)](http://data.boulder.swri.edu/derek/FLUX_files/flux-2.2.tar.gz).
-
 System requirements
 -------------------
 
@@ -108,14 +101,6 @@ v2.0 was the first revision for which all the basic field manipulation and Perl 
 -   Some improvements to the rendering code
 -   Addition of footpoint-motion tools to the main tree (the "duction" infrastructure)
 
-Release Roadmap
----------------
-
-The current FLUX release is (nominally) updated twice a year, in the fall and the spring.
-
-Currently planned releases of FLUX are:
-
-3.0:*(2009/2010)* - interface to TecPlot or OpenDX for more sophisticated rendering
 
 Theory
 ======
@@ -214,12 +199,11 @@ Fluxons are a joint invention of [Craig DeForest](http://www.boulder.swri.edu/~d
 -   Alisdair Davey
 -   Daniel Bruder
 -   Teddy Walls
+-   Derek Lamb
 
-FLUX is maintained by Craig DeForest (e-mail: deforest (at) boulder (dot) swri (dot) edu).
+FLUX is currently (2017) maintained by Derek Lamb & Craig DeForest.
 
 Acknowledgements
 ================
 
-Initial development was under internal funding by the [Southwest Research Institute](http://www.swri.org), with significant later funding by NASA's [Living With a Star](http://lws.gsfc.nasa.gov) program.
-
-Current development is funded by [NASA](http://www.nasa.gov), under the Solar and Heliospheric Physics Supporting Research and Technology program.
+The initial development and a 2015--2017 revival were funded internally by the [Southwest Research Institute](http://www.swri.org).  Significant additional funding has also come from NASA's Science Mission Directorate, Heliophysics Division, through the [Living With a Star](http://lws.gsfc.nasa.gov) and Supporting Research programs.
