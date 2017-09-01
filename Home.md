@@ -1,7 +1,7 @@
 # Field Line Universal relaXer
 
 ## News
-* September 2015, this wiki ported from a defunct MediaWiki into a GitHub markdown wiki. Some things may look funny (e.g., no math rendering), and there are probably old references to MediaWiki & CVS that will be updated in time.
+* September 2015, this wiki ported from a defunct MediaWiki into a GitHub markdown wiki.
 * FLUX 2.3 released 1-May-2009; get it [here (496 kb)](http://data.boulder.swri.edu/derek/FLUX_files/flux-2.2.tar.gz).
 
 [[images/Carpet-figure.png]]
