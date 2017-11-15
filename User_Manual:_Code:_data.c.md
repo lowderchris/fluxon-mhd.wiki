@@ -107,7 +107,7 @@ Changes `fc` to have label `newlabel, and relinks it appropriately.  Prevents am
 Tree manipulation
 ==================
 
-A lot of the structures in FLUX are accessible via trees.  There is a generic [http://en.wikipedia.org/wiki/Tree_structure tree]] structure ([[/User_Manual:_Data_Structures#Primitive_structures|LINKS]]) that is used in several places through the code.  Because any given data structure within FLUX might be linked into several trees, all of the tree routines require both a generic data pointer and a ''link offset'' that gives the offset between the start of the generic data and the LINKS structure embedded within it.
+A lot of the structures in FLUX are accessible via trees.  There is a generic [tree](http://en.wikipedia.org/wiki/Tree_structure) structure [[LINKS|User_Manual:_Data_Structures#primitive-structures]] that is used in several places through the code.  Because any given data structure within FLUX might be linked into several trees, all of the tree routines require both a generic data pointer and a ''link offset'' that gives the offset between the start of the generic data and the LINKS structure embedded within it.
 
 Otherwise, it is a fairly standard collection of balanced-tree handlers.
 
