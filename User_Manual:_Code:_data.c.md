@@ -5,7 +5,7 @@
 
 The [[data structures|User_Manual:_Data_Structures]] are described in more detail on their own [[page|User_Manual:_Data_Structures]].
 
-constructors/destructors
+Constructors/Destructors
 ========================
 
 Although FLUX is written in C rather than some object-oriented language, it does manipulate structured data that require initialization, and therefore has constructors and destructors for each data type. Use the appropriate constructor to generate new dynamic data structures, and the appropriate destructor (rather than just `free()`) to get rid of it.
@@ -50,7 +50,7 @@ Creates a new flux concentration (a new fluxon anchorpoint) at the given x, y, z
 
 Creates a new simulation arena. Takes no arguments.
 
-initializers
+Initializers
 ============
 
 ### unlink_vertex
@@ -98,13 +98,14 @@ Changes `v` to have label `newlabel`, and relinks it appropriately. Prevents amb
 
 Changes `f` to have label `newlabel, and relinks it appropriately.  Prevents ambiguous labeling between fluxons.  Returns 0 on success, nonzero on failure.
 
-===concentration_relabel===
+### concentration_relabel
 
 <code>int concentration_relabel(FLUX_CONCENTRATION *fc, long newlabel)`
 
 Changes `fc` to have label `newlabel, and relinks it appropriately.  Prevents ambiguous labeling between flux concentrations.  Returns 0 on success, nonzero on failure.  Avoid relabeling concentrations with small negative labels, becuase they are generally magical (associated with particular boundary conditions such as plasmoid or open bondaries).
 
-=Tree manipulation=
+Tree manipulation
+==================
 
 A lot of the structures in FLUX are accessible via trees.  There is a generic [http://en.wikipedia.org/wiki/Tree_structure tree]] structure ([[/User_Manual:_Data_Structures#Primitive_structures|LINKS]]) that is used in several places through the code.  Because any given data structure within FLUX might be linked into several trees, all of the tree routines require both a generic data pointer and a ''link offset'' that gives the offset between the start of the generic data and the LINKS structure embedded within it.
 
@@ -112,7 +113,7 @@ Otherwise, it is a fairly standard collection of balanced-tree handlers.
 
 Tree data structures are much faster to manipulate (in the typical case) than linked lists or other dynamic data structures.  The FLUX trees sort stuff based on the long-int label that is attached to each data structure.
 
-===clear_links===
+### clear_links
 
 <code>void clear_links(LINKS *links)`
 
