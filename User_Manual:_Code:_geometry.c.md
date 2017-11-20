@@ -3,7 +3,7 @@
 
 `geometry.c` is a geometry manipulation package for FLUX. The core of FLUX is coordinate free and deals with vectors as such; the code in `geometry.c` uses Cartesian coordinates and implements many basic, familiar vector functions from norm and dot product, through complex algorithm such as the hull finder. Here's a list, sorted in rough order of complexity, of all the routines.
 
-basic vector math
+Basic Vector Math
 =================
 
 Functions returning scalars
@@ -153,7 +153,7 @@ Transposes a 2x2 (4-element) matrix in place.
 
 Transposes a 3x3 (9-element) matrix in place.
 
-===mat_mult_3d===
+### mat_mult_3d
 
 <code>mat_mult_3d(NUM *out, NUM *a, NUM *b)`
 
@@ -379,19 +379,11 @@ find_simplex_by_location works in a pretty boneheaded manner - it is **not** a t
 
 -   Identify the point to be sampled (call it X);
 
-<!-- -->
-
 -   Find the closest vertex to the desired sample point (by calling `find_vertex_by_location`, above), called P0;
-
-<!-- -->
 
 -   Among the neighbors of the closest vertex, find the one (called P1) such that the angle P0-X-P1 is as large as possible;
 
-<!-- -->
-
 -   Among the nearest neighbors of the closest vertex, find the one that is farthest from the plane defined by the P0-X-P1 triangle (called P2)
-
-<!-- -->
 
 -   Among neighbors of P0, P1, and P2, find the one that (A) forms a simplex (with P0, P1, and P2) that encloses X, and (B) minimizes the volume of the simplex, across neighbors.
 
