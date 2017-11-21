@@ -391,13 +391,13 @@ That generally finds acceptable simplexes, but is not as good as a true Voronoi 
 
 ### interpolate_value_simplex
 
-`NUM interpolate_value_simplex( POINT3D x, DUMBLIST *dl, int val_offset)`
+`NUM interpolate_value_simplex(POINT3D x, DUMBLIST *dl, int val_offset)`
 
 Given a location and a simplex of VERTEXes that (hopefully) surround it, linearly interpolate a NUM value between the vertices onto the new location. Any NUM stored in a VERTEX can be interpolated; you supply the offset (in bytes) from the start of the VERTEX structure.
 
 ### interpolate_value
 
-`NUM interpolate_value( POINT3D x,WORLD *w, VERTEX *v, int global, int val_offset )`
+`NUM interpolate_value(POINT3D x, WORLD *w, VERTEX *v, int global, int val_offset)`
 
 Convenience routine calls `find_simplex_by_location` and `interpolate_value_simplex` all in one go.
 
