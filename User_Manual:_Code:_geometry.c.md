@@ -149,7 +149,7 @@ Transposes a 2x2 (4-element) matrix in place.
 
 ### transpose_3x3
 
-`void transpose_3x3(NUM *mat)</cod>
+`void transpose_3x3(NUM *mat)`
 
 Transposes a 3x3 (9-element) matrix in place.
 
