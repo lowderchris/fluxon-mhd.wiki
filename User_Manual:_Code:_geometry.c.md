@@ -155,7 +155,7 @@ Transposes a 3x3 (9-element) matrix in place.
 
 ### mat_mult_3d
 
-<code>mat_mult_3d(NUM *out, NUM *a, NUM *b)`
+`mat_mult_3d(NUM *out, NUM *a, NUM *b)`
 
 Returns the product of (9-element) matrices `a` and `b`, in a 9-element matrix. You cannot duplicate the inputs into the output, because cross terms would be overwritten.
 
