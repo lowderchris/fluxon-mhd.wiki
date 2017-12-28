@@ -1,7 +1,7 @@
 # User Manual: Data Structures
 [[(go up to User Manual)|User_Manual]]
 
-The FLUX data structures are defined in `data.h`, and some interface routines are in [[`data.c`|User_Manual:_Code:_data.c]]. The principal ones are listed and annotated below, with the current fields in the C structure and their corresponding names in the Perl hash.
+The FLUX data structures are defined in `data.h`, and some interface routines are in [[data.c|User_Manual:_Code:_data.c]]. The principal ones are listed and annotated below, with the current fields in the C structure and their corresponding names in the Perl hash.
 
 Laurel Rachmeler has generated a helpful diagram illustrating the connections between different objects in a simple case with a small number of fluxons and flux concentrations; it is [[below|User_Manual:_Data_Structures#Example]].
 
