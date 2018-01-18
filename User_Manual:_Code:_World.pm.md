@@ -119,7 +119,7 @@ This is meant to produce a longer summary than `_stringify` (above), but for now
 
 `$world->render(\%options);`
 
-This is the generic renderer for FLUX, using the [PDL::Graphics::Gnuplot module available on CPAN](http://search.cpan.org/perldoc?PDL%3A%3AGraphics%3A%3AGnuplot). It renders images to either an interactive 3-D manipulation window or to a file.  There are no mandatory arguments besides the `$world`, and calling `render` with no options should produce pleasing-enough plots.  Further tweaks can be made using the \%options hash ref (for controlling the appearance of fluxons, vertices, endpoints, etc), or through the $Flux::World::window variable (for controlling the appearance of the axes, plot titles, etc).  More on the latter alternative is given in the 'window' options.
+This is the generic renderer for FLUX, using the [PDL::Graphics::Gnuplot module available on CPAN](http://search.cpan.org/perldoc?PDL%3A%3AGraphics%3A%3AGnuplot). It renders images to either an interactive 3-D manipulation window or to a file.  There are no mandatory arguments besides the `$world`, and calling `render` with no options should produce pleasing-enough plots.  Further tweaks can be made using the `\%options` hash ref (for controlling the appearance of fluxons, vertices, endpoints, etc), or through the `$Flux::World::window` variable (for controlling the appearance of the axes, plot titles, etc).  More on the latter alternative is given in the `window` option.
 
 Note that [[simple_relaxer|User_Manual:_Code:_Autoload#simple_relaxer]], the autoload file that contains FLUX's demo relaxation loop, can also be made to call `render` periodically during a relaxation.
 
@@ -129,41 +129,41 @@ Useful options to `render` are:
 
 * dev: Gnuplot device type to use for plotting.  Needs to be a terminal that accepts the 'dashed' term option.  Suggested terminals that should be common across different operating systems are (static files:) 'pngcairo', 'pdfcairo', 'postscript', 'svg', (interactive:) 'wxt', 'x11'.  'wxt' is the default.
 
-*window: Gnuplot window object for plotting.  If none is specified, one is created for you using the type (if any) given by the C<dev> option.  The plotting object is available as the package global variable $Flux::World::window, so you can render the world, and then call $Flux::World::window->replot(%extra_gnuplot_options).  For example: $world->render; $Flux::World::window->replot(xlabel=>'X (au)',title=>'Heliospheric model for January 1st 2018');  Note that extra gnuplot options passed in this way are persistent across calls to `render`, so need to be cleared out or reset if you change your mind, e.g. delete $Flux::World::window->options->{title};
+* window: Gnuplot window object for plotting.  If none is specified, one is created for you using the type (if any) given by the C<dev> option.  The plotting object is available as the package global variable $Flux::World::window, so you can render the world, and then call $Flux::World::window->replot(%extra_gnuplot_options).  For example: $world->render; $Flux::World::window->replot(xlabel=>'X (au)',title=>'Heliospheric model for January 1st 2018');  Note that extra gnuplot options passed in this way are persistent across calls to `render`, so need to be cleared out or reset if you change your mind, e.g. delete $Flux::World::window->options->{title};
 
-* rgb:If this is specified, it should be a 3-PDL containing a color value that will be used for all fluxons (or, if `rgb_fluxons` \[below\] is not present, all fluxons not named in the `rgb_fluxons` option). If neither `rgb` nor `rgb_fluxons` are named, the fluxons will be colored in a blue-green-red taper, which helps identify north and south poles.
+* rgb: If this is specified, it should be a 3-PDL containing a color value that will be used for all fluxons (or, if `rgb_fluxons` \[below\] is not present, all fluxons not named in the `rgb_fluxons` option). If neither `rgb` nor `rgb_fluxons` are named, the fluxons will be colored in a blue-green-red taper, which helps identify north and south poles.
 
-* prgb:If this is specified, it should be a 3-PDL containing a color value that will be used for all vertices.
+* prgb: If this is specified, it should be a 3-PDL containing a color value that will be used for all vertices.
 
-* dip_detector:If present, this should be a 3-PDL containing a color value. Fluxels adjacent to a local minimum in altitude will be colored this color.
+* dip_detector: If present, this should be a 3-PDL containing a color value. Fluxels adjacent to a local minimum in altitude will be colored this color.
 
-* dip_detector2:If present, this should be a 3-PDL containing a color value. Fluxels between a local minimum and nearby local maximum in altitude will be colored this color. This is different from `dip_detector` in that it colors the entire dip, not just the bottom near the local minimum.
+* dip_detector2: If present, this should be a 3-PDL containing a color value. Fluxels between a local minimum and nearby local maximum in altitude will be colored this color. This is different from `dip_detector` in that it colors the entire dip, not just the bottom near the local minimum.
 
-* no_dip:If present, this is a hash ref whose keys are fluxon IDs and whose values are true. The specified fluxons will *not* be dip-detected, but will be rendered normally. (This option only makes sense if you're also using `dip_detector` or `dip_detector2`).
+* no_dip: If present, this is a hash ref whose keys are fluxon IDs and whose values are true. The specified fluxons will *not* be dip-detected, but will be rendered normally. (This option only makes sense if you're also using `dip_detector` or `dip_detector2`).
 
-* rgb_fluxons:If present, this is a hash ref whose keys are fluxon IDs and whose values are 3-PDLs containing color values. Named fluxons will be rendered in this color. Any fluxon not found in the hash will be rendered the `rgb` color or white.
+* rgb_fluxons: If present, this is a hash ref whose keys are fluxon IDs and whose values are 3-PDLs containing color values. Named fluxons will be rendered in this color. Any fluxon not found in the hash will be rendered the `rgb` color or white.
 
-* RGB_CODE:This is not for the faint of heart -- if present, it should be a code ref, to be executed in the context of the renderer, to calculate the RGB values of individual line segments.
+* RGB_CODE: This is not for the faint of heart -- if present, it should be a code ref, to be executed in the context of the renderer, to calculate the RGB values of individual line segments.
 
-* PRGB_CODE:If present, contains a code ref in the same style as RGB_CODE that calculates RGB values of individual vertices.
+* PRGB_CODE: If present, contains a code ref in the same style as RGB_CODE that calculates RGB values of individual vertices.
 
 * concentrations: Flag indicates whether or not to render flux concentrations separately from the points that exist on them. If this is a true value, they will be rendered as large points. The shape of the point given by the value of this option. (Default is 7, a filled circle on most Gnuplot terminal types.) By default, they are color coded: blue for north, red for south, white for unknown, yellow for error.
 
 * rgb_fcs: similar to rgb_fluxons, but for flux concentrations.
 
-* points:Flag indicating whether or not to draw vertices as rendered points, as well as the line segments (fluxels) between them. (Default is 1).
+* points: Flag indicating whether or not to draw vertices as rendered points, as well as the line segments (fluxels) between them. (Default is 1).
 
-* psize:Flag indicating the size of points as rendered. (Default is 1).
+* psize: Flag indicating the size of points as rendered. (Default is 1).
 
-* linewidth:The width of rendered line segments. Default is 1; 2-3 is useful for generating figures.
+* linewidth: The width of rendered line segments. Default is 1; 2-3 is useful for generating figures.
 
-* label:If this flag is set to a true value, then `render` will draw numeric labels next to each vertex. This can result in a *very* cluttered field -- used mainly for debugging. If label is an array ref, then it is treated as a list of fluxons to label -- all other fluxons are NOT labeled.
+* label: If this flag is set to a true value, then `render` will draw numeric labels next to each vertex. This can result in a *very* cluttered field -- used mainly for debugging. If label is an array ref, then it is treated as a list of fluxons to label -- all other fluxons are NOT labeled.
 
-* neighbors:If this flag is set to a true value, then `render` will render the neighbor geometry in the perpendicular midplane to each line segment. Somewhat slow as it requires a fresh neighbor calculation.
+* neighbors: If this flag is set to a true value, then `render` will render the neighbor geometry in the perpendicular midplane to each line segment. Somewhat slow as it requires a fresh neighbor calculation.
 
-* hull:If this flag is set to a true value, then the hull of each line segment is rendered in the perpendicular midplane of each segment. This is somewhat slow as it requires a fresh neighbor calculation and construction of a great many graphical objects. The hulls are rendered in a dark gold color.
+* hull: If this flag is set to a true value, then the hull of each line segment is rendered in the perpendicular midplane of each segment. This is somewhat slow as it requires a fresh neighbor calculation and construction of a great many graphical objects. The hulls are rendered in a dark gold color.
 
-* nscale:This scaling factor shows the scale at which the perpendicular midplane should be rendered for the `neighbors` and `hull` options -- the default is 0.25. Setting it to 1.0 would show the approximate segmentation of space, but generally produces too much clutter.
+* nscale: This scaling factor shows the scale at which the perpendicular midplane should be rendered for the `neighbors` and `hull` options -- the default is 0.25. Setting it to 1.0 would show the approximate segmentation of space, but generally produces too much clutter.
 
 Access methods for individual fields (deprecated)
 -------------------------------------------------
