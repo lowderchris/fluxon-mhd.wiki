@@ -217,6 +217,8 @@ Frees both the `stuff` array and the DUMBLIST itself.
 
 Adds a new void \* to the end of the DUMBLIST's list, without regard to whether it is already in the list (duplicates allowed).
 
+### dumblist_add
+
 `void dumblist_add(DUMBLIST *dl, void *a)`
 
 Adds a new void \* to the end of the DUMBLIST's list, with duplication checking (no duplicates allowed). Slower than quickadd because it does a linear search through the existing elements.
