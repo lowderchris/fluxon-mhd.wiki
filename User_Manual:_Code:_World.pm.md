@@ -412,7 +412,7 @@ The main interpolation routine is `interpolate_value`; the ones with leading und
 
 ### interpolate_value
 
-`$val = $world->interpolate_value($name, $location, $global, $vertex_hint);`
+`$val = $world->interpolate_value($name, $location, $global, $vertex_hint, $tint);`
 
 `$val = $world->interpolate_value($name, $location);`
 
@@ -428,6 +428,8 @@ The parameters are:
 
 `$vertex_hint`: an optional Flux::Vertex object indicating where to start the localization search. May normally be omitted.
 
+`$tint`: an optional flag to either skip interpolation when three or fewer points are available (0, default), or to trust these interpolated values (1).
+
 ### _closest_vertex
 
 `$v = $world->_closest_vertex($x, $global, $vertex_hint)`
@@ -442,6 +444,6 @@ The parameters are:
 
 ### _interpolate_value
 
-`$val = $world->_interpolate_value($x, $global, $vertex_hint, $offset)`
+`$val = $world->_interpolate_value($x, $global, $vertex_hint, $offset, $tint)`
 
 *(in World.xs)* This is an interface to [[interpolate_value|User_Manual:_Code:_geometry.c#interpolate_value]] in [[geometry.c|User_Manual:_Code:_geometry.c]]. Returns the value at the given byte offset from the start of a VERTEX structure, interpolated to the given point using a nearby simplex.
