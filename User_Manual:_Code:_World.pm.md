@@ -428,7 +428,7 @@ The parameters are:
 
 `$vertex_hint`: an optional Flux::Vertex object indicating where to start the localization search. May normally be omitted.
 
-`$tint`: an optional flag to either skip interpolation when three or fewer points are available (0, default), or to trust these interpolated values (1).
+`$tint`: an optional flag to either skip interpolation when three or fewer points are available (0, default), or to _**t**_rust these _**int**_erpolated values (1).
 
 ### _closest_vertex
 
