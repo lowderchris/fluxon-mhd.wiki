@@ -281,7 +281,7 @@ Note that local minimization requires you to have already calculated the neighbo
 
 ### closest_simplex
 
-`@vertices = $world->closest_simplex(pdl($x,$y,$z));`
+`@vertices = $world->closest_simplex(pdl($x,$y,$z), [$global, [$start_vertex]]);`
 
 Attempts to construct the smallest possible enclosing tetrahedron around your supplied point, using vertices as, er, vertices. In some cases this is impossible, and you get only three nearby vertices.
 
