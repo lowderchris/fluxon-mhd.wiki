@@ -1,6 +1,18 @@
 # User Manual: Code: World.pm
 *(back to the [[User Manual|User_Manual]] or the [[code section|User_Manual:_Code]])*
 
+#### Contents
+* [Hash structure](#hash-structure)
+* [Methods: Constructors & I/O](#constructors--io)
+* [Methods: Access to Individual Fields](#access-methods-for-individual-fields-deprecated)
+* [Methods: Multiple Access & Search](#multiple-access--search-methods)
+* [Methods: Arena Manipulation](#arena-manipulation)
+* [Test Harnesses](#test-harnesses)
+* [Interpolation](#interpolation)
+
+***
+
+
 `World.pm` (and its associated XS file, `World.xs`) implements the `Flux::World` object. It consists mostly of methods that act directly on the world as a whole. The main constructors are `str2world` and `read_world`, each of which constructs a new `struct WORLD` using the code in `io.c`.
 
 `Flux::World` objects are tied hash refs, so you can read and manipulate all of the data fields in the underlying WORLD struct via hash keys in Perl. There are also several access methods that can be used to manipulate some of the fields in the World, left over from the time before the hash ref interface was written.
